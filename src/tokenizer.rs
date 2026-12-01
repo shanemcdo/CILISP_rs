@@ -11,8 +11,73 @@ pub enum Token {
 #[derive(PartialEq, Debug)]
 pub enum Sign { Plus, Minus }
 
-pub fn tokenize_string(s: String) -> Vec<Token> {
-	vec![]
+enum State {
+	Start,
+	Ident,
+	Int { negative: bool },
+	Float { negative: bool },
+}
+
+struct Tokenizer {
+	characters: Vec<char>,
+	index: usize,
+}
+
+impl Tokenizer {
+	fn get_character(self: &mut Self) -> Option<char> {
+		if self.index >= self.characters.len() {
+			return None;
+		}
+		let res =Some(self.characters[self.index]);
+		self.index += 1;
+		res
+	}
+
+	fn unget_character(self: &mut Self) {
+		if self.index > 0 {
+			self.index += 1;
+		}
+	}
+
+	fn get_token(self: &mut Self) -> Result<Option<Token>, char> {
+		let mut state = State::Start;
+		while let Some(ch) = self.get_character() {
+			match state {
+				State::Start => match ch {
+					'(' => return Ok(Some(Token::LParen)),
+					')' => return Ok(Some(Token::RParen)),
+					'-'|'+' => state = State::Int { negative: ch == '-' },
+					' '|'\t'|'\n' => continue,
+					_ => return Err(ch),
+				}
+				State::Ident => {unimplemented!()}
+				State::Int { negative } => {unimplemented!()}
+				State::Float {negative } => {unimplemented!()}
+			}
+		}
+		Ok(None)
+	}
+}
+
+impl From<String> for Tokenizer {
+	fn from(s: String) -> Self {
+		Self {
+			characters: s.chars().collect(),
+			index: 0,
+		}
+	}
+}
+
+
+// TODO: impl iter for Tokenizer
+
+pub fn tokenize_string(s: String) -> Result<Vec<Token>, char> {
+	let mut tokenizer = Tokenizer::from(s);
+	let mut res = vec![];
+	while let Some(token) = tokenizer.get_token()? {
+		res.push(token);
+	}
+	Ok(res)
 }
 
 #[cfg(test)]
@@ -39,15 +104,15 @@ mod tests {
 	fn tokenizing_paren() {
 		assert_eq!(
 			tokenize_string(String::from("(")),
-			vec![ Token::LParen ]
+			Ok(vec![ Token::LParen ])
 		);
 		assert_eq!(
-			tokenize_string(String::from("(")),
-			vec![ Token::RParen ]
+			tokenize_string(String::from(")")),
+			Ok(vec![ Token::RParen ])
 		);
 		assert_eq!(
 			tokenize_string(String::from("( )")),
-			vec![ Token::LParen, Token::RParen ]
+			Ok(vec![ Token::LParen, Token::RParen ])
 		);
 	}
 }
