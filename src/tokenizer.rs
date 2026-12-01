@@ -11,6 +11,12 @@ pub enum Token {
 #[derive(PartialEq, Debug)]
 pub enum Sign { Plus, Minus }
 
+#[derive(PartialEq, Debug)]
+pub enum TokenizerError {
+	UnexpectedChar(char),
+	NumberParseError(String),
+}
+
 enum State {
 	Start,
 	Ident,
@@ -39,7 +45,7 @@ impl Tokenizer {
 		}
 	}
 
-	fn get_token(&mut self) -> Result<Option<Token>, char> {
+	fn get_token(&mut self) -> Result<Option<Token>, TokenizerError> {
 		let mut state = State::Start;
 		let mut partial = vec![];
 		loop {
@@ -54,8 +60,12 @@ impl Tokenizer {
 						state = State::Ident;
 						partial.push(ch.unwrap());
 					},
+					Some('0'..='9') => {
+						state = State::Int;
+						partial.push(ch.unwrap());
+					},
 					Some(' '|'\t'|'\n') => {},
-					Some(ch) => return Err(ch),
+					Some(ch) => return Err(TokenizerError::UnexpectedChar(ch)),
 					None => return Ok(None),
 				}
 				State::Ident => match ch {
@@ -67,8 +77,20 @@ impl Tokenizer {
 						return Ok(Some(Token::Ident(partial.iter().collect())));
 					}
 				}
-				State::Int  => {unimplemented!()}
-				State::Float  => {unimplemented!()}
+				State::Int => match ch {
+					Some('0'..='9') => partial.push(ch.unwrap()),
+					_ => {
+						if ch.is_some() {
+							self.unget_character();
+						}
+						let s = partial.iter().collect::<String>();
+						return match s.parse::<u32>() {
+							Ok(parsed) => Ok(Some(Token::Int(parsed))),
+							Err(_) => Err(TokenizerError::NumberParseError(s)),
+						}
+					}
+				},
+				State::Float => {unimplemented!()}
 			}
 		}
 	}
@@ -86,7 +108,7 @@ impl From<String> for Tokenizer {
 
 // TODO: impl iter for Tokenizer
 
-pub fn tokenize_string(s: String) -> Result<Vec<Token>, char> {
+pub fn tokenize_string(s: String) -> Result<Vec<Token>, TokenizerError> {
 	let mut tokenizer = Tokenizer::from(s);
 	let mut res = vec![];
 	while let Some(token) = tokenizer.get_token()? {
