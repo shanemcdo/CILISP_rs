@@ -34,4 +34,20 @@ mod tests {
 		assert_eq!(Token::Float(10.0), Token::Float(10.0));
 		assert_ne!(Token::Float(10.0), Token::Float(10.11));
 	}
+
+	#[test]
+	fn tokenizing_paren() {
+		assert_eq!(
+			tokenize_string(String::from("(")),
+			vec![ Token::LParen ]
+		);
+		assert_eq!(
+			tokenize_string(String::from("(")),
+			vec![ Token::RParen ]
+		);
+		assert_eq!(
+			tokenize_string(String::from("( )")),
+			vec![ Token::LParen, Token::RParen ]
+		);
+	}
 }
