@@ -24,7 +24,7 @@ struct Tokenizer {
 }
 
 impl Tokenizer {
-	fn get_character(self: &mut Self) -> Option<char> {
+	fn get_character(&mut self) -> Option<char> {
 		if self.index >= self.characters.len() {
 			return None;
 		}
@@ -33,13 +33,13 @@ impl Tokenizer {
 		res
 	}
 
-	fn unget_character(self: &mut Self) {
+	fn unget_character(&mut self) {
 		if self.index > 0 {
 			self.index -= 1;
 		}
 	}
 
-	fn get_token(self: &mut Self) -> Result<Option<Token>, char> {
+	fn get_token(&mut self) -> Result<Option<Token>, char> {
 		let mut state = State::Start;
 		let mut partial = vec![];
 		loop {
