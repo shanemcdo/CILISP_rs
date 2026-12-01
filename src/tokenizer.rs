@@ -14,8 +14,8 @@ pub enum Sign { Plus, Minus }
 enum State {
 	Start,
 	Ident,
-	Int { negative: bool },
-	Float { negative: bool },
+	Int,
+	Float,
 }
 
 struct Tokenizer {
@@ -46,13 +46,14 @@ impl Tokenizer {
 				State::Start => match ch {
 					'(' => return Ok(Some(Token::LParen)),
 					')' => return Ok(Some(Token::RParen)),
-					'-'|'+' => state = State::Int { negative: ch == '-' },
+					'-' => return Ok(Some(Token::Sign(Sign::Minus))),
+					'+' => return Ok(Some(Token::Sign(Sign::Plus))),
 					' '|'\t'|'\n' => continue,
 					_ => return Err(ch),
 				}
 				State::Ident => {unimplemented!()}
-				State::Int { negative } => {unimplemented!()}
-				State::Float {negative } => {unimplemented!()}
+				State::Int  => {unimplemented!()}
+				State::Float  => {unimplemented!()}
 			}
 		}
 		Ok(None)
@@ -114,5 +115,41 @@ mod tests {
 			tokenize_string(String::from("( )")),
 			Ok(vec![ Token::LParen, Token::RParen ])
 		);
+	}
+
+	#[test]
+	fn tokenizing_sign() {
+		assert_eq!(
+			tokenize_string(String::from("-")),
+			Ok(vec![ Token::Sign(Sign::Minus) ])
+		);
+		assert_eq!(
+			tokenize_string(String::from("+")),
+			Ok(vec![ Token::Sign(Sign::Plus) ])
+		);
+		assert_eq!(
+			tokenize_string(String::from("+++")),
+			Ok(vec![ Token::Sign(Sign::Plus), Token::Sign(Sign::Plus), Token::Sign(Sign::Plus) ])
+		);
+		assert_eq!(
+			tokenize_string(String::from("---")),
+			Ok(vec![ Token::Sign(Sign::Minus), Token::Sign(Sign::Minus), Token::Sign(Sign::Minus) ])
+		);
+		assert_eq!(
+			tokenize_string(String::from("+-+-+-")),
+			Ok(vec![ Token::Sign(Sign::Plus), Token::Sign(Sign::Minus), Token::Sign(Sign::Plus), Token::Sign(Sign::Minus), Token::Sign(Sign::Plus), Token::Sign(Sign::Minus) ])
+		);
+	}
+
+	#[test]
+	fn tokenizing_ident() {
+	}
+
+	#[test]
+	fn tokenizing_int() {
+	}
+
+	#[test]
+	fn tokenizing_float() {
 	}
 }
