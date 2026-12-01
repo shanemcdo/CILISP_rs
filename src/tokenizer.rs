@@ -250,5 +250,15 @@ mod tests {
 				Token::RParen,
 			])
 		);
+		assert_eq!(
+			tokenize_string(String::from("(sub 3.5 2)")),
+			Ok(vec![
+				Token::LParen,
+				Token::Ident(String::from("sub")),
+				Token::Float(3.5),
+				Token::Int(2),
+				Token::RParen,
+			])
+		);
 	}
 }
