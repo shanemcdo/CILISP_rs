@@ -4,7 +4,7 @@ pub enum Token {
 	RParen,
 	Ident(String),
 	Sign(Sign),
-	Int(i32),
+	Int(u32),
 	Float(f32),
 }
 
@@ -169,6 +169,28 @@ mod tests {
 
 	#[test]
 	fn tokenizing_int() {
+		assert_eq!(
+			tokenize_string(String::from("1")),
+			Ok(vec![ Token::Int(1) ])
+		);
+		assert_eq!(
+			tokenize_string(String::from("1000000")),
+			Ok(vec![ Token::Int(1_000_000) ])
+		);
+		assert_eq!(
+			tokenize_string(String::from("1 2 213123123 3")),
+			Ok(vec![
+				Token::Int(1),
+				Token::Int(2),
+				Token::Int(213123123),
+				Token::Int(3),
+			])
+		);
+		let max = u32::MAX;
+		assert_eq!(
+			tokenize_string(max.to_string()),
+			Ok(vec![ Token::Int(max) ])
+		);
 	}
 
 	#[test]
