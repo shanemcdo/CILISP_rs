@@ -35,28 +35,42 @@ impl Tokenizer {
 
 	fn unget_character(self: &mut Self) {
 		if self.index > 0 {
-			self.index += 1;
+			self.index -= 1;
 		}
 	}
 
 	fn get_token(self: &mut Self) -> Result<Option<Token>, char> {
 		let mut state = State::Start;
-		while let Some(ch) = self.get_character() {
+		let mut partial = vec![];
+		loop {
+			let ch = self.get_character();
 			match state {
 				State::Start => match ch {
-					'(' => return Ok(Some(Token::LParen)),
-					')' => return Ok(Some(Token::RParen)),
-					'-' => return Ok(Some(Token::Sign(Sign::Minus))),
-					'+' => return Ok(Some(Token::Sign(Sign::Plus))),
-					' '|'\t'|'\n' => continue,
-					_ => return Err(ch),
+					Some('(') => return Ok(Some(Token::LParen)),
+					Some(')') => return Ok(Some(Token::RParen)),
+					Some('-') => return Ok(Some(Token::Sign(Sign::Minus))),
+					Some('+') => return Ok(Some(Token::Sign(Sign::Plus))),
+					Some('a'..='z' | 'A'..='Z') => {
+						state = State::Ident;
+						partial.push(ch.unwrap());
+					},
+					Some(' '|'\t'|'\n') => {},
+					Some(ch) => return Err(ch),
+					None => return Ok(None),
 				}
-				State::Ident => {unimplemented!()}
+				State::Ident => match ch {
+					Some('a'..='z' | 'A'..='Z') => partial.push(ch.unwrap()),
+					_ => {
+						if ch.is_some() {
+							self.unget_character();
+						}
+						return Ok(Some(Token::Ident(partial.iter().collect())));
+					}
+				}
 				State::Int  => {unimplemented!()}
 				State::Float  => {unimplemented!()}
 			}
 		}
-		Ok(None)
 	}
 }
 
