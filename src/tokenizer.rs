@@ -143,6 +143,28 @@ mod tests {
 
 	#[test]
 	fn tokenizing_ident() {
+		assert_eq!(
+			tokenize_string(String::from("add")),
+			Ok(vec![ Token::Ident(String::from("add")) ])
+		);
+		assert_eq!(
+			tokenize_string(String::from("add sub div mult")),
+			Ok(vec![
+				Token::Ident(String::from("add")),
+				Token::Ident(String::from("sub")),
+				Token::Ident(String::from("div")),
+				Token::Ident(String::from("mult")),
+			])
+		);
+		assert_eq!(
+			tokenize_string(String::from("abc def dsdlkasmldkamslkdml ghi")),
+			Ok(vec![
+				Token::Ident(String::from("abc")),
+				Token::Ident(String::from("def")),
+				Token::Ident(String::from("dsdlkasmldkamslkdml")),
+				Token::Ident(String::from("ghi")),
+			])
+		);
 	}
 
 	#[test]
