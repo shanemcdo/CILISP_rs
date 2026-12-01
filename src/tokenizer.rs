@@ -236,4 +236,19 @@ mod tests {
 			Ok(vec![ Token::Float(max) ])
 		);
 	}
+
+	#[test]
+	fn tokenizing_expr() {
+		assert_eq!(
+			tokenize_string(String::from("(add 1 2 3)")),
+			Ok(vec![
+				Token::LParen,
+				Token::Ident(String::from("add")),
+				Token::Int(1),
+				Token::Int(2),
+				Token::Int(3),
+				Token::RParen,
+			])
+		);
+	}
 }
