@@ -195,5 +195,31 @@ mod tests {
 
 	#[test]
 	fn tokenizing_float() {
+		assert_eq!(
+			tokenize_string(String::from("1.0")),
+			Ok(vec![ Token::Float(1.0) ])
+		);
+		assert_eq!(
+			tokenize_string(String::from("1.5")),
+			Ok(vec![ Token::Float(1.5) ])
+		);
+		assert_eq!(
+			tokenize_string(String::from("1000000.0")),
+			Ok(vec![ Token::Float(1_000_000.0) ])
+		);
+		assert_eq!(
+			tokenize_string(String::from("1.0 2.5 213123123.1 3.333")),
+			Ok(vec![
+				Token::Float(1.0),
+				Token::Float(2.5),
+				Token::Float(213123123.1),
+				Token::Float(3.33),
+			])
+		);
+		let max = f32::MAX;
+		assert_eq!(
+			tokenize_string(max.to_string()),
+			Ok(vec![ Token::Float(max) ])
+		);
 	}
 }
