@@ -4,7 +4,7 @@ mod parser;
 use std::io;
 use tokenizer::tokenize_string;
 
-use parser::{parse_tokens, ParseResult};
+use parser::parse_tokens;
 
 fn main() -> Result<(), ()> {
 	loop {
@@ -20,7 +20,7 @@ fn main() -> Result<(), ()> {
 		}
 
 		match parse_tokens(tokens) {
-			ParseResult::Complete(expr) => println!("{:?}", expr),
+			Ok(expr) => println!("{:?}", expr),
 			_ => return Err(()),
 		}
 	}

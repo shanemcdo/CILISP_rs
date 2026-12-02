@@ -14,16 +14,12 @@ pub enum Number {
 }
 
 #[derive(PartialEq, Debug)]
-pub enum ParseResult {
-	Complete(Expression),
+pub enum ParseError {
 	Incomplete,
 	Invalid,
 }
 
-enum State {
-	Start,
-	SignedNumber(Sign),
-}
+pub type ParseResult = Result<Expression, ParseError>;
 
 struct Parser {
 	tokens: Vec<Token>,
@@ -45,6 +41,9 @@ impl Parser {
 			self.index -= 1;
 		}
 	}
+
+	fn parse_expression(&mut self) -> ParseResult { unimplemented!() }
+	fn parse_ident(&mut self) -> ParseResult {unimplemented!()}
 }
 
 impl From<Vec<Token>> for Parser {
@@ -59,7 +58,7 @@ impl From<Vec<Token>> for Parser {
 
 pub fn parse_tokens(tokens: Vec<Token>) -> ParseResult {
 	let mut parser = Parser::from(tokens);
-	ParseResult::Invalid
+	parser.parse_expression()
 }
 
 #[cfg(test)]
@@ -72,27 +71,27 @@ mod tests {
 			parse_tokens(vec![
 				Token::Int(10),
 			]),
-			ParseResult::Complete(Expression::Number(Number::Int(10)))
+			Ok(Expression::Number(Number::Int(10)))
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::Int(2),
 			]),
-			ParseResult::Complete(Expression::Number(Number::Int(2)))
+			Ok(Expression::Number(Number::Int(2)))
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::Sign(Sign::Plus),
 				Token::Int(1),
 			]),
-			ParseResult::Complete(Expression::Number(Number::Int(1)))
+			Ok(Expression::Number(Number::Int(1)))
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::Sign(Sign::Minus),
 				Token::Int(4),
 			]),
-			ParseResult::Complete(Expression::Number(Number::Int(-4)))
+			Ok(Expression::Number(Number::Int(-4)))
 		);
 	}
 
@@ -102,27 +101,27 @@ mod tests {
 			parse_tokens(vec![
 				Token::Float(10.5),
 			]),
-			ParseResult::Complete(Expression::Number(Number::Float(10.5)))
+			Ok(Expression::Number(Number::Float(10.5)))
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::Float(2.1),
 			]),
-			ParseResult::Complete(Expression::Number(Number::Float(2.1)))
+			Ok(Expression::Number(Number::Float(2.1)))
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::Sign(Sign::Plus),
 				Token::Float(1.0),
 			]),
-			ParseResult::Complete(Expression::Number(Number::Float(1.0)))
+			Ok(Expression::Number(Number::Float(1.0)))
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::Sign(Sign::Minus),
 				Token::Float(4.03),
 			]),
-			ParseResult::Complete(Expression::Number(Number::Float(-4.03)))
+			Ok(Expression::Number(Number::Float(-4.03)))
 		);
 	}
 
@@ -137,7 +136,7 @@ mod tests {
 				Token::Int(5),
 				Token::RParen,
 			]),
-			ParseResult::Complete(Expression::Function {
+			Ok(Expression::Function {
 				name: String::from("add"),
 				args: vec![
 					Expression::Number(Number::Int(1)),
@@ -155,7 +154,7 @@ mod tests {
 				Token::Int(1),
 				Token::RParen,
 			]),
-			ParseResult::Complete(Expression::Function {
+			Ok(Expression::Function {
 				name: String::from("mult"),
 				args: vec![
 					Expression::Number(Number::Int(2)),
@@ -175,7 +174,7 @@ mod tests {
 				Token::RParen,
 				Token::RParen,
 			]),
-			ParseResult::Complete(Expression::Function {
+			Ok(Expression::Function {
 				name: String::from("sub"),
 				args: vec![
 					Expression::Number(Number::Int(50)),
@@ -199,7 +198,7 @@ mod tests {
 				Token::Sign(Sign::Plus),
 				Token::Int(5),
 			]),
-			ParseResult::Invalid
+			Err(ParseError::Invalid)
 		);
 		assert_eq!(
 			parse_tokens(vec![
@@ -207,26 +206,26 @@ mod tests {
 				Token::Sign(Sign::Minus),
 				Token::Float(4.03),
 			]),
-			ParseResult::Invalid
+			Err(ParseError::Invalid)
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::Ident(String::from("add")),
 			]),
-			ParseResult::Invalid
+			Err(ParseError::Invalid)
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::RParen,
 			]),
-			ParseResult::Invalid
+			Err(ParseError::Invalid)
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::LParen,
 				Token::RParen,
 			]),
-			ParseResult::Invalid
+			Err(ParseError::Invalid)
 		);
 	}
 
@@ -243,7 +242,7 @@ mod tests {
 				Token::Int(2),
 				Token::RParen,
 			]),
-			ParseResult::Incomplete
+			Err(ParseError::Incomplete)
 		);
 		assert_eq!(
 			parse_tokens(vec![
@@ -301,7 +300,7 @@ mod tests {
 				Token::Int(49),
 				Token::Int(50),
 			]),
-			ParseResult::Incomplete
+			Err(ParseError::Incomplete)
 		);
 	}
 }
