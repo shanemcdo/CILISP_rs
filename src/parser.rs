@@ -63,18 +63,14 @@ impl Parser {
 		let name = name.clone();
 		let mut args = vec![];
 		loop {
-			match self.parse_expression() {
-				Ok(expr) => args.push(expr),
-				Err(_) => {
+			match self.get_token() {
+				Some(Token::RParen) => break Ok(Expression::Function { name, args }),
+				Some(_) => {
 					self.unget_token();
-					break;
-				}
-			}
-		};
-		if let Some(Token::RParen) = self.get_token() {
-			Ok(Expression::Function { name, args })
-		} else {
-			Err(ParseError::Incomplete)
+					args.push(self.parse_expression()?);
+				},
+				None => return Err(ParseError::Incomplete),
+			};
 		}
 	}
 
