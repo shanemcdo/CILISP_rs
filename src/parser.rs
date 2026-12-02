@@ -4,7 +4,6 @@ use super::tokenizer::{Token, Sign};
 pub enum Expression {
 	Number(Number),
 	Function { name: String, args: Vec<Expression> }
-
 }
 
 #[derive(PartialEq, Debug)]
@@ -42,8 +41,56 @@ impl Parser {
 		}
 	}
 
-	fn parse_expression(&mut self) -> ParseResult { unimplemented!() }
-	fn parse_ident(&mut self) -> ParseResult {unimplemented!()}
+	fn parse_expression(&mut self) -> ParseResult {
+		match self.get_token() {
+			Some(Token::LParen) => self.parse_function(),
+			Some(Token::Sign(_)) |
+			Some(Token::Int(_)) |
+			Some(Token::Float(_)) => {
+				self.unget_token();
+				self.parse_number()
+			},
+			Some(Token::Ident(_)) |
+			Some(Token::RParen) |
+			None => Err(ParseError::Invalid),
+		}
+	}
+
+	fn parse_function(&mut self) -> ParseResult {
+		let Some(Token::Ident(name)) = self.get_token() else {
+			return Err(ParseError::Invalid);
+		};
+		let name = name.clone();
+		let mut args = vec![];
+		loop {
+			match self.parse_expression() {
+				Ok(expr) => args.push(expr),
+				Err(_) => {
+					self.unget_token();
+					break;
+				}
+			}
+		};
+		if let Some(Token::RParen) = self.get_token() {
+			Ok(Expression::Function { name, args })
+		} else {
+			Err(ParseError::Incomplete)
+		}
+	}
+
+	fn parse_number(&mut self) -> ParseResult {
+		let mut negative = false;
+		let mut token = self.get_token();
+		if let Some(Token::Sign(sign)) = token {
+			negative = *sign == Sign::Minus;
+			token = self.get_token();
+		};
+		match token {
+			Some(Token::Int(int)) => Ok(Expression::Number(Number::Int(i64::from(*int) * if negative { -1 } else { 1 }))),
+			Some(Token::Float(float)) => Ok(Expression::Number(Number::Float(float * if negative { -1.0 } else { 1.0 }))),
+			_ => Err(ParseError::Invalid)
+		}
+	}
 }
 
 impl From<Vec<Token>> for Parser {
