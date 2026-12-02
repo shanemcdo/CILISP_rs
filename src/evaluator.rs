@@ -239,8 +239,86 @@ mod tests {
 	#[test]
 	fn eval_sub() {
 		assert_eq!(
-			eval_expression(Expression::Number(Number::Int(10))),
+			eval_expression(Expression::Function {
+				name: String::from("sub"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+					Expression::Number(Number::Int(2)),
+				],
+			}),
+			Ok(Number::Int(3))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("sub"),
+				args: vec![
+					Expression::Number(Number::Int(-1)),
+					Expression::Number(Number::Int(5)),
+				],
+			}),
+			Ok(Number::Int(4))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("sub"),
+				args: vec![
+					Expression::Number(Number::Int(3)),
+					Expression::Number(Number::Int(4)),
+				],
+			}),
 			Ok(Number::Int(10))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("sub"),
+				args: vec![
+					Expression::Number(Number::Int(3)),
+					Expression::Number(Number::Float(4.0)),
+				],
+			}),
+			Ok(Number::Float(10.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("sub"),
+				args: vec![
+					Expression::Number(Number::Float(-3.1)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Ok(Number::Float(-0.1))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("sub"),
+				args: vec![ ],
+			}),
+			Err(EvalError::ArgCount)
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("sub"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+					Expression::Number(Number::Int(2)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Err(EvalError::ArgCount)
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("sub"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+					Expression::Number(Number::Int(2)),
+					Expression::Number(Number::Int(3)),
+					Expression::Number(Number::Int(4)),
+					Expression::Number(Number::Int(5)),
+					Expression::Number(Number::Int(6)),
+				],
+			}),
+			Err(EvalError::ArgCount)
 		);
 	}
 
@@ -324,8 +402,86 @@ mod tests {
 	#[test]
 	fn eval_div() {
 		assert_eq!(
-			eval_expression(Expression::Number(Number::Int(10))),
-			Ok(Number::Int(10))
+			eval_expression(Expression::Function {
+				name: String::from("div"),
+				args: vec![
+					Expression::Number(Number::Int(4)),
+					Expression::Number(Number::Int(2)),
+				],
+			}),
+			Ok(Number::Int(2))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("div"),
+				args: vec![
+					Expression::Number(Number::Int(-9)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Ok(Number::Int(-3))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("div"),
+				args: vec![
+					Expression::Number(Number::Int(3)),
+					Expression::Number(Number::Int(4)),
+				],
+			}),
+			Ok(Number::Int(-1))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("div"),
+				args: vec![
+					Expression::Number(Number::Int(3)),
+					Expression::Number(Number::Float(4.0)),
+				],
+			}),
+			Ok(Number::Float(0.75))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("div"),
+				args: vec![
+					Expression::Number(Number::Float(-6.0)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Ok(Number::Float(-2.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("div"),
+				args: vec![ ],
+			}),
+			Err(EvalError::ArgCount)
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("div"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+					Expression::Number(Number::Int(2)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Err(EvalError::ArgCount)
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("div"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+					Expression::Number(Number::Int(2)),
+					Expression::Number(Number::Int(3)),
+					Expression::Number(Number::Int(4)),
+					Expression::Number(Number::Int(5)),
+					Expression::Number(Number::Int(6)),
+				],
+			}),
+			Err(EvalError::ArgCount)
 		);
 	}
 
