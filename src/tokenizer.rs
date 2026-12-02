@@ -295,5 +295,16 @@ mod tests {
 				Token::RParen,
 			])
 		);
+		assert_eq!(
+			tokenize_string(String::from("(mult -2.5 3)")),
+			Ok(vec![
+				Token::LParen,
+				Token::Ident(String::from("mult")),
+				Token::Sign(Sign::Minus),
+				Token::Float(2.5),
+				Token::Int(3),
+				Token::RParen,
+			])
+		);
 	}
 }
