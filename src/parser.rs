@@ -1,4 +1,4 @@
-use super::tokenizer::Token;
+use super::tokenizer::{Token, Sign};
 
 #[derive(PartialEq, Debug)]
 pub enum Expression {
@@ -13,12 +13,295 @@ pub enum Number {
 	Float(f32),
 }
 
+#[derive(PartialEq, Debug)]
 pub enum ParseResult {
 	Complete(Expression),
 	Incomplete,
 	Invalid,
 }
 
+enum State {
+	Start,
+	SignedNumber(Sign),
+}
+
+struct Parser {
+	tokens: Vec<Token>,
+	index: usize,
+}
+
+impl Parser {
+	fn get_token(&mut self) -> Option<&Token> {
+		if self.index >= self.tokens.len() {
+			return None;
+		}
+		let res = Some(&self.tokens[self.index]);
+		self.index += 1;
+		res
+	}
+
+	fn unget_token(&mut self) {
+		if self.index > 0 {
+			self.index -= 1;
+		}
+	}
+}
+
+impl From<Vec<Token>> for Parser {
+	fn from(tokens: Vec<Token>) -> Self {
+		Self {
+			tokens,
+			index: 0,
+		}
+	}
+}
+
+
 pub fn parse_tokens(tokens: Vec<Token>) -> ParseResult {
+	let mut parser = Parser::from(tokens);
 	ParseResult::Invalid
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn parsing_ints() {
+		assert_eq!(
+			parse_tokens(vec![
+				Token::Int(10),
+			]),
+			ParseResult::Complete(Expression::Number(Number::Int(10)))
+		);
+		assert_eq!(
+			parse_tokens(vec![
+				Token::Int(2),
+			]),
+			ParseResult::Complete(Expression::Number(Number::Int(2)))
+		);
+		assert_eq!(
+			parse_tokens(vec![
+				Token::Sign(Sign::Plus),
+				Token::Int(1),
+			]),
+			ParseResult::Complete(Expression::Number(Number::Int(1)))
+		);
+		assert_eq!(
+			parse_tokens(vec![
+				Token::Sign(Sign::Minus),
+				Token::Int(4),
+			]),
+			ParseResult::Complete(Expression::Number(Number::Int(-4)))
+		);
+	}
+
+	#[test]
+	fn parsing_floats() {
+		assert_eq!(
+			parse_tokens(vec![
+				Token::Float(10.5),
+			]),
+			ParseResult::Complete(Expression::Number(Number::Float(10.5)))
+		);
+		assert_eq!(
+			parse_tokens(vec![
+				Token::Float(2.1),
+			]),
+			ParseResult::Complete(Expression::Number(Number::Float(2.1)))
+		);
+		assert_eq!(
+			parse_tokens(vec![
+				Token::Sign(Sign::Plus),
+				Token::Float(1.0),
+			]),
+			ParseResult::Complete(Expression::Number(Number::Float(1.0)))
+		);
+		assert_eq!(
+			parse_tokens(vec![
+				Token::Sign(Sign::Minus),
+				Token::Float(4.03),
+			]),
+			ParseResult::Complete(Expression::Number(Number::Float(-4.03)))
+		);
+	}
+
+	#[test]
+	fn parsing_functions() {
+		assert_eq!(
+			parse_tokens(vec![
+				Token::LParen,
+				Token::Ident(String::from("add")),
+				Token::Int(1),
+				Token::Float(2.5),
+				Token::Int(5),
+				Token::RParen,
+			]),
+			ParseResult::Complete(Expression::Function {
+				name: String::from("add"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+					Expression::Number(Number::Float(2.5)),
+					Expression::Number(Number::Int(5)),
+				],
+			})
+		);
+		assert_eq!(
+			parse_tokens(vec![
+				Token::LParen,
+				Token::Ident(String::from("mult")),
+				Token::Int(2),
+				Token::Sign(Sign::Minus),
+				Token::Int(1),
+				Token::RParen,
+			]),
+			ParseResult::Complete(Expression::Function {
+				name: String::from("mult"),
+				args: vec![
+					Expression::Number(Number::Int(2)),
+					Expression::Number(Number::Int(-1)),
+				],
+			})
+		);
+		assert_eq!(
+			parse_tokens(vec![
+				Token::LParen,
+				Token::Ident(String::from("sub")),
+				Token::Int(50),
+				Token::LParen,
+				Token::Ident(String::from("div")),
+				Token::Int(50),
+				Token::Int(2),
+				Token::RParen,
+				Token::RParen,
+			]),
+			ParseResult::Complete(Expression::Function {
+				name: String::from("sub"),
+				args: vec![
+					Expression::Number(Number::Int(50)),
+					Expression::Function {
+						name: String::from("div"),
+						args: vec![
+							Expression::Number(Number::Int(50)),
+							Expression::Number(Number::Int(2)),
+						],
+					}
+				],
+			})
+		);
+	}
+
+	#[test]
+	fn invalid_functions() {
+		assert_eq!(
+			parse_tokens(vec![
+				Token::Sign(Sign::Plus),
+				Token::Sign(Sign::Plus),
+				Token::Int(5),
+			]),
+			ParseResult::Invalid
+		);
+		assert_eq!(
+			parse_tokens(vec![
+				Token::Sign(Sign::Minus),
+				Token::Sign(Sign::Minus),
+				Token::Float(4.03),
+			]),
+			ParseResult::Invalid
+		);
+		assert_eq!(
+			parse_tokens(vec![
+				Token::Ident(String::from("add")),
+			]),
+			ParseResult::Invalid
+		);
+		assert_eq!(
+			parse_tokens(vec![
+				Token::RParen,
+			]),
+			ParseResult::Invalid
+		);
+		assert_eq!(
+			parse_tokens(vec![
+				Token::LParen,
+				Token::RParen,
+			]),
+			ParseResult::Invalid
+		);
+	}
+
+	#[test]
+	fn incomplete_functions() {
+		assert_eq!(
+			parse_tokens(vec![
+				Token::LParen,
+				Token::Ident(String::from("sub")),
+				Token::Int(50),
+				Token::LParen,
+				Token::Ident(String::from("div")),
+				Token::Int(50),
+				Token::Int(2),
+				Token::RParen,
+			]),
+			ParseResult::Incomplete
+		);
+		assert_eq!(
+			parse_tokens(vec![
+				Token::LParen,
+				Token::Ident(String::from("add")),
+				Token::Int(0),
+				Token::Int(1),
+				Token::Int(2),
+				Token::Int(3),
+				Token::Int(4),
+				Token::Int(5),
+				Token::Int(6),
+				Token::Int(7),
+				Token::Int(8),
+				Token::Int(9),
+				Token::Int(10),
+				Token::Int(11),
+				Token::Int(12),
+				Token::Int(13),
+				Token::Int(14),
+				Token::Int(15),
+				Token::Int(16),
+				Token::Int(17),
+				Token::Int(18),
+				Token::Int(19),
+				Token::Int(20),
+				Token::Int(21),
+				Token::Int(22),
+				Token::Int(23),
+				Token::Int(24),
+				Token::Int(25),
+				Token::Int(26),
+				Token::Int(27),
+				Token::Int(28),
+				Token::Int(29),
+				Token::Int(30),
+				Token::Int(31),
+				Token::Int(32),
+				Token::Int(33),
+				Token::Int(34),
+				Token::Int(35),
+				Token::Int(36),
+				Token::Int(37),
+				Token::Int(38),
+				Token::Int(39),
+				Token::Int(40),
+				Token::Int(41),
+				Token::Int(42),
+				Token::Int(43),
+				Token::Int(44),
+				Token::Int(45),
+				Token::Int(46),
+				Token::Int(47),
+				Token::Int(48),
+				Token::Int(49),
+				Token::Int(50),
+			]),
+			ParseResult::Incomplete
+		);
+	}
 }
