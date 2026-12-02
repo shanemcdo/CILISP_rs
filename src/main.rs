@@ -1,7 +1,10 @@
 mod tokenizer;
+mod parser;
 
 use std::io;
 use tokenizer::tokenize_string;
+
+use parser::{parse_tokens, ParseResult};
 
 fn main() -> Result<(), ()> {
 	loop {
@@ -12,8 +15,13 @@ fn main() -> Result<(), ()> {
 		}
 		let tokens = tokenize_string(line).map_err(|_| ())?;
 
-		for token in tokens {
+		for token in &tokens {
 			println!("{:?}", token);
+		}
+
+		match parse_tokens(tokens) {
+			ParseResult::Complete(expr) => println!("{:?}", expr),
+			_ => return Err(()),
 		}
 	}
 
