@@ -1,0 +1,475 @@
+use super::parser::{Expression, Number};
+
+#[derive(PartialEq, Debug)]
+pub enum EvalError {
+	ArgCount,
+	InvalidFunction,
+}
+
+pub type ExpressionResult = Result<Number, EvalError>;
+
+pub fn eval_expression(expr: Expression) -> ExpressionResult {
+	unimplemented!();
+}
+
+fn eval_function(expr: Expression) -> ExpressionResult {
+	unimplemented!();
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn eval_number() {
+		assert_eq!(
+			eval_expression(Expression::Number(Number::Int(10))),
+			Ok(Number::Int(10))
+		);
+	}
+
+	// neg
+	// unary
+	// returns the negation of the operand
+	// i.e. given x returns -x
+	#[test]
+	fn eval_neg() {
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("neg"),
+				args: vec![ Expression::Number(Number::Int(10)) ],
+			}),
+			Ok(Number::Int(-10))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("neg"),
+				args: vec![ Expression::Number(Number::Int(0)) ],
+			}),
+			Ok(Number::Int(0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("neg"),
+				args: vec![ Expression::Number(Number::Int(-5)) ],
+			}),
+			Ok(Number::Int(5))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("neg"),
+				args: vec![ Expression::Number(Number::Float(2.5)) ],
+			}),
+			Ok(Number::Float(-2.5))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("neg"),
+				args: vec![ Expression::Number(Number::Float(0.0)) ],
+			}),
+			Ok(Number::Float(0.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("neg"),
+				args: vec![ Expression::Number(Number::Float(-3.1)) ],
+			}),
+			Ok(Number::Float(3.1))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("neg"),
+				args: vec![ ],
+			}),
+			Err(EvalError::ArgCount)
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("neg"),
+				args: vec![
+					Expression::Number(Number::Float(-3.1)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Err(EvalError::ArgCount)
+		);
+	}
+
+	// abs
+	// unary
+	// returns the absolute value of the operand
+	#[test]
+	fn eval_abs() {
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("abs"),
+				args: vec![ Expression::Number(Number::Int(10)) ],
+			}),
+			Ok(Number::Int(10))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("abs"),
+				args: vec![ Expression::Number(Number::Int(0)) ],
+			}),
+			Ok(Number::Int(0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("abs"),
+				args: vec![ Expression::Number(Number::Int(-5)) ],
+			}),
+			Ok(Number::Int(5))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("abs"),
+				args: vec![ Expression::Number(Number::Float(2.5)) ],
+			}),
+			Ok(Number::Float(2.5))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("abs"),
+				args: vec![ Expression::Number(Number::Float(0.0)) ],
+			}),
+			Ok(Number::Float(0.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("abs"),
+				args: vec![ Expression::Number(Number::Float(-3.1)) ],
+			}),
+			Ok(Number::Float(3.1))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("abs"),
+				args: vec![ ],
+			}),
+			Err(EvalError::ArgCount)
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("abs"),
+				args: vec![
+					Expression::Number(Number::Float(-3.1)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Err(EvalError::ArgCount)
+		);
+	}
+
+	// add
+	// n-ary
+	// returns the sum of its operands
+	// return type depends on input types
+	// if given no inputs, prints warning and returns 0 as an integer
+	#[test]
+	fn eval_add() {
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("add"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+					Expression::Number(Number::Int(2)),
+				],
+			}),
+			Ok(Number::Int(3))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("add"),
+				args: vec![
+					Expression::Number(Number::Int(-1)),
+					Expression::Number(Number::Int(5)),
+				],
+			}),
+			Ok(Number::Int(4))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("add"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+					Expression::Number(Number::Int(2)),
+					Expression::Number(Number::Int(3)),
+					Expression::Number(Number::Int(4)),
+				],
+			}),
+			Ok(Number::Int(10))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("add"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+					Expression::Number(Number::Int(2)),
+					Expression::Number(Number::Int(3)),
+					Expression::Number(Number::Float(4.0)),
+				],
+			}),
+			Ok(Number::Float(10.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("add"),
+				args: vec![
+					Expression::Number(Number::Float(-3.1)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Ok(Number::Float(-0.1))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("add"),
+				args: vec![
+				],
+			}),
+			Ok(Number::Int(0))
+		);
+	}
+
+	// sub
+	// binary
+	// returns result of subtracting second operand from first operand
+	// return type depends on operand types
+	#[test]
+	fn eval_sub() {
+		assert_eq!(
+			eval_expression(Expression::Number(Number::Int(10))),
+			Ok(Number::Int(10))
+		);
+	}
+
+	// mult
+	// n-ary
+	// 
+	// returns the product of the operands
+	// return type depends on operand types
+	// if given no inputs, prints warning and returns 1 as an integer
+	#[test]
+	fn eval_mult() {
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("mult"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+					Expression::Number(Number::Int(2)),
+				],
+			}),
+			Ok(Number::Int(2))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("mult"),
+				args: vec![
+					Expression::Number(Number::Int(-1)),
+					Expression::Number(Number::Int(5)),
+				],
+			}),
+			Ok(Number::Int(-5))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("mult"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+					Expression::Number(Number::Int(2)),
+					Expression::Number(Number::Int(3)),
+					Expression::Number(Number::Int(4)),
+				],
+			}),
+			Ok(Number::Int(24))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("mult"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+					Expression::Number(Number::Int(2)),
+					Expression::Number(Number::Int(3)),
+					Expression::Number(Number::Float(4.0)),
+				],
+			}),
+			Ok(Number::Float(24.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("mult"),
+				args: vec![
+					Expression::Number(Number::Float(-3.1)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Ok(Number::Float(-9.3))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("mult"),
+				args: vec![
+				],
+			}),
+			Ok(Number::Int(1))
+		);
+	}
+
+	// div
+	// binary
+	// returns the result of division of the first operand by second operand
+	// return type depends on operand types
+	// int division if done with 2 integers
+	#[test]
+	fn eval_div() {
+		assert_eq!(
+			eval_expression(Expression::Number(Number::Int(10))),
+			Ok(Number::Int(10))
+		);
+	}
+
+	// remainder
+	// binary (a and b input)
+	// returns an r such that:
+	// a = q * b + r
+	// q is an integer
+	// 0 <= r < | b |
+	#[test]
+	fn eval_remainder() {
+		assert_eq!(
+			eval_expression(Expression::Number(Number::Int(10))),
+			Ok(Number::Int(10))
+		);
+	}
+
+	// exp
+	// unary
+	// returns e raised to the specified power
+	// always returns a double
+	#[test]
+	fn eval_exp() {
+		assert_eq!(
+			eval_expression(Expression::Number(Number::Int(10))),
+			Ok(Number::Int(10))
+		);
+	}
+
+	// exp2
+	// unary
+	// returns 2 raised to the specified power
+	// if operand is negative, return type is always double
+	// otherwise, return type depends on operand type
+	#[test]
+	fn eval_exp2() {
+		assert_eq!(
+			eval_expression(Expression::Number(Number::Int(10))),
+			Ok(Number::Int(10))
+		);
+	}
+
+	// pow
+	// binary
+	// returns first operand raised to power of second operand
+	// return type depends on operand types
+	#[test]
+	fn eval_pow() {
+		assert_eq!(
+			eval_expression(Expression::Number(Number::Int(10))),
+			Ok(Number::Int(10))
+		);
+	}
+
+	// log
+	// unary
+	// returns natural log of operand
+	// always returns a double
+	#[test]
+	fn eval_log() {
+		assert_eq!(
+			eval_expression(Expression::Number(Number::Int(10))),
+			Ok(Number::Int(10))
+		);
+	}
+
+	// sqrt
+	// unary
+	// returns the square root of the operand
+	// always returns a double
+	#[test]
+	fn eval_sqrt() {
+		assert_eq!(
+			eval_expression(Expression::Number(Number::Int(10))),
+			Ok(Number::Int(10))
+		);
+	}
+
+	// cbrt
+	// unary
+	// returns the cube root of the input
+	// always returns a double
+	#[test]
+	fn eval_cbrt() {
+		assert_eq!(
+			eval_expression(Expression::Number(Number::Int(10))),
+			Ok(Number::Int(10))
+		);
+	}
+
+	// hypot
+	// n-ary
+	// returns the square root of the sum of squares of operands
+	// if given no inputs, prints a warning and returns 0
+	// always returns a double
+	// math.h's hypot only take 2 arguments; you'll need to build this by hand
+	#[test]
+	fn eval_hypot() {
+		assert_eq!(
+			eval_expression(Expression::Number(Number::Int(10))),
+			Ok(Number::Int(10))
+		);
+	}
+
+	// max
+	// n-ary
+	// returns maximum value among the operands
+	// return type is the type of the maximum operand
+	// if given no operands, prints a warning and returns nan
+	#[test]
+	fn eval_max() {
+		assert_eq!(
+			eval_expression(Expression::Number(Number::Int(10))),
+			Ok(Number::Int(10))
+		);
+	}
+
+	// min
+	// n-ary
+	// returns minimum value among the operands
+	// return type is the type of the minimum operand
+	// if given no operands, prints a warning and returns nan
+	#[test]
+	fn eval_min() {
+		assert_eq!(
+			eval_expression(Expression::Number(Number::Int(10))),
+			Ok(Number::Int(10))
+		);
+	}
+
+	#[test]
+	fn eval_nested() {
+		assert_eq!(
+			eval_expression(Expression::Number(Number::Int(10))),
+			Ok(Number::Int(10))
+		);
+	}
+
+	#[test]
+	fn eval_invalid_function_name() {
+		assert_eq!(
+			eval_expression(Expression::Number(Number::Int(10))),
+			Ok(Number::Int(10))
+		);
+	}
+
+}
