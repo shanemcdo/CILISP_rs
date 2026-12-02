@@ -594,8 +594,63 @@ mod tests {
 	#[test]
 	fn eval_exp() {
 		assert_eq!(
-			eval_expression(Expression::Number(Number::Int(10))),
-			Ok(Number::Int(10))
+			eval_expression(Expression::Function {
+				name: String::from("exp"),
+				args: vec![ Expression::Number(Number::Int(10)) ],
+			}),
+			Ok(Number::Float(22026.465794806718))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("exp"),
+				args: vec![ Expression::Number(Number::Int(0)) ],
+			}),
+			Ok(Number::Float(1.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("exp"),
+				args: vec![ Expression::Number(Number::Int(-5)) ],
+			}),
+			Ok(Number::Float(0.006737946999085467))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("exp"),
+				args: vec![ Expression::Number(Number::Float(2.5)) ],
+			}),
+			Ok(Number::Float(12.18249396070))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("exp"),
+				args: vec![ Expression::Number(Number::Float(0.0)) ],
+			}),
+			Ok(Number::Float(1.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("exp"),
+				args: vec![ Expression::Number(Number::Float(-3.1)) ],
+			}),
+			Ok(Number::Float(0.0450492023935578))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("exp"),
+				args: vec![ ],
+			}),
+			Err(EvalError::ArgCount)
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("exp"),
+				args: vec![
+					Expression::Number(Number::Float(-3.1)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Err(EvalError::ArgCount)
 		);
 	}
 
@@ -607,8 +662,63 @@ mod tests {
 	#[test]
 	fn eval_exp2() {
 		assert_eq!(
-			eval_expression(Expression::Number(Number::Int(10))),
-			Ok(Number::Int(10))
+			eval_expression(Expression::Function {
+				name: String::from("exp2"),
+				args: vec![ Expression::Number(Number::Int(10)) ],
+			}),
+			Ok(Number::Float(1024.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("exp2"),
+				args: vec![ Expression::Number(Number::Int(0)) ],
+			}),
+			Ok(Number::Float(1.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("exp2"),
+				args: vec![ Expression::Number(Number::Int(-5)) ],
+			}),
+			Ok(Number::Float(0.03125))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("exp2"),
+				args: vec![ Expression::Number(Number::Float(2.5)) ],
+			}),
+			Ok(Number::Float(5.656854249492381))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("exp2"),
+				args: vec![ Expression::Number(Number::Float(0.0)) ],
+			}),
+			Ok(Number::Float(1.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("exp2"),
+				args: vec![ Expression::Number(Number::Float(-3.1)) ],
+			}),
+			Ok(Number::Float(0.11662912394210093))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("exp2"),
+				args: vec![ ],
+			}),
+			Err(EvalError::ArgCount)
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("exp2"),
+				args: vec![
+					Expression::Number(Number::Float(-3.1)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Err(EvalError::ArgCount)
 		);
 	}
 
@@ -619,8 +729,95 @@ mod tests {
 	#[test]
 	fn eval_pow() {
 		assert_eq!(
-			eval_expression(Expression::Number(Number::Int(10))),
-			Ok(Number::Int(10))
+			eval_expression(Expression::Function {
+				name: String::from("pow"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+					Expression::Number(Number::Int(2)),
+				],
+			}),
+			Ok(Number::Int(1))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("pow"),
+				args: vec![
+					Expression::Number(Number::Int(-1)),
+					Expression::Number(Number::Int(5)),
+				],
+			}),
+			Ok(Number::Int(-1))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("pow"),
+				args: vec![
+					Expression::Number(Number::Int(3)),
+					Expression::Number(Number::Int(4)),
+				],
+			}),
+			Ok(Number::Int(81))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("pow"),
+				args: vec![
+					Expression::Number(Number::Int(3)),
+					Expression::Number(Number::Float(4.0)),
+				],
+			}),
+			Ok(Number::Float(81.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("pow"),
+				args: vec![
+					Expression::Number(Number::Float(-3.1)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Ok(Number::Float(-29.791))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("pow"),
+				args: vec![ ],
+			}),
+			Err(EvalError::ArgCount)
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("pow"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+				],
+			}),
+			Err(EvalError::ArgCount)
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("pow"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+					Expression::Number(Number::Int(2)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Err(EvalError::ArgCount)
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("pow"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+					Expression::Number(Number::Int(2)),
+					Expression::Number(Number::Int(3)),
+					Expression::Number(Number::Int(4)),
+					Expression::Number(Number::Int(5)),
+					Expression::Number(Number::Int(6)),
+				],
+			}),
+			Err(EvalError::ArgCount)
 		);
 	}
 
@@ -631,8 +828,63 @@ mod tests {
 	#[test]
 	fn eval_log() {
 		assert_eq!(
-			eval_expression(Expression::Number(Number::Int(10))),
-			Ok(Number::Int(10))
+			eval_expression(Expression::Function {
+				name: String::from("log"),
+				args: vec![ Expression::Number(Number::Int(10)) ],
+			}),
+			Ok(Number::Float(1024.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("log"),
+				args: vec![ Expression::Number(Number::Int(0)) ],
+			}),
+			Ok(Number::Float(1.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("log"),
+				args: vec![ Expression::Number(Number::Int(-5)) ],
+			}),
+			Ok(Number::Float(0.03125))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("log"),
+				args: vec![ Expression::Number(Number::Float(2.5)) ],
+			}),
+			Ok(Number::Float(5.656854249492381))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("log"),
+				args: vec![ Expression::Number(Number::Float(0.0)) ],
+			}),
+			Ok(Number::Float(1.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("log"),
+				args: vec![ Expression::Number(Number::Float(-3.1)) ],
+			}),
+			Ok(Number::Float(0.11662912394210093))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("log"),
+				args: vec![ ],
+			}),
+			Err(EvalError::ArgCount)
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("log"),
+				args: vec![
+					Expression::Number(Number::Float(-3.1)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Err(EvalError::ArgCount)
 		);
 	}
 
