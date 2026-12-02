@@ -494,8 +494,96 @@ mod tests {
 	#[test]
 	fn eval_remainder() {
 		assert_eq!(
-			eval_expression(Expression::Number(Number::Int(10))),
-			Ok(Number::Int(10))
+			eval_expression(Expression::Function {
+				name: String::from("remainder"),
+				args: vec![
+					Expression::Number(Number::Int(4)),
+					Expression::Number(Number::Int(2)),
+				],
+			}),
+			Ok(Number::Int(0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("remainder"),
+				args: vec![
+					Expression::Number(Number::Int(-8)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Ok(Number::Int(1))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("remainder"),
+				args: vec![
+					Expression::Number(Number::Int(8)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Ok(Number::Int(2))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("remainder"),
+				args: vec![
+					Expression::Number(Number::Int(3)),
+					Expression::Number(Number::Int(4)),
+				],
+			}),
+			Ok(Number::Int(3))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("remainder"),
+				args: vec![
+					Expression::Number(Number::Int(3)),
+					Expression::Number(Number::Float(4.0)),
+				],
+			}),
+			Ok(Number::Float(3.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("remainder"),
+				args: vec![
+					Expression::Number(Number::Float(6.0)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Ok(Number::Float(0.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("remainder"),
+				args: vec![ ],
+			}),
+			Err(EvalError::ArgCount)
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("remainder"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+					Expression::Number(Number::Int(2)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Err(EvalError::ArgCount)
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("remainder"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+					Expression::Number(Number::Int(2)),
+					Expression::Number(Number::Int(3)),
+					Expression::Number(Number::Int(4)),
+					Expression::Number(Number::Int(5)),
+					Expression::Number(Number::Int(6)),
+				],
+			}),
+			Err(EvalError::ArgCount)
 		);
 	}
 
