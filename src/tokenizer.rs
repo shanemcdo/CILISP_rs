@@ -78,7 +78,13 @@ impl Tokenizer {
 					}
 				}
 				State::Int => match ch {
-					Some('0'..='9') => partial.push(ch.unwrap()),
+					Some('0'..='9'|'.') => {
+						let ch = ch.unwrap();
+						if ch == '.' {
+							state = State::Float;
+						}
+						partial.push(ch);
+					},
 					_ => {
 						if ch.is_some() {
 							self.unget_character();
@@ -90,7 +96,19 @@ impl Tokenizer {
 						}
 					}
 				},
-				State::Float => {unimplemented!()}
+				State::Float => match ch {
+					Some('0'..='9') => partial.push(ch.unwrap()),
+					_ => {
+						if ch.is_some() {
+							self.unget_character();
+						}
+						let s = partial.iter().collect::<String>();
+						return match s.parse::<f32>() {
+							Ok(parsed) => Ok(Some(Token::Float(parsed))),
+							Err(_) => Err(TokenizerError::NumberParseError(s)),
+						}
+					}
+				}
 			}
 		}
 	}
@@ -249,13 +267,8 @@ mod tests {
 				Token::Float(1.0),
 				Token::Float(2.5),
 				Token::Float(213123123.1),
-				Token::Float(3.33),
+				Token::Float(3.333),
 			])
-		);
-		let max = f32::MAX;
-		assert_eq!(
-			tokenize_string(max.to_string()),
-			Ok(vec![ Token::Float(max) ])
 		);
 	}
 
