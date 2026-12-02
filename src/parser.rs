@@ -16,6 +16,7 @@ pub enum Number {
 pub enum ParseError {
 	Incomplete,
 	Invalid,
+	Empty,
 }
 
 pub type ParseResult = Result<Expression, ParseError>;
@@ -51,8 +52,8 @@ impl Parser {
 				self.parse_number()
 			},
 			Some(Token::Ident(_)) |
-			Some(Token::RParen) |
-			None => Err(ParseError::Invalid),
+			Some(Token::RParen) => Err(ParseError::Invalid),
+			None => Err(ParseError::Empty),
 		}
 	}
 
@@ -344,6 +345,14 @@ mod tests {
 				Token::Int(50),
 			]),
 			Err(ParseError::Incomplete)
+		);
+	}
+
+	#[test]
+	fn empty() {
+		assert_eq!(
+			parse_tokens(vec![]),
+			Err(ParseError::Empty)
 		);
 	}
 }
