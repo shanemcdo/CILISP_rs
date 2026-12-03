@@ -908,6 +908,13 @@ mod tests {
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("sqrt"),
+				args: vec![ Expression::Number(Number::Int(16)) ],
+			}),
+			Ok(Number::Float(4.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("sqrt"),
 				args: vec![ Expression::Number(Number::Int(10)) ],
 			}),
 			Ok(Number::Float(3.1622776601683795))
@@ -973,8 +980,70 @@ mod tests {
 	#[test]
 	fn eval_cbrt() {
 		assert_eq!(
-			eval_expression(Expression::Number(Number::Int(10))),
-			Ok(Number::Int(10))
+			eval_expression(Expression::Function {
+				name: String::from("cbrt"),
+				args: vec![ Expression::Number(Number::Int(8)) ],
+			}),
+			Ok(Number::Float(2.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("cbrt"),
+				args: vec![ Expression::Number(Number::Int(10)) ],
+			}),
+			Ok(Number::Float(2.154434690031884))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("cbrt"),
+				args: vec![ Expression::Number(Number::Int(0)) ],
+			}),
+			Ok(Number::Float(0.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("cbrt"),
+				args: vec![ Expression::Number(Number::Int(-5)) ],
+			}),
+			Err(EvalError::Math)
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("cbrt"),
+				args: vec![ Expression::Number(Number::Float(2.5)) ],
+			}),
+			Ok(Number::Float(1.1.3572088082974534))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("cbrt"),
+				args: vec![ Expression::Number(Number::Float(0.0)) ],
+			}),
+			Ok(Number::Float(0.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("cbrt"),
+				args: vec![ Expression::Number(Number::Float(-3.1)) ],
+			}),
+			Err(EvalError::Math)
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("cbrt"),
+				args: vec![ ],
+			}),
+			Err(EvalError::ArgCount)
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("cbrt"),
+				args: vec![
+					Expression::Number(Number::Float(-3.1)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Err(EvalError::ArgCount)
 		);
 	}
 
