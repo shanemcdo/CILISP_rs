@@ -1021,7 +1021,7 @@ mod tests {
 				name: String::from("cbrt"),
 				args: vec![ Expression::Number(Number::Float(2.5)) ],
 			}),
-			Ok(Number::Float(1.1.3572088082974534))
+			Ok(Number::Float(1.3572088082974534))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
