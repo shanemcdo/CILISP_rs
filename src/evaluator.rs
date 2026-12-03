@@ -24,7 +24,7 @@ mod tests {
 	#[test]
 	fn eval_number() {
 		assert_eq!(
-			eval_expression(Expression::from(Number::from(10))),
+			eval_expression(Expression::from(10)),
 			Ok(Number::from(10))
 		);
 	}
@@ -38,42 +38,42 @@ mod tests {
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("neg"),
-				args: vec![ Expression::from(Number::from(10)) ],
+				args: vec![ Expression::from(10) ],
 			}),
 			Ok(Number::from(-10))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("neg"),
-				args: vec![ Expression::from(Number::from(0)) ],
+				args: vec![ Expression::from(0) ],
 			}),
 			Ok(Number::from(0))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("neg"),
-				args: vec![ Expression::from(Number::from(-5)) ],
+				args: vec![ Expression::from(-5) ],
 			}),
 			Ok(Number::from(5))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("neg"),
-				args: vec![ Expression::from(Number::from(2.5)) ],
+				args: vec![ Expression::from(2.5) ],
 			}),
 			Ok(Number::from(-2.5))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("neg"),
-				args: vec![ Expression::from(Number::from(0.0)) ],
+				args: vec![ Expression::from(0.0) ],
 			}),
 			Ok(Number::from(0.0))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("neg"),
-				args: vec![ Expression::from(Number::from(-3.1)) ],
+				args: vec![ Expression::from(-3.1) ],
 			}),
 			Ok(Number::from(3.1))
 		);
@@ -88,8 +88,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("neg"),
 				args: vec![
-					Expression::from(Number::from(-3.1)),
-					Expression::from(Number::from(3)),
+					Expression::from(-3.1),
+					Expression::from(3),
 				],
 			}),
 			Err(EvalError::ArgCount)
@@ -104,42 +104,42 @@ mod tests {
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("abs"),
-				args: vec![ Expression::from(Number::from(10)) ],
+				args: vec![ Expression::from(10) ],
 			}),
 			Ok(Number::from(10))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("abs"),
-				args: vec![ Expression::from(Number::from(0)) ],
+				args: vec![ Expression::from(0) ],
 			}),
 			Ok(Number::from(0))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("abs"),
-				args: vec![ Expression::from(Number::from(-5)) ],
+				args: vec![ Expression::from(-5) ],
 			}),
 			Ok(Number::from(5))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("abs"),
-				args: vec![ Expression::from(Number::from(2.5)) ],
+				args: vec![ Expression::from(2.5) ],
 			}),
 			Ok(Number::from(2.5))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("abs"),
-				args: vec![ Expression::from(Number::from(0.0)) ],
+				args: vec![ Expression::from(0.0) ],
 			}),
 			Ok(Number::from(0.0))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("abs"),
-				args: vec![ Expression::from(Number::from(-3.1)) ],
+				args: vec![ Expression::from(-3.1) ],
 			}),
 			Ok(Number::from(3.1))
 		);
@@ -154,8 +154,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("abs"),
 				args: vec![
-					Expression::from(Number::from(-3.1)),
-					Expression::from(Number::from(3)),
+					Expression::from(-3.1),
+					Expression::from(3),
 				],
 			}),
 			Err(EvalError::ArgCount)
@@ -173,8 +173,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("add"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
+					Expression::from(1),
+					Expression::from(2),
 				],
 			}),
 			Ok(Number::from(3))
@@ -183,8 +183,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("add"),
 				args: vec![
-					Expression::from(Number::from(-1)),
-					Expression::from(Number::from(5)),
+					Expression::from(-1),
+					Expression::from(5),
 				],
 			}),
 			Ok(Number::from(4))
@@ -193,10 +193,10 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("add"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4)),
+					Expression::from(1),
+					Expression::from(2),
+					Expression::from(3),
+					Expression::from(4),
 				],
 			}),
 			Ok(Number::from(10))
@@ -205,10 +205,10 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("add"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4.0)),
+					Expression::from(1),
+					Expression::from(2),
+					Expression::from(3),
+					Expression::from(4.0),
 				],
 			}),
 			Ok(Number::from(10.0))
@@ -217,8 +217,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("add"),
 				args: vec![
-					Expression::from(Number::from(-3.1)),
-					Expression::from(Number::from(3)),
+					Expression::from(-3.1),
+					Expression::from(3),
 				],
 			}),
 			Ok(Number::from(-0.1))
@@ -227,7 +227,7 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("add"),
 				args: vec![
-					Expression::from(Number::from(1)),
+					Expression::from(1),
 				],
 			}),
 			Ok(Number::from(1.0))
@@ -252,8 +252,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("sub"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
+					Expression::from(1),
+					Expression::from(2),
 				],
 			}),
 			Ok(Number::from(3))
@@ -262,8 +262,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("sub"),
 				args: vec![
-					Expression::from(Number::from(-1)),
-					Expression::from(Number::from(5)),
+					Expression::from(-1),
+					Expression::from(5),
 				],
 			}),
 			Ok(Number::from(4))
@@ -272,8 +272,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("sub"),
 				args: vec![
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4)),
+					Expression::from(3),
+					Expression::from(4),
 				],
 			}),
 			Ok(Number::from(10))
@@ -282,8 +282,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("sub"),
 				args: vec![
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4.0)),
+					Expression::from(3),
+					Expression::from(4.0),
 				],
 			}),
 			Ok(Number::from(10.0))
@@ -292,8 +292,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("sub"),
 				args: vec![
-					Expression::from(Number::from(-3.1)),
-					Expression::from(Number::from(3)),
+					Expression::from(-3.1),
+					Expression::from(3),
 				],
 			}),
 			Ok(Number::from(-0.1))
@@ -309,9 +309,9 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("sub"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
-					Expression::from(Number::from(3)),
+					Expression::from(1),
+					Expression::from(2),
+					Expression::from(3),
 				],
 			}),
 			Err(EvalError::ArgCount)
@@ -320,12 +320,12 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("sub"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4)),
-					Expression::from(Number::from(5)),
-					Expression::from(Number::from(6)),
+					Expression::from(1),
+					Expression::from(2),
+					Expression::from(3),
+					Expression::from(4),
+					Expression::from(5),
+					Expression::from(6),
 				],
 			}),
 			Err(EvalError::ArgCount)
@@ -344,8 +344,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("mult"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
+					Expression::from(1),
+					Expression::from(2),
 				],
 			}),
 			Ok(Number::from(2))
@@ -354,8 +354,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("mult"),
 				args: vec![
-					Expression::from(Number::from(-1)),
-					Expression::from(Number::from(5)),
+					Expression::from(-1),
+					Expression::from(5),
 				],
 			}),
 			Ok(Number::from(-5))
@@ -364,10 +364,10 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("mult"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4)),
+					Expression::from(1),
+					Expression::from(2),
+					Expression::from(3),
+					Expression::from(4),
 				],
 			}),
 			Ok(Number::from(24))
@@ -376,10 +376,10 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("mult"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4.0)),
+					Expression::from(1),
+					Expression::from(2),
+					Expression::from(3),
+					Expression::from(4.0),
 				],
 			}),
 			Ok(Number::from(24.0))
@@ -388,8 +388,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("mult"),
 				args: vec![
-					Expression::from(Number::from(-3.1)),
-					Expression::from(Number::from(3)),
+					Expression::from(-3.1),
+					Expression::from(3),
 				],
 			}),
 			Ok(Number::from(-9.3))
@@ -415,8 +415,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("div"),
 				args: vec![
-					Expression::from(Number::from(4)),
-					Expression::from(Number::from(2)),
+					Expression::from(4),
+					Expression::from(2),
 				],
 			}),
 			Ok(Number::from(2))
@@ -425,8 +425,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("div"),
 				args: vec![
-					Expression::from(Number::from(-9)),
-					Expression::from(Number::from(3)),
+					Expression::from(-9),
+					Expression::from(3),
 				],
 			}),
 			Ok(Number::from(-3))
@@ -435,8 +435,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("div"),
 				args: vec![
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4)),
+					Expression::from(3),
+					Expression::from(4),
 				],
 			}),
 			Ok(Number::from(-1))
@@ -445,8 +445,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("div"),
 				args: vec![
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4.0)),
+					Expression::from(3),
+					Expression::from(4.0),
 				],
 			}),
 			Ok(Number::from(0.75))
@@ -455,8 +455,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("div"),
 				args: vec![
-					Expression::from(Number::from(-6.0)),
-					Expression::from(Number::from(3)),
+					Expression::from(-6.0),
+					Expression::from(3),
 				],
 			}),
 			Ok(Number::from(-2.0))
@@ -472,9 +472,9 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("div"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
-					Expression::from(Number::from(3)),
+					Expression::from(1),
+					Expression::from(2),
+					Expression::from(3),
 				],
 			}),
 			Err(EvalError::ArgCount)
@@ -483,12 +483,12 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("div"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4)),
-					Expression::from(Number::from(5)),
-					Expression::from(Number::from(6)),
+					Expression::from(1),
+					Expression::from(2),
+					Expression::from(3),
+					Expression::from(4),
+					Expression::from(5),
+					Expression::from(6),
 				],
 			}),
 			Err(EvalError::ArgCount)
@@ -497,8 +497,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("div"),
 				args: vec![
-					Expression::from(Number::from(4)),
-					Expression::from(Number::from(0)),
+					Expression::from(4),
+					Expression::from(0),
 				],
 			}),
 			Err(EvalError::Math)
@@ -517,8 +517,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("remainder"),
 				args: vec![
-					Expression::from(Number::from(4)),
-					Expression::from(Number::from(2)),
+					Expression::from(4),
+					Expression::from(2),
 				],
 			}),
 			Ok(Number::from(0))
@@ -527,8 +527,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("remainder"),
 				args: vec![
-					Expression::from(Number::from(-8)),
-					Expression::from(Number::from(3)),
+					Expression::from(-8),
+					Expression::from(3),
 				],
 			}),
 			Ok(Number::from(1))
@@ -537,8 +537,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("remainder"),
 				args: vec![
-					Expression::from(Number::from(8)),
-					Expression::from(Number::from(3)),
+					Expression::from(8),
+					Expression::from(3),
 				],
 			}),
 			Ok(Number::from(2))
@@ -547,8 +547,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("remainder"),
 				args: vec![
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4)),
+					Expression::from(3),
+					Expression::from(4),
 				],
 			}),
 			Ok(Number::from(3))
@@ -557,8 +557,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("remainder"),
 				args: vec![
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4.0)),
+					Expression::from(3),
+					Expression::from(4.0),
 				],
 			}),
 			Ok(Number::from(3.0))
@@ -567,8 +567,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("remainder"),
 				args: vec![
-					Expression::from(Number::from(6.0)),
-					Expression::from(Number::from(3)),
+					Expression::from(6.0),
+					Expression::from(3),
 				],
 			}),
 			Ok(Number::from(0.0))
@@ -584,9 +584,9 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("remainder"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
-					Expression::from(Number::from(3)),
+					Expression::from(1),
+					Expression::from(2),
+					Expression::from(3),
 				],
 			}),
 			Err(EvalError::ArgCount)
@@ -595,12 +595,12 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("remainder"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4)),
-					Expression::from(Number::from(5)),
-					Expression::from(Number::from(6)),
+					Expression::from(1),
+					Expression::from(2),
+					Expression::from(3),
+					Expression::from(4),
+					Expression::from(5),
+					Expression::from(6),
 				],
 			}),
 			Err(EvalError::ArgCount)
@@ -616,42 +616,42 @@ mod tests {
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("exp"),
-				args: vec![ Expression::from(Number::from(10)) ],
+				args: vec![ Expression::from(10) ],
 			}),
 			Ok(Number::from(22026.465794806718))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("exp"),
-				args: vec![ Expression::from(Number::from(0)) ],
+				args: vec![ Expression::from(0) ],
 			}),
 			Ok(Number::from(1.0))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("exp"),
-				args: vec![ Expression::from(Number::from(-5)) ],
+				args: vec![ Expression::from(-5) ],
 			}),
 			Ok(Number::from(0.006737946999085467))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("exp"),
-				args: vec![ Expression::from(Number::from(2.5)) ],
+				args: vec![ Expression::from(2.5) ],
 			}),
 			Ok(Number::from(12.18249396070))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("exp"),
-				args: vec![ Expression::from(Number::from(0.0)) ],
+				args: vec![ Expression::from(0.0) ],
 			}),
 			Ok(Number::from(1.0))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("exp"),
-				args: vec![ Expression::from(Number::from(-3.1)) ],
+				args: vec![ Expression::from(-3.1) ],
 			}),
 			Ok(Number::from(0.0450492023935578))
 		);
@@ -666,8 +666,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("exp"),
 				args: vec![
-					Expression::from(Number::from(-3.1)),
-					Expression::from(Number::from(3)),
+					Expression::from(-3.1),
+					Expression::from(3),
 				],
 			}),
 			Err(EvalError::ArgCount)
@@ -684,42 +684,42 @@ mod tests {
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("exp2"),
-				args: vec![ Expression::from(Number::from(10)) ],
+				args: vec![ Expression::from(10) ],
 			}),
 			Ok(Number::from(1024.0))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("exp2"),
-				args: vec![ Expression::from(Number::from(0)) ],
+				args: vec![ Expression::from(0) ],
 			}),
 			Ok(Number::from(1.0))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("exp2"),
-				args: vec![ Expression::from(Number::from(-5)) ],
+				args: vec![ Expression::from(-5) ],
 			}),
 			Ok(Number::from(0.03125))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("exp2"),
-				args: vec![ Expression::from(Number::from(2.5)) ],
+				args: vec![ Expression::from(2.5) ],
 			}),
 			Ok(Number::from(5.656854249492381))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("exp2"),
-				args: vec![ Expression::from(Number::from(0.0)) ],
+				args: vec![ Expression::from(0.0) ],
 			}),
 			Ok(Number::from(1.0))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("exp2"),
-				args: vec![ Expression::from(Number::from(-3.1)) ],
+				args: vec![ Expression::from(-3.1) ],
 			}),
 			Ok(Number::from(0.11662912394210093))
 		);
@@ -734,8 +734,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("exp2"),
 				args: vec![
-					Expression::from(Number::from(-3.1)),
-					Expression::from(Number::from(3)),
+					Expression::from(-3.1),
+					Expression::from(3),
 				],
 			}),
 			Err(EvalError::ArgCount)
@@ -752,8 +752,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("pow"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
+					Expression::from(1),
+					Expression::from(2),
 				],
 			}),
 			Ok(Number::from(1))
@@ -762,8 +762,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("pow"),
 				args: vec![
-					Expression::from(Number::from(-1)),
-					Expression::from(Number::from(5)),
+					Expression::from(-1),
+					Expression::from(5),
 				],
 			}),
 			Ok(Number::from(-1))
@@ -772,8 +772,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("pow"),
 				args: vec![
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4)),
+					Expression::from(3),
+					Expression::from(4),
 				],
 			}),
 			Ok(Number::from(81))
@@ -782,8 +782,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("pow"),
 				args: vec![
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4.0)),
+					Expression::from(3),
+					Expression::from(4.0),
 				],
 			}),
 			Ok(Number::from(81.0))
@@ -792,8 +792,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("pow"),
 				args: vec![
-					Expression::from(Number::from(-3.1)),
-					Expression::from(Number::from(3)),
+					Expression::from(-3.1),
+					Expression::from(3),
 				],
 			}),
 			Ok(Number::from(-29.791))
@@ -809,7 +809,7 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("pow"),
 				args: vec![
-					Expression::from(Number::from(1)),
+					Expression::from(1),
 				],
 			}),
 			Err(EvalError::ArgCount)
@@ -818,9 +818,9 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("pow"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
-					Expression::from(Number::from(3)),
+					Expression::from(1),
+					Expression::from(2),
+					Expression::from(3),
 				],
 			}),
 			Err(EvalError::ArgCount)
@@ -829,12 +829,12 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("pow"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4)),
-					Expression::from(Number::from(5)),
-					Expression::from(Number::from(6)),
+					Expression::from(1),
+					Expression::from(2),
+					Expression::from(3),
+					Expression::from(4),
+					Expression::from(5),
+					Expression::from(6),
 				],
 			}),
 			Err(EvalError::ArgCount)
@@ -850,42 +850,42 @@ mod tests {
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("log"),
-				args: vec![ Expression::from(Number::from(10)) ],
+				args: vec![ Expression::from(10) ],
 			}),
 			Ok(Number::from(2.302585092994046))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("log"),
-				args: vec![ Expression::from(Number::from(0)) ],
+				args: vec![ Expression::from(0) ],
 			}),
 			Err(EvalError::Math)
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("log"),
-				args: vec![ Expression::from(Number::from(-5)) ],
+				args: vec![ Expression::from(-5) ],
 			}),
 			Ok(Number::from(0.03125))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("log"),
-				args: vec![ Expression::from(Number::from(2.5)) ],
+				args: vec![ Expression::from(2.5) ],
 			}),
 			Ok(Number::from(5.656854249492381))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("log"),
-				args: vec![ Expression::from(Number::from(0.0)) ],
+				args: vec![ Expression::from(0.0) ],
 			}),
 			Ok(Number::from(1.0))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("log"),
-				args: vec![ Expression::from(Number::from(-3.1)) ],
+				args: vec![ Expression::from(-3.1) ],
 			}),
 			Ok(Number::from(0.11662912394210093))
 		);
@@ -900,8 +900,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("log"),
 				args: vec![
-					Expression::from(Number::from(-3.1)),
-					Expression::from(Number::from(3)),
+					Expression::from(-3.1),
+					Expression::from(3),
 				],
 			}),
 			Err(EvalError::ArgCount)
@@ -917,49 +917,49 @@ mod tests {
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("sqrt"),
-				args: vec![ Expression::from(Number::from(16)) ],
+				args: vec![ Expression::from(16) ],
 			}),
 			Ok(Number::from(4.0))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("sqrt"),
-				args: vec![ Expression::from(Number::from(10)) ],
+				args: vec![ Expression::from(10) ],
 			}),
 			Ok(Number::from(3.1622776601683795))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("sqrt"),
-				args: vec![ Expression::from(Number::from(0)) ],
+				args: vec![ Expression::from(0) ],
 			}),
 			Ok(Number::from(0.0))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("sqrt"),
-				args: vec![ Expression::from(Number::from(-5)) ],
+				args: vec![ Expression::from(-5) ],
 			}),
 			Err(EvalError::Math)
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("sqrt"),
-				args: vec![ Expression::from(Number::from(2.5)) ],
+				args: vec![ Expression::from(2.5) ],
 			}),
 			Ok(Number::from(1.5811388300841898))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("sqrt"),
-				args: vec![ Expression::from(Number::from(0.0)) ],
+				args: vec![ Expression::from(0.0) ],
 			}),
 			Ok(Number::from(0.0))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("sqrt"),
-				args: vec![ Expression::from(Number::from(-3.1)) ],
+				args: vec![ Expression::from(-3.1) ],
 			}),
 			Err(EvalError::Math)
 		);
@@ -974,8 +974,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("sqrt"),
 				args: vec![
-					Expression::from(Number::from(-3.1)),
-					Expression::from(Number::from(3)),
+					Expression::from(-3.1),
+					Expression::from(3),
 				],
 			}),
 			Err(EvalError::ArgCount)
@@ -991,49 +991,49 @@ mod tests {
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("cbrt"),
-				args: vec![ Expression::from(Number::from(8)) ],
+				args: vec![ Expression::from(8) ],
 			}),
 			Ok(Number::from(2.0))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("cbrt"),
-				args: vec![ Expression::from(Number::from(10)) ],
+				args: vec![ Expression::from(10) ],
 			}),
 			Ok(Number::from(2.154434690031884))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("cbrt"),
-				args: vec![ Expression::from(Number::from(0)) ],
+				args: vec![ Expression::from(0) ],
 			}),
 			Ok(Number::from(0.0))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("cbrt"),
-				args: vec![ Expression::from(Number::from(-5)) ],
+				args: vec![ Expression::from(-5) ],
 			}),
 			Err(EvalError::Math)
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("cbrt"),
-				args: vec![ Expression::from(Number::from(2.5)) ],
+				args: vec![ Expression::from(2.5) ],
 			}),
 			Ok(Number::from(1.3572088082974534))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("cbrt"),
-				args: vec![ Expression::from(Number::from(0.0)) ],
+				args: vec![ Expression::from(0.0) ],
 			}),
 			Ok(Number::from(0.0))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("cbrt"),
-				args: vec![ Expression::from(Number::from(-3.1)) ],
+				args: vec![ Expression::from(-3.1) ],
 			}),
 			Err(EvalError::Math)
 		);
@@ -1048,8 +1048,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("cbrt"),
 				args: vec![
-					Expression::from(Number::from(-3.1)),
-					Expression::from(Number::from(3)),
+					Expression::from(-3.1),
+					Expression::from(3),
 				],
 			}),
 			Err(EvalError::ArgCount)
@@ -1068,8 +1068,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("hypot"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
+					Expression::from(1),
+					Expression::from(2),
 				],
 			}),
 			Ok(Number::from(2.23606797749979))
@@ -1078,8 +1078,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("hypot"),
 				args: vec![
-					Expression::from(Number::from(-1)),
-					Expression::from(Number::from(5)),
+					Expression::from(-1),
+					Expression::from(5),
 				],
 			}),
 			Ok(Number::from(5.0990195135927845))
@@ -1088,10 +1088,10 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("hypot"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4)),
+					Expression::from(1),
+					Expression::from(2),
+					Expression::from(3),
+					Expression::from(4),
 				],
 			}),
 			Ok(Number::from(5.477225575051661))
@@ -1100,10 +1100,10 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("hypot"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4.0)),
+					Expression::from(1),
+					Expression::from(2),
+					Expression::from(3),
+					Expression::from(4.0),
 				],
 			}),
 			Ok(Number::from(5.477225575051661))
@@ -1112,8 +1112,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("hypot"),
 				args: vec![
-					Expression::from(Number::from(-3.1)),
-					Expression::from(Number::from(3)),
+					Expression::from(-3.1),
+					Expression::from(3),
 				],
 			}),
 			Ok(Number::from(4.313930922024598))
@@ -1122,7 +1122,7 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("hypot"),
 				args: vec![
-					Expression::from(Number::from(1)),
+					Expression::from(1),
 				],
 			}),
 			Ok(Number::from(1.0))
@@ -1148,8 +1148,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("max"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
+					Expression::from(1),
+					Expression::from(2),
 				],
 			}),
 			Ok(Number::from(2))
@@ -1158,8 +1158,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("max"),
 				args: vec![
-					Expression::from(Number::from(-1)),
-					Expression::from(Number::from(5)),
+					Expression::from(-1),
+					Expression::from(5),
 				],
 			}),
 			Ok(Number::from(5))
@@ -1168,10 +1168,10 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("max"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4)),
+					Expression::from(1),
+					Expression::from(2),
+					Expression::from(3),
+					Expression::from(4),
 				],
 			}),
 			Ok(Number::from(4))
@@ -1180,10 +1180,10 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("max"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4.0)),
+					Expression::from(1),
+					Expression::from(2),
+					Expression::from(3),
+					Expression::from(4.0),
 				],
 			}),
 			Ok(Number::from(4.0))
@@ -1192,8 +1192,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("max"),
 				args: vec![
-					Expression::from(Number::from(-3.1)),
-					Expression::from(Number::from(3)),
+					Expression::from(-3.1),
+					Expression::from(3),
 				],
 			}),
 			Ok(Number::from(3))
@@ -1202,7 +1202,7 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("max"),
 				args: vec![
-					Expression::from(Number::from(1)),
+					Expression::from(1),
 				],
 			}),
 			Ok(Number::from(1))
@@ -1228,8 +1228,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("min"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
+					Expression::from(1),
+					Expression::from(2),
 				],
 			}),
 			Ok(Number::from(1))
@@ -1238,8 +1238,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("min"),
 				args: vec![
-					Expression::from(Number::from(-1)),
-					Expression::from(Number::from(5)),
+					Expression::from(-1),
+					Expression::from(5),
 				],
 			}),
 			Ok(Number::from(-1))
@@ -1248,10 +1248,10 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("min"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4)),
+					Expression::from(1),
+					Expression::from(2),
+					Expression::from(3),
+					Expression::from(4),
 				],
 			}),
 			Ok(Number::from(1))
@@ -1260,10 +1260,10 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("min"),
 				args: vec![
-					Expression::from(Number::from(1)),
-					Expression::from(Number::from(2)),
-					Expression::from(Number::from(3)),
-					Expression::from(Number::from(4.0)),
+					Expression::from(1),
+					Expression::from(2),
+					Expression::from(3),
+					Expression::from(4.0),
 				],
 			}),
 			Ok(Number::from(1))
@@ -1272,8 +1272,8 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("min"),
 				args: vec![
-					Expression::from(Number::from(-3.1)),
-					Expression::from(Number::from(3)),
+					Expression::from(-3.1),
+					Expression::from(3),
 				],
 			}),
 			Ok(Number::from(-3.1))
@@ -1282,7 +1282,7 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("min"),
 				args: vec![
-					Expression::from(Number::from(1)),
+					Expression::from(1),
 				],
 			}),
 			Ok(Number::from(1))
@@ -1303,12 +1303,12 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("add"),
 				args: vec![
-					Expression::from(Number::from(5)),
+					Expression::from(5),
 					Expression::Function {
 						name: String::from("mult"),
 						args: vec![
-							Expression::from(Number::from(2)),
-							Expression::from(Number::from(4)),
+							Expression::from(2),
+							Expression::from(4),
 						],
 					},
 				],
@@ -1319,12 +1319,12 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("sub"),
 				args: vec![
-					Expression::from(Number::from(100.0)),
+					Expression::from(100.0),
 					Expression::Function {
 						name: String::from("pow"),
 						args: vec![
-							Expression::from(Number::from(2)),
-							Expression::from(Number::from(6)),
+							Expression::from(2),
+							Expression::from(6),
 						],
 					},
 				],
@@ -1376,7 +1376,7 @@ mod tests {
 				eval_expression(Expression::Function {
 					name: String::from("neg"),
 					args: vec![
-						Expression::from(Number::from(int_a)),
+						int_a.into()
 					]
 				}),
 				Ok(Number::from(-int_a))
