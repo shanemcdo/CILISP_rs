@@ -2043,8 +2043,100 @@ mod tests {
 			);
 
 			// max
+			let int_max = int_a.max(int_b).max(int_c).max(int_d);
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: "max".into(),
+					args: vec![
+						int_a.into(),
+						int_b.into(),
+						int_c.into(),
+						int_d.into(),
+					]
+				}),
+				Ok(int_max.into())
+			);
+			let float_max = float_a.max(float_b).max(float_c).max(float_d);
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: "max".into(),
+					args: vec![
+						float_a.into(),
+						float_b.into(),
+						float_c.into(),
+						float_d.into(),
+					]
+				}),
+				Ok(float_max.into())
+			);
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: "max".into(),
+					args: vec![
+						int_a.into(),
+						int_b.into(),
+						int_c.into(),
+						int_d.into(),
+						float_a.into(),
+						float_b.into(),
+						float_c.into(),
+						float_d.into(),
+					]
+				}),
+				Ok(if (int_max as f32) > float_max {
+					int_max.into()
+				} else {
+					float_max.into()
+				})
+			);
 
 			// min
+			let int_min = int_a.min(int_b).min(int_c).min(int_d);
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: "min".into(),
+					args: vec![
+						int_a.into(),
+						int_b.into(),
+						int_c.into(),
+						int_d.into(),
+					]
+				}),
+				Ok(int_min.into())
+			);
+			let float_min = float_a.min(float_b).min(float_c).min(float_d);
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: "min".into(),
+					args: vec![
+						float_a.into(),
+						float_b.into(),
+						float_c.into(),
+						float_d.into(),
+					]
+				}),
+				Ok(float_min.into())
+			);
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: "min".into(),
+					args: vec![
+						int_a.into(),
+						int_b.into(),
+						int_c.into(),
+						int_d.into(),
+						float_a.into(),
+						float_b.into(),
+						float_c.into(),
+						float_d.into(),
+					]
+				}),
+				Ok(if (int_min as f32) > float_min {
+					int_min.into()
+				} else {
+					float_min.into()
+				})
+			);
 
 		}
 	}
