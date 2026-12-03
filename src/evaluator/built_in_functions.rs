@@ -1,6 +1,6 @@
-use super::{ExpressionResult, Expression, EvalError};
+use super::{ExpressionResult, Expression, EvalError, Number};
 
-pub fn get_builtin_function(name: &str) -> Option<&dyn Fn(&Vec<Expression>) -> ExpressionResult> {
+pub fn get_builtin_function(name: &str) -> Option<&dyn Fn(&[Expression]) -> ExpressionResult> {
 	match name {
 		"neg" => Some(&eval_neg),
 		"abs" => Some(&eval_abs),
@@ -21,18 +21,41 @@ pub fn get_builtin_function(name: &str) -> Option<&dyn Fn(&Vec<Expression>) -> E
 	}
 }
 
-fn eval_neg(args: &Vec<Expression>) -> ExpressionResult { unimplemented!() }
-fn eval_abs(args: &Vec<Expression>) -> ExpressionResult { unimplemented!() }
-fn eval_add(args: &Vec<Expression>) -> ExpressionResult { unimplemented!() }
-fn eval_sub(args: &Vec<Expression>) -> ExpressionResult { unimplemented!() }
-fn eval_mult(args: &Vec<Expression>) -> ExpressionResult { unimplemented!() }
-fn eval_div(args: &Vec<Expression>) -> ExpressionResult { unimplemented!() }
-fn eval_remainder(args: &Vec<Expression>) -> ExpressionResult { unimplemented!() }
-fn eval_exp(args: &Vec<Expression>) -> ExpressionResult { unimplemented!() }
-fn eval_exp2(args: &Vec<Expression>) -> ExpressionResult { unimplemented!() }
-fn eval_pow(args: &Vec<Expression>) -> ExpressionResult { unimplemented!() }
-fn eval_log(args: &Vec<Expression>) -> ExpressionResult { unimplemented!() }
-fn eval_sqrt(args: &Vec<Expression>) -> ExpressionResult { unimplemented!() }
-fn eval_hypot(args: &Vec<Expression>) -> ExpressionResult { unimplemented!() }
-fn eval_max(args: &Vec<Expression>) -> ExpressionResult { unimplemented!() }
-fn eval_min(args: &Vec<Expression>) -> ExpressionResult { unimplemented!() }
+fn eval_neg(args: &[Expression]) -> ExpressionResult { 
+	let [ ref expr ] = args[..] else {
+		return Err(EvalError::ArgCount);
+	};
+	let number = expr.eval()?;
+	Ok(match number {
+		Number::Int(i) => (-i).into(),
+		Number::Float(f) => (-f).into(),
+	})
+}
+
+fn eval_abs(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+
+fn eval_add(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+
+fn eval_sub(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+
+fn eval_mult(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+
+fn eval_div(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+
+fn eval_remainder(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+
+fn eval_exp(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+
+fn eval_exp2(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+
+fn eval_pow(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+
+fn eval_log(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+
+fn eval_sqrt(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+
+fn eval_hypot(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+
+fn eval_max(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+
+fn eval_min(args: &[Expression]) -> ExpressionResult { unimplemented!() }
