@@ -6,6 +6,13 @@ pub enum Expression {
 	Function { name: String, args: Vec<Expression> }
 }
 
+impl<T: Into<Number>> From<T> for Expression {
+	fn from(val: T) -> Self {
+		Self::Number(val.into())
+	}
+}
+
+
 #[derive(PartialEq, Debug, Copy, Clone)]
 pub enum Number {
 	Int(i64),
