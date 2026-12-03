@@ -9,8 +9,24 @@ pub enum EvalError {
 
 pub type ExpressionResult = Result<Number, EvalError>;
 
+impl Expression {
+	pub fn eval(&self) -> ExpressionResult {
+		match &self {
+			Expression::Number(num) => Ok(*num),
+			Expression::Function { name, args } => {
+				Ok((match name.as_str() {
+					"one" => 1,
+					"two" => 2,
+					"three" => 3,
+					_ => 0
+				}).into())
+			}
+		}
+	}
+}
+
 pub fn eval_expression(expr: Expression) -> ExpressionResult {
-	unimplemented!();
+	expr.eval()
 }
 
 fn eval_function(expr: Expression) -> ExpressionResult {
