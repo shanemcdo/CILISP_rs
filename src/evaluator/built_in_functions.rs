@@ -22,14 +22,10 @@ pub fn get_builtin_function(name: &str) -> Option<&dyn Fn(&[Expression]) -> Expr
 }
 
 fn eval_neg(args: &[Expression]) -> ExpressionResult { 
-	let [ ref expr ] = args[..] else {
-		return Err(EvalError::ArgCount);
-	};
-	let number = expr.eval()?;
-	Ok(match number {
-		Number::Int(i) => (-i).into(),
-		Number::Float(f) => (-f).into(),
-	})
+	match args[..] {
+		[ ref expr ] => Ok(-expr.eval()?),
+		_ => Err(EvalError::ArgCount),
+	}
 }
 
 fn eval_abs(args: &[Expression]) -> ExpressionResult { unimplemented!() }
