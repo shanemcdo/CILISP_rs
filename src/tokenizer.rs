@@ -144,8 +144,8 @@ mod tests {
 		assert_eq!(Token::LParen, Token::LParen);
 		assert_eq!(Token::RParen, Token::RParen);
 		assert_ne!(Token::LParen, Token::RParen);
-		assert_eq!(Token::Ident(String::from("add")), Token::Ident(String::from("add")));
-		assert_ne!(Token::Ident(String::from("add")), Token::Ident(String::from("sub")));
+		assert_eq!(Token::Ident("add".into()), Token::Ident("add".into()));
+		assert_ne!(Token::Ident("add".into()), Token::Ident("sub".into()));
 		assert_eq!(Token::Sign(Sign::Plus), Token::Sign(Sign::Plus));
 		assert_eq!(Token::Sign(Sign::Minus), Token::Sign(Sign::Minus));
 		assert_ne!(Token::Sign(Sign::Plus), Token::Sign(Sign::Minus));
@@ -158,15 +158,15 @@ mod tests {
 	#[test]
 	fn tokenizing_paren() {
 		assert_eq!(
-			tokenize_string(String::from("(")),
+			tokenize_string("(".into()),
 			Ok(vec![ Token::LParen ])
 		);
 		assert_eq!(
-			tokenize_string(String::from(")")),
+			tokenize_string(")".into()),
 			Ok(vec![ Token::RParen ])
 		);
 		assert_eq!(
-			tokenize_string(String::from("( )")),
+			tokenize_string("( )".into()),
 			Ok(vec![ Token::LParen, Token::RParen ])
 		);
 	}
@@ -174,23 +174,23 @@ mod tests {
 	#[test]
 	fn tokenizing_sign() {
 		assert_eq!(
-			tokenize_string(String::from("-")),
+			tokenize_string("-".into()),
 			Ok(vec![ Token::Sign(Sign::Minus) ])
 		);
 		assert_eq!(
-			tokenize_string(String::from("+")),
+			tokenize_string("+".into()),
 			Ok(vec![ Token::Sign(Sign::Plus) ])
 		);
 		assert_eq!(
-			tokenize_string(String::from("+++")),
+			tokenize_string("+++".into()),
 			Ok(vec![ Token::Sign(Sign::Plus), Token::Sign(Sign::Plus), Token::Sign(Sign::Plus) ])
 		);
 		assert_eq!(
-			tokenize_string(String::from("---")),
+			tokenize_string("---".into()),
 			Ok(vec![ Token::Sign(Sign::Minus), Token::Sign(Sign::Minus), Token::Sign(Sign::Minus) ])
 		);
 		assert_eq!(
-			tokenize_string(String::from("+-+-+-")),
+			tokenize_string("+-+-+-".into()),
 			Ok(vec![ Token::Sign(Sign::Plus), Token::Sign(Sign::Minus), Token::Sign(Sign::Plus), Token::Sign(Sign::Minus), Token::Sign(Sign::Plus), Token::Sign(Sign::Minus) ])
 		);
 	}
@@ -198,33 +198,33 @@ mod tests {
 	#[test]
 	fn tokenizing_ident() {
 		assert_eq!(
-			tokenize_string(String::from("add")),
-			Ok(vec![ Token::Ident(String::from("add")) ])
+			tokenize_string("add".into()),
+			Ok(vec![ Token::Ident("add".into()) ])
 		);
 		assert_eq!(
-			tokenize_string(String::from("add sub div mult")),
+			tokenize_string("add sub div mult".into()),
 			Ok(vec![
-				Token::Ident(String::from("add")),
-				Token::Ident(String::from("sub")),
-				Token::Ident(String::from("div")),
-				Token::Ident(String::from("mult")),
+				Token::Ident("add".into()),
+				Token::Ident("sub".into()),
+				Token::Ident("div".into()),
+				Token::Ident("mult".into()),
 			])
 		);
 		assert_eq!(
-			tokenize_string(String::from("abc def dsdlkasmldkamslkdml ghi")),
+			tokenize_string("abc def dsdlkasmldkamslkdml ghi".into()),
 			Ok(vec![
-				Token::Ident(String::from("abc")),
-				Token::Ident(String::from("def")),
-				Token::Ident(String::from("dsdlkasmldkamslkdml")),
-				Token::Ident(String::from("ghi")),
+				Token::Ident("abc".into()),
+				Token::Ident("def".into()),
+				Token::Ident("dsdlkasmldkamslkdml".into()),
+				Token::Ident("ghi".into()),
 			])
 		);
 		assert_eq!(
-			tokenize_string(String::from("abc_123 abc_def exp2")),
+			tokenize_string("abc_123 abc_def exp2".into()),
 			Ok(vec![
-				Token::Ident(String::from("abc_123")),
-				Token::Ident(String::from("abc_def")),
-				Token::Ident(String::from("exp2")),
+				Token::Ident("abc_123".into()),
+				Token::Ident("abc_def".into()),
+				Token::Ident("exp2".into()),
 			])
 		);
 	}
@@ -232,15 +232,15 @@ mod tests {
 	#[test]
 	fn tokenizing_int() {
 		assert_eq!(
-			tokenize_string(String::from("1")),
+			tokenize_string("1".into()),
 			Ok(vec![ Token::Int(1) ])
 		);
 		assert_eq!(
-			tokenize_string(String::from("1000000")),
+			tokenize_string("1000000".into()),
 			Ok(vec![ Token::Int(1_000_000) ])
 		);
 		assert_eq!(
-			tokenize_string(String::from("1 2 213123123 3")),
+			tokenize_string("1 2 213123123 3".into()),
 			Ok(vec![
 				Token::Int(1),
 				Token::Int(2),
@@ -258,19 +258,19 @@ mod tests {
 	#[test]
 	fn tokenizing_float() {
 		assert_eq!(
-			tokenize_string(String::from("1.0")),
+			tokenize_string("1.0".into()),
 			Ok(vec![ Token::Float(1.0) ])
 		);
 		assert_eq!(
-			tokenize_string(String::from("1.5")),
+			tokenize_string("1.5".into()),
 			Ok(vec![ Token::Float(1.5) ])
 		);
 		assert_eq!(
-			tokenize_string(String::from("1000000.0")),
+			tokenize_string("1000000.0".into()),
 			Ok(vec![ Token::Float(1_000_000.0) ])
 		);
 		assert_eq!(
-			tokenize_string(String::from("1.0 2.5 213123123.1 3.333")),
+			tokenize_string("1.0 2.5 213123123.1 3.333".into()),
 			Ok(vec![
 				Token::Float(1.0),
 				Token::Float(2.5),
@@ -283,10 +283,10 @@ mod tests {
 	#[test]
 	fn tokenizing_expr() {
 		assert_eq!(
-			tokenize_string(String::from("(add 1 2 3)")),
+			tokenize_string("(add 1 2 3)".into()),
 			Ok(vec![
 				Token::LParen,
-				Token::Ident(String::from("add")),
+				Token::Ident("add".into()),
 				Token::Int(1),
 				Token::Int(2),
 				Token::Int(3),
@@ -294,20 +294,20 @@ mod tests {
 			])
 		);
 		assert_eq!(
-			tokenize_string(String::from("(sub 3.5 2)")),
+			tokenize_string("(sub 3.5 2)".into()),
 			Ok(vec![
 				Token::LParen,
-				Token::Ident(String::from("sub")),
+				Token::Ident("sub".into()),
 				Token::Float(3.5),
 				Token::Int(2),
 				Token::RParen,
 			])
 		);
 		assert_eq!(
-			tokenize_string(String::from("(mult -2.5 3)")),
+			tokenize_string("(mult -2.5 3)".into()),
 			Ok(vec![
 				Token::LParen,
-				Token::Ident(String::from("mult")),
+				Token::Ident("mult".into()),
 				Token::Sign(Sign::Minus),
 				Token::Float(2.5),
 				Token::Int(3),

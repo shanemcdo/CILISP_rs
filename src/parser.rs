@@ -202,14 +202,14 @@ mod tests {
 		assert_eq!(
 			parse_tokens(vec![
 				Token::LParen,
-				Token::Ident(String::from("add")),
+				Token::Ident("add".into()),
 				Token::Int(1),
 				Token::Float(2.5),
 				Token::Int(5),
 				Token::RParen,
 			]),
 			Ok(Expression::Function {
-				name: String::from("add"),
+				name: "add".into(),
 				args: vec![
 					Expression::from(1),
 					Expression::from(2.5),
@@ -220,14 +220,14 @@ mod tests {
 		assert_eq!(
 			parse_tokens(vec![
 				Token::LParen,
-				Token::Ident(String::from("mult")),
+				Token::Ident("mult".into()),
 				Token::Int(2),
 				Token::Sign(Sign::Minus),
 				Token::Int(1),
 				Token::RParen,
 			]),
 			Ok(Expression::Function {
-				name: String::from("mult"),
+				name: "mult".into(),
 				args: vec![
 					Expression::from(2),
 					Expression::from(-1),
@@ -237,21 +237,21 @@ mod tests {
 		assert_eq!(
 			parse_tokens(vec![
 				Token::LParen,
-				Token::Ident(String::from("sub")),
+				Token::Ident("sub".into()),
 				Token::Int(50),
 				Token::LParen,
-				Token::Ident(String::from("div")),
+				Token::Ident("div".into()),
 				Token::Int(50),
 				Token::Int(2),
 				Token::RParen,
 				Token::RParen,
 			]),
 			Ok(Expression::Function {
-				name: String::from("sub"),
+				name: "sub".into(),
 				args: vec![
 					Expression::from(50),
 					Expression::Function {
-						name: String::from("div"),
+						name: "div".into(),
 						args: vec![
 							Expression::from(50),
 							Expression::from(2),
@@ -282,7 +282,7 @@ mod tests {
 		);
 		assert_eq!(
 			parse_tokens(vec![
-				Token::Ident(String::from("add")),
+				Token::Ident("add".into()),
 			]),
 			Err(ParseError::Invalid)
 		);
@@ -306,10 +306,10 @@ mod tests {
 		assert_eq!(
 			parse_tokens(vec![
 				Token::LParen,
-				Token::Ident(String::from("sub")),
+				Token::Ident("sub".into()),
 				Token::Int(50),
 				Token::LParen,
-				Token::Ident(String::from("div")),
+				Token::Ident("div".into()),
 				Token::Int(50),
 				Token::Int(2),
 				Token::RParen,
@@ -319,7 +319,7 @@ mod tests {
 		assert_eq!(
 			parse_tokens(vec![
 				Token::LParen,
-				Token::Ident(String::from("add")),
+				Token::Ident("add".into()),
 				Token::Int(0),
 				Token::Int(1),
 				Token::Int(2),
