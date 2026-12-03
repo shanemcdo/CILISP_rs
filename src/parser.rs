@@ -10,6 +10,7 @@ pub enum Expression {
 pub enum Number {
 	Int(i64),
 	Float(f32),
+	NAN
 }
 
 #[derive(PartialEq, Debug)]
