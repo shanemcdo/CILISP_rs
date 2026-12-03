@@ -227,6 +227,15 @@ mod tests {
 			eval_expression(Expression::Function {
 				name: String::from("add"),
 				args: vec![
+					Expression::Number(Number::Int(1)),
+				],
+			}),
+			Ok(Number::Float(1.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("add"),
+				args: vec![
 				],
 			}),
 			Ok(Number::Int(0))
@@ -1056,8 +1065,75 @@ mod tests {
 	#[test]
 	fn eval_hypot() {
 		assert_eq!(
-			eval_expression(Expression::Number(Number::Int(10))),
-			Ok(Number::Int(10))
+			eval_expression(Expression::Function {
+				name: String::from("hypot"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+					Expression::Number(Number::Int(2)),
+				],
+			}),
+			Ok(Number::Float(2.23606797749979))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("hypot"),
+				args: vec![
+					Expression::Number(Number::Int(-1)),
+					Expression::Number(Number::Int(5)),
+				],
+			}),
+			Ok(Number::Float(5.0990195135927845))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("hypot"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+					Expression::Number(Number::Int(2)),
+					Expression::Number(Number::Int(3)),
+					Expression::Number(Number::Int(4)),
+				],
+			}),
+			Ok(Number::Float(5.477225575051661))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("hypot"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+					Expression::Number(Number::Int(2)),
+					Expression::Number(Number::Int(3)),
+					Expression::Number(Number::Float(4.0)),
+				],
+			}),
+			Ok(Number::Float(5.477225575051661))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("hypot"),
+				args: vec![
+					Expression::Number(Number::Float(-3.1)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Ok(Number::Float(4.313930922024598))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("hypot"),
+				args: vec![
+					Expression::Number(Number::Int(1)),
+				],
+			}),
+			Ok(Number::Float(1.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("hypot"),
+				args: vec![
+				],
+			}),
+			Ok(Number::Float(0.0))
 		);
 	}
 
