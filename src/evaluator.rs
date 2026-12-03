@@ -1376,22 +1376,32 @@ mod tests {
 			assert_eq!(
 				eval_expression(Expression::Function {
 					name: "neg".into(),
-					args: vec![
-						int_a.into()
-					]
+					args: vec![ int_a.into() ]
 				}),
 				Ok((-int_a).into())
 			);
 			assert_eq!(
 				eval_expression(Expression::Function {
 					name: "neg".into(),
-					args: vec![
-						float_a.into()
-					]
+					args: vec![ float_a.into() ]
 				}),
 				Ok((-float_a).into())
 			);
 			// abs
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: "abs".into(),
+					args: vec![ int_a.into() ]
+				}),
+				Ok(int_a.abs().into())
+			);
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: "abs".into(),
+					args: vec![ float_a.into() ]
+				}),
+				Ok(float_a.abs().into())
+			);
 			// add
 			// sub
 			// mult
