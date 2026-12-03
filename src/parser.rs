@@ -12,6 +12,27 @@ pub enum Number {
 	Float(f32),
 }
 
+impl Number {
+	fn to_float(&self) -> Self {
+		match self {
+			Self::Int(i) => Self::Float(*i as f32),
+			Self::Float(_) => *self,
+		}
+	}
+}
+
+impl From<i64> for Number {
+	fn from(number: i64) -> Self {
+		Self::Int(number)
+	}
+}
+
+impl From<f32> for Number {
+	fn from(number: f32) -> Self {
+		Self::Float(number)
+	}
+}
+
 #[derive(PartialEq, Debug)]
 pub enum ParseError {
 	Incomplete,
