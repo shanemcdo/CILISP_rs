@@ -384,4 +384,13 @@ mod tests {
 		assert_eq!(Number::Int(10), 10i64.into());
 		assert_eq!(Number::Float(10.0), 10.0.into());
 	}
+
+	#[test]
+	fn expression_from() {
+		assert_eq!(Expression::Number(Number::from(10)), Expression::from(10));
+		assert_eq!(Expression::Number(Number::from(10.0)), Expression::from(10.0));
+		assert_eq!(Expression::Number(Number::from(10)), 10i64.into());
+		assert_eq!(Expression::Number(Number::from(10.0)), 10.0.into());
+
+	}
 }
