@@ -219,6 +219,14 @@ mod tests {
 				Token::Ident(String::from("ghi")),
 			])
 		);
+		assert_eq!(
+			tokenize_string(String::from("abc_123 abc_def exp2")),
+			Ok(vec![
+				Token::Ident(String::from("abc_123")),
+				Token::Ident(String::from("abc_def")),
+				Token::Ident(String::from("exp2")),
+			])
+		);
 	}
 
 	#[test]
