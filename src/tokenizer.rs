@@ -69,7 +69,7 @@ impl Tokenizer {
 					None => return Ok(None),
 				}
 				State::Ident => match ch {
-					Some('a'..='z' | 'A'..='Z') => partial.push(ch.unwrap()),
+					Some('a'..='z' | 'A'..='Z' | '_' | '0'..='9') => partial.push(ch.unwrap()),
 					_ => {
 						if ch.is_some() {
 							self.unget_character();
