@@ -376,4 +376,12 @@ mod tests {
 			Err(ParseError::Empty)
 		);
 	}
+
+	#[test]
+	fn number_from() {
+		assert_eq!(Number::Int(10), Number::from(10));
+		assert_eq!(Number::Float(10.0), Number::from(10.0));
+		assert_eq!(Number::Int(10), 10i64.into());
+		assert_eq!(Number::Float(10.0), 10.0.into());
+	}
 }
