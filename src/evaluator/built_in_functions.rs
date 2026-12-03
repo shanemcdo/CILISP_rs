@@ -28,7 +28,12 @@ fn eval_neg(args: &[Expression]) -> ExpressionResult {
 	}
 }
 
-fn eval_abs(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+fn eval_abs(args: &[Expression]) -> ExpressionResult { 
+	match args[..] {
+		[ ref expr ] => Ok(expr.eval()?.abs()),
+		_ => Err(EvalError::ArgCount),
+	}
+}
 
 fn eval_add(args: &[Expression]) -> ExpressionResult { unimplemented!() }
 

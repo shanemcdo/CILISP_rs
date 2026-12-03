@@ -99,10 +99,17 @@ impl Rem for Number {
 }
 
 impl Number {
-	pub fn to_float(&self) -> Self {
+	pub fn to_float(self) -> Self {
 		match self {
-			Self::Int(i) => Self::Float(*i as f32),
-			Self::Float(_) => *self,
+			Self::Int(i) => (i as f32).into(),
+			Self::Float(_)    => self,
+		}
+	}
+
+	pub fn abs(self) -> Self {
+		match self {
+			Self::Int(i)   => i.abs().into(),
+			Self::Float(f) => f.abs().into(),
 		}
 	}
 }
