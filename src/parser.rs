@@ -6,11 +6,10 @@ pub enum Expression {
 	Function { name: String, args: Vec<Expression> }
 }
 
-#[derive(PartialEq, Debug)]
+#[derive(PartialEq, Debug, Copy, Clone)]
 pub enum Number {
 	Int(i64),
 	Float(f32),
-	NAN
 }
 
 #[derive(PartialEq, Debug)]
