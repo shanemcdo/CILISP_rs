@@ -1,4 +1,5 @@
 mod built_in_functions;
+mod number_methods;
 
 use built_in_functions::get_builtin_function;
 use super::parser::{Expression, Number};
