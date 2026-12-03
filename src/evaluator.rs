@@ -334,7 +334,7 @@ mod tests {
 
 	// mult
 	// n-ary
-	// 
+	//
 	// returns the product of the operands
 	// return type depends on operand types
 	// if given no inputs, prints warning and returns 1 as an integer
@@ -1356,6 +1356,46 @@ mod tests {
 			}),
 			Err(EvalError::InvalidFunction),
 		);
+	}
+
+	#[test]
+	fn random_looping_tests() {
+		for _ in 0..=10000 {
+			let int_a: i64 = rand::random();
+			let int_b: i64 = rand::random();
+			let int_c: i64 = rand::random();
+			let int_d: i64 = rand::random();
+			let float_a: f32 = rand::random();
+			let float_b: f32 = rand::random();
+			let float_c: f32 = rand::random();
+			let float_d: f32 = rand::random();
+
+			
+			// neg
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: String::from("neg"),
+					args: vec![
+						Expression::Number(Number::Int(int_a)),
+					]
+				}),
+				Ok(Number::Int(-int_a))
+			);
+			// abs
+			// add
+			// sub
+			// mult
+			// div
+			// remainder
+			// exp
+			// exp2
+			// pow
+			// log
+			// sqrt
+			// hypot
+			// max
+			// min
+		}
 	}
 
 }
