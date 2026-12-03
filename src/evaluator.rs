@@ -1300,8 +1300,36 @@ mod tests {
 	#[test]
 	fn eval_nested() {
 		assert_eq!(
-			eval_expression(Expression::Number(Number::Int(10))),
-			Ok(Number::Int(10))
+			eval_expression(Expression::Function {
+				name: String::from("add"),
+				args: vec![
+					Expression::Number(Number::Int(5)),
+					Expression::Function {
+						name: String::from("mult"),
+						args: vec![
+							Expression::Number(Number::Int(2)),
+							Expression::Number(Number::Int(4)),
+						],
+					},
+				],
+			}),
+			Ok(Number::Int(14))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("sub"),
+				args: vec![
+					Expression::Number(Number::Float(100.0)),
+					Expression::Function {
+						name: String::from("pow"),
+						args: vec![
+							Expression::Number(Number::Int(2)),
+							Expression::Number(Number::Int(6)),
+						],
+					},
+				],
+			}),
+			Ok(Number::Float(36.0))
 		);
 	}
 
