@@ -1336,8 +1336,25 @@ mod tests {
 	#[test]
 	fn eval_invalid_function_name() {
 		assert_eq!(
-			eval_expression(Expression::Number(Number::Int(10))),
-			Ok(Number::Int(10))
+			eval_expression(Expression::Function {
+				name: String::from("def_12314"),
+				args: vec![ ],
+			}),
+			Err(EvalError::InvalidFunction),
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("abc"),
+				args: vec![ ],
+			}),
+			Err(EvalError::InvalidFunction),
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("sub2"),
+				args: vec![ ],
+			}),
+			Err(EvalError::InvalidFunction),
 		);
 	}
 
