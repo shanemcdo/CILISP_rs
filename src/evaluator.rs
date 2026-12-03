@@ -1,4 +1,8 @@
+mod built_in_functions;
+
+use built_in_functions::get_builtin_function;
 use super::parser::{Expression, Number};
+
 
 #[derive(PartialEq, Debug)]
 pub enum EvalError {
@@ -14,12 +18,10 @@ impl Expression {
 		match &self {
 			Expression::Number(num) => Ok(*num),
 			Expression::Function { name, args } => {
-				Ok((match name.as_str() {
-					"one" => 1,
-					"two" => 2,
-					"three" => 3,
-					_ => 0
-				}).into())
+				if let Some(function) = get_builtin_function(name.as_str()) {
+					return function(args);
+				};
+				Err(EvalError::InvalidFunction)
 			}
 		}
 	}
@@ -27,10 +29,6 @@ impl Expression {
 
 pub fn eval_expression(expr: Expression) -> ExpressionResult {
 	expr.eval()
-}
-
-fn eval_function(expr: Expression) -> ExpressionResult {
-	unimplemented!();
 }
 
 #[cfg(test)]
