@@ -34,7 +34,11 @@ mod tests {
 		);
 		assert_eq!(
 			eval_expression(300.9.into()),
-			Ok(-300.9.into())
+			Ok(300.9.into())
+		);
+		assert_eq!(
+			eval_expression((-300.9).into()),
+			Ok((-300.9).into())
 		);
 	}
 
