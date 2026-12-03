@@ -1,4 +1,4 @@
-use std::ops::{Neg, Add, Sub, Mul, Div, Rem};
+use std::ops::{Neg, Add, Sub, Mul, Div, Rem, AddAssign};
 
 use super::tokenizer::{Token, Sign};
 
@@ -42,6 +42,12 @@ impl Add for Number {
 			(Self::Float(self_inner) , Self::Int(other_inner))   => (self_inner        + other_inner as f32).into(),
 			(Self::Float(self_inner) , Self::Float(other_inner)) => (self_inner        + other_inner       ).into(),
 		}
+	}
+}
+
+impl AddAssign for Number {
+	fn add_assign(&mut self, other: Self) { 
+		*self = *self + other;
 	}
 }
 

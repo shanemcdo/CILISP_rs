@@ -35,7 +35,13 @@ fn eval_abs(args: &[Expression]) -> ExpressionResult {
 	}
 }
 
-fn eval_add(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+fn eval_add(args: &[Expression]) -> ExpressionResult { 
+	let mut res = 0.into();
+	for arg in args {
+		res += arg.eval()?;
+	}
+	Ok(res)
+}
 
 fn eval_sub(args: &[Expression]) -> ExpressionResult { unimplemented!() }
 
