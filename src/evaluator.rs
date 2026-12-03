@@ -24,8 +24,8 @@ mod tests {
 	#[test]
 	fn eval_number() {
 		assert_eq!(
-			eval_expression(Expression::from(10)),
-			Ok(Number::from(10))
+			eval_expression(10.into()),
+			Ok(10.into())
 		);
 	}
 
