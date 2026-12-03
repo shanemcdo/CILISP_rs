@@ -906,8 +906,63 @@ mod tests {
 	#[test]
 	fn eval_sqrt() {
 		assert_eq!(
-			eval_expression(Expression::Number(Number::Int(10))),
-			Ok(Number::Int(10))
+			eval_expression(Expression::Function {
+				name: String::from("sqrt"),
+				args: vec![ Expression::Number(Number::Int(10)) ],
+			}),
+			Ok(Number::Float(3.1622776601683795))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("sqrt"),
+				args: vec![ Expression::Number(Number::Int(0)) ],
+			}),
+			Ok(Number::Float(0.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("sqrt"),
+				args: vec![ Expression::Number(Number::Int(-5)) ],
+			}),
+			Err(EvalError::Math)
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("sqrt"),
+				args: vec![ Expression::Number(Number::Float(2.5)) ],
+			}),
+			Ok(Number::Float(1.5811388300841898))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("sqrt"),
+				args: vec![ Expression::Number(Number::Float(0.0)) ],
+			}),
+			Ok(Number::Float(0.0))
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("sqrt"),
+				args: vec![ Expression::Number(Number::Float(-3.1)) ],
+			}),
+			Err(EvalError::Math)
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("sqrt"),
+				args: vec![ ],
+			}),
+			Err(EvalError::ArgCount)
+		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("sqrt"),
+				args: vec![
+					Expression::Number(Number::Float(-3.1)),
+					Expression::Number(Number::Int(3)),
+				],
+			}),
+			Err(EvalError::ArgCount)
 		);
 	}
 
