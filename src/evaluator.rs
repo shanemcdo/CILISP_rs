@@ -19,6 +19,7 @@ fn eval_function(expr: Expression) -> ExpressionResult {
 
 #[cfg(test)]
 mod tests {
+	use core::f32;
 	use super::*;
 
 	#[test]
@@ -852,7 +853,7 @@ mod tests {
 				name: "log".into(),
 				args: vec![ 10.into() ],
 			}),
-			Ok(2.302585092994046.into())
+			Ok(f32::consts::LN_10.into())
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
