@@ -20,7 +20,7 @@ pub enum Number {
 }
 
 impl Number {
-	fn to_float(&self) -> Self {
+	pub fn to_float(&self) -> Self {
 		match self {
 			Self::Int(i) => Self::Float(*i as f32),
 			Self::Float(_) => *self,
