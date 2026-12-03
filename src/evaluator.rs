@@ -28,6 +28,14 @@ mod tests {
 			eval_expression(10.into()),
 			Ok(10.into())
 		);
+		assert_eq!(
+			eval_expression(3.5.into()),
+			Ok(3.5.into())
+		);
+		assert_eq!(
+			eval_expression(300.9.into()),
+			Ok(-300.9.into())
+		);
 	}
 
 	// neg
