@@ -4,6 +4,7 @@ use super::parser::{Expression, Number};
 pub enum EvalError {
 	ArgCount,
 	InvalidFunction,
+	Math
 }
 
 pub type ExpressionResult = Result<Number, EvalError>;
@@ -483,6 +484,16 @@ mod tests {
 			}),
 			Err(EvalError::ArgCount)
 		);
+		assert_eq!(
+			eval_expression(Expression::Function {
+				name: String::from("div"),
+				args: vec![
+					Expression::Number(Number::Int(4)),
+					Expression::Number(Number::Int(0)),
+				],
+			}),
+			Err(EvalError::Math)
+		);
 	}
 
 	// remainder
@@ -832,14 +843,14 @@ mod tests {
 				name: String::from("log"),
 				args: vec![ Expression::Number(Number::Int(10)) ],
 			}),
-			Ok(Number::Float(1024.0))
+			Ok(Number::Float(2.302585092994046))
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: String::from("log"),
 				args: vec![ Expression::Number(Number::Int(0)) ],
 			}),
-			Ok(Number::Float(1.0))
+			Err(EvalError::Math)
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
