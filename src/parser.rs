@@ -111,8 +111,8 @@ impl Parser {
 			token = self.get_token();
 		};
 		match token {
-			Some(Token::Int(int)) => Ok(Expression::Number(Number::from(i64::from(*int) * if negative { -1 } else { 1 }))),
-			Some(Token::Float(float)) => Ok(Expression::Number(Number::from(float * if negative { -1.0 } else { 1.0 }))),
+			Some(Token::Int(int)) => Ok(Expression::from(i64::from(*int) * if negative { -1 } else { 1 })),
+			Some(Token::Float(float)) => Ok(Expression::from(float * if negative { -1.0 } else { 1.0 })),
 			_ => Err(ParseError::Invalid)
 		}
 	}
@@ -143,27 +143,27 @@ mod tests {
 			parse_tokens(vec![
 				Token::Int(10),
 			]),
-			Ok(Expression::Number(Number::from(10)))
+			Ok(Expression::from(10))
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::Int(2),
 			]),
-			Ok(Expression::Number(Number::from(2)))
+			Ok(Expression::from(2))
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::Sign(Sign::Plus),
 				Token::Int(1),
 			]),
-			Ok(Expression::Number(Number::from(1)))
+			Ok(Expression::from(1))
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::Sign(Sign::Minus),
 				Token::Int(4),
 			]),
-			Ok(Expression::Number(Number::from(-4)))
+			Ok(Expression::from(-4))
 		);
 	}
 
@@ -173,27 +173,27 @@ mod tests {
 			parse_tokens(vec![
 				Token::Float(10.5),
 			]),
-			Ok(Expression::Number(Number::from(10.5)))
+			Ok(Expression::from(10.5))
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::Float(2.1),
 			]),
-			Ok(Expression::Number(Number::from(2.1)))
+			Ok(Expression::from(2.1))
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::Sign(Sign::Plus),
 				Token::Float(1.0),
 			]),
-			Ok(Expression::Number(Number::from(1.0)))
+			Ok(Expression::from(1.0))
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::Sign(Sign::Minus),
 				Token::Float(4.03),
 			]),
-			Ok(Expression::Number(Number::from(-4.03)))
+			Ok(Expression::from(-4.03))
 		);
 	}
 
@@ -211,9 +211,9 @@ mod tests {
 			Ok(Expression::Function {
 				name: String::from("add"),
 				args: vec![
-					Expression::Number(Number::from(1)),
-					Expression::Number(Number::from(2.5)),
-					Expression::Number(Number::from(5)),
+					Expression::from(1),
+					Expression::from(2.5),
+					Expression::from(5),
 				],
 			})
 		);
@@ -229,8 +229,8 @@ mod tests {
 			Ok(Expression::Function {
 				name: String::from("mult"),
 				args: vec![
-					Expression::Number(Number::from(2)),
-					Expression::Number(Number::from(-1)),
+					Expression::from(2),
+					Expression::from(-1),
 				],
 			})
 		);
@@ -249,12 +249,12 @@ mod tests {
 			Ok(Expression::Function {
 				name: String::from("sub"),
 				args: vec![
-					Expression::Number(Number::from(50)),
+					Expression::from(50),
 					Expression::Function {
 						name: String::from("div"),
 						args: vec![
-							Expression::Number(Number::from(50)),
-							Expression::Number(Number::from(2)),
+							Expression::from(50),
+							Expression::from(2),
 						],
 					}
 				],
@@ -394,10 +394,9 @@ mod tests {
 
 	#[test]
 	fn expression_from() {
-		assert_eq!(Expression::Number(Number::from(10)), Expression::from(10));
-		assert_eq!(Expression::Number(Number::from(10.0)), Expression::from(10.0));
-		assert_eq!(Expression::Number(Number::from(10)), 10i64.into());
-		assert_eq!(Expression::Number(Number::from(10.0)), 10.0.into());
-
+		assert_eq!(Expression::from(10), Expression::from(10));
+		assert_eq!(Expression::from(10.0), Expression::from(10.0));
+		assert_eq!(Expression::from(10), 10i64.into());
+		assert_eq!(Expression::from(10.0), 10.0.into());
 	}
 }
