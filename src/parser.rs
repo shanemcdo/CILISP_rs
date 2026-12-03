@@ -143,27 +143,27 @@ mod tests {
 			parse_tokens(vec![
 				Token::Int(10),
 			]),
-			Ok(Expression::from(10))
+			Ok(10.into())
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::Int(2),
 			]),
-			Ok(Expression::from(2))
+			Ok(2.into())
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::Sign(Sign::Plus),
 				Token::Int(1),
 			]),
-			Ok(Expression::from(1))
+			Ok(1.into())
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::Sign(Sign::Minus),
 				Token::Int(4),
 			]),
-			Ok(Expression::from(-4))
+			Ok((-4).into())
 		);
 	}
 
@@ -173,27 +173,27 @@ mod tests {
 			parse_tokens(vec![
 				Token::Float(10.5),
 			]),
-			Ok(Expression::from(10.5))
+			Ok(10.5.into())
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::Float(2.1),
 			]),
-			Ok(Expression::from(2.1))
+			Ok(2.1.into())
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::Sign(Sign::Plus),
 				Token::Float(1.0),
 			]),
-			Ok(Expression::from(1.0))
+			Ok(1.0.into())
 		);
 		assert_eq!(
 			parse_tokens(vec![
 				Token::Sign(Sign::Minus),
 				Token::Float(4.03),
 			]),
-			Ok(Expression::from(-4.03))
+			Ok((-4.03).into())
 		);
 	}
 
@@ -211,9 +211,9 @@ mod tests {
 			Ok(Expression::Function {
 				name: "add".into(),
 				args: vec![
-					Expression::from(1),
-					Expression::from(2.5),
-					Expression::from(5),
+					1.into(),
+					2.5.into(),
+					5.into(),
 				],
 			})
 		);
@@ -229,8 +229,8 @@ mod tests {
 			Ok(Expression::Function {
 				name: "mult".into(),
 				args: vec![
-					Expression::from(2),
-					Expression::from(-1),
+					2.into(),
+					(-1).into(),
 				],
 			})
 		);
@@ -249,12 +249,12 @@ mod tests {
 			Ok(Expression::Function {
 				name: "sub".into(),
 				args: vec![
-					Expression::from(50),
+					50.into(),
 					Expression::Function {
 						name: "div".into(),
 						args: vec![
-							Expression::from(50),
-							Expression::from(2),
+							50.into(),
+							2.into(),
 						],
 					}
 				],
