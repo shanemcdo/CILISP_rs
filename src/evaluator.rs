@@ -1370,7 +1370,6 @@ mod tests {
 			let float_b: f32 = rand::random();
 			let float_c: f32 = rand::random();
 			let float_d: f32 = rand::random();
-
 			
 			// neg
 			assert_eq!(
@@ -1451,7 +1450,7 @@ mod tests {
 						int_d.into(),
 					]
 				}),
-				Ok((int_b + int_c + int_c + int_d).into())
+				Ok((int_a + int_b + int_c + int_d).into())
 			);
 			assert_eq!(
 				eval_expression(Expression::Function {
@@ -1604,7 +1603,7 @@ mod tests {
 						int_d.into(),
 					]
 				}),
-				Ok((int_b * int_c * int_c * int_d).into())
+				Ok((int_a * int_b * int_c * int_d).into())
 			);
 			assert_eq!(
 				eval_expression(Expression::Function {
@@ -1645,7 +1644,7 @@ mod tests {
 						float_d.into(),
 					]
 				}),
-				Ok((float_b * float_c * float_c * float_d).into())
+				Ok((float_a * float_b * float_c * float_d).into())
 			);
 
 			// div
@@ -1937,8 +1936,111 @@ mod tests {
 			);
 
 			// sqrt
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: "sqrt".into(),
+					args: vec![ int_a.into() ]
+				}),
+				Ok((int_a as f32).sqrt().into())
+			);
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: "sqrt".into(),
+					args: vec![ float_a.into() ]
+				}),
+				Ok(float_a.sqrt().into())
+			);
 
 			// hypot
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: "hypot".into(),
+					args: vec![ ]
+				}),
+				Ok(1.into())
+			);
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: "hypot".into(),
+					args: vec![
+						int_a.into(),
+					]
+				}),
+				Ok(int_a.into())
+			);
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: "hypot".into(),
+					args: vec![
+						int_a.into(),
+						int_b.into(),
+					]
+				}),
+				Ok(((int_a as f32).hypot(int_b as f32)).into())
+			);
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: "hypot".into(),
+					args: vec![
+						int_b.into(),
+						int_c.into(),
+					]
+				}),
+				Ok(((int_b as f32).hypot(int_c as f32)).into())
+			);
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: "hypot".into(),
+					args: vec![
+						int_a.into(),
+						int_b.into(),
+						int_c.into(),
+						int_d.into(),
+					]
+				}),
+				Ok(((int_a as f32).hypot(int_b as f32).hypot(int_c as f32).hypot(int_d as f32)).into())
+			);
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: "hypot".into(),
+					args: vec![
+						float_a.into(),
+					]
+				}),
+				Ok(float_a.into())
+			);
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: "hypot".into(),
+					args: vec![
+						float_a.into(),
+						float_b.into(),
+					]
+				}),
+				Ok((float_a.hypot(float_b)).into())
+			);
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: "hypot".into(),
+					args: vec![
+						float_b.into(),
+						float_c.into(),
+					]
+				}),
+				Ok((float_b.hypot(float_c)).into())
+			);
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: "hypot".into(),
+					args: vec![
+						float_a.into(),
+						float_b.into(),
+						float_c.into(),
+						float_d.into(),
+					]
+				}),
+				Ok(float_a.hypot(float_b).hypot(float_c).hypot(float_d).into())
+			);
 
 			// max
 
