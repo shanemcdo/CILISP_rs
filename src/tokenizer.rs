@@ -56,7 +56,7 @@ impl Tokenizer {
 					Some(')') => return Ok(Some(Token::RParen)),
 					Some('-') => return Ok(Some(Token::Sign(Sign::Minus))),
 					Some('+') => return Ok(Some(Token::Sign(Sign::Plus))),
-					Some('a'..='z' | 'A'..='Z') => {
+					Some('a'..='z' | 'A'..='Z' | '_') => {
 						state = State::Ident;
 						partial.push(ch.unwrap());
 					},
