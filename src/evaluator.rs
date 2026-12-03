@@ -1381,6 +1381,15 @@ mod tests {
 				}),
 				Ok(Number::from(-int_a))
 			);
+			assert_eq!(
+				eval_expression(Expression::Function {
+					name: String::from("neg"),
+					args: vec![
+						float_a.into()
+					]
+				}),
+				Ok(Number::from(-float_a))
+			);
 			// abs
 			// add
 			// sub
