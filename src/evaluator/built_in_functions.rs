@@ -102,7 +102,18 @@ fn eval_exp2(args: &[Expression]) -> ExpressionResult {
 	}
 }
 
-fn eval_pow(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+fn eval_pow(args: &[Expression]) -> ExpressionResult { 
+	match args[..] {
+		[ ref expr1, ref expr2 ] => match (expr1.eval()?, expr2.eval()?){
+			(Number::Int(_)                 , Number::Int(other_inner)) if other_inner < 0 => Err(EvalError::Math),
+			(Number::Int(self_inner)   , Number::Int(other_inner)) => Ok(self_inner.pow(other_inner as u32).into()),
+			(Number::Int(self_inner)   , Number::Float(other_inner)) => Ok((self_inner as f32).powf(other_inner).into()),
+			(Number::Float(self_inner) , Number::Int(other_inner))   => Ok(self_inner.powf(other_inner as f32).into()),
+			(Number::Float(self_inner) , Number::Float(other_inner)) => Ok(self_inner.powf(other_inner).into()),
+		},
+		_ => Err(EvalError::ArgCount),
+	}
+}
 
 fn eval_log(args: &[Expression]) -> ExpressionResult { unimplemented!() }
 

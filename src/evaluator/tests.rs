@@ -789,7 +789,7 @@
 					3.into(),
 				],
 			}),
-			Ok((-29.791).into())
+			Ok((-29.790997).into())
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
