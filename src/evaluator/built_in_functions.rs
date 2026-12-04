@@ -145,6 +145,18 @@ fn eval_hypot(args: &[Expression]) -> ExpressionResult {
 	Ok(res)
 }
 
-fn eval_max(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+fn eval_max(args: &[Expression]) -> ExpressionResult { 
+	let Some(first) = args.first() else { 
+		return Err(EvalError::ArgCount);
+	};
+	let mut res = first.eval()?;
+	for arg in args {
+		let num = arg.eval()?;
+		if res.to_float() < num.to_float() {
+			res = num;
+		}
+	}
+	Ok(res)
+}
 
 fn eval_min(args: &[Expression]) -> ExpressionResult { unimplemented!() }
