@@ -52,7 +52,13 @@ fn eval_sub(args: &[Expression]) -> ExpressionResult {
 	}
 }
 
-fn eval_mult(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+fn eval_mult(args: &[Expression]) -> ExpressionResult { 
+	let mut res = 1.into();
+	for arg in args {
+		res *= arg.eval()?;
+	}
+	Ok(res)
+}
 
 fn eval_div(args: &[Expression]) -> ExpressionResult { unimplemented!() }
 

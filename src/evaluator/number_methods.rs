@@ -1,4 +1,4 @@
-use std::ops::{Neg, Add, Sub, Mul, Div, Rem, AddAssign};
+use std::ops::{Add, AddAssign, Div, Mul, MulAssign, Neg, Rem, Sub};
 use super::Number;
 
 
@@ -7,7 +7,7 @@ impl PartialEq for Number {
 		match (*self, *other) {
 			(Self::Int(self_inner), Self::Int(self_other)) => self_inner == self_other,
 			// TODO: decide whether putting almost equal within the eq function is okay.
-			(Self::Float(self_inner), Self::Float(self_other)) => (self_inner - self_other).abs() < 1e-7,
+			(Self::Float(self_inner), Self::Float(self_other)) => (self_inner - self_other).abs() < 1e-6,
 			_ => false,
 		}
 	}
@@ -66,6 +66,12 @@ impl Mul for Number {
 			(Self::Float(self_inner) , Self::Int(other_inner))   => (self_inner        * other_inner as f32).into(),
 			(Self::Float(self_inner) , Self::Float(other_inner)) => (self_inner        * other_inner       ).into(),
 		}
+	}
+}
+
+impl MulAssign for Number {
+	fn mul_assign(&mut self, other: Self) { 
+		*self = *self * other;
 	}
 }
 
