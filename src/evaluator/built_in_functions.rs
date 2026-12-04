@@ -16,6 +16,7 @@ pub fn get_builtin_function(name: &str) -> Option<&dyn Fn(&[Expression]) -> Expr
 		"pow" => Some(&eval_pow),
 		"log" => Some(&eval_log),
 		"sqrt" => Some(&eval_sqrt),
+		"cbrt" => Some(&eval_cbrt),
 		"hypot" => Some(&eval_hypot),
 		"max" => Some(&eval_max),
 		"min" => Some(&eval_min),
@@ -132,6 +133,17 @@ fn eval_sqrt(args: &[Expression]) -> ExpressionResult {
 			Number::Float(..0.0) |
 			Number::Int(..0) => Err(EvalError::Math),
 			num => Ok(num.sqrt()),
+		}
+		_ => Err(EvalError::ArgCount),
+	}
+}
+
+fn eval_cbrt(args: &[Expression]) -> ExpressionResult { 
+	match args[..] {
+		[ ref expr ] => match expr.eval()? {
+			Number::Float(..0.0) |
+			Number::Int(..0) => Err(EvalError::Math),
+			num => Ok(num.cbrt()),
 		}
 		_ => Err(EvalError::ArgCount),
 	}

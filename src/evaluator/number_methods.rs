@@ -133,6 +133,10 @@ impl Number {
 		self.to_float().sqrt().into()
 	}
 
+	pub fn cbrt(self) -> Self {
+		self.to_float().cbrt().into()
+	}
+
 	pub fn hypot(self, other: Self) -> Self {
 		self.to_float().hypot(other.to_float()).into()
 	}
