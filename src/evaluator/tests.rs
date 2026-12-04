@@ -248,7 +248,7 @@
 					2.into(),
 				],
 			}),
-			Ok(3.into())
+			Ok((-1).into())
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
@@ -258,7 +258,7 @@
 					5.into(),
 				],
 			}),
-			Ok(4.into())
+			Ok((-6).into())
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
@@ -268,7 +268,7 @@
 					4.into(),
 				],
 			}),
-			Ok(10.into())
+			Ok((-1).into())
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
@@ -278,7 +278,7 @@
 					4.0.into(),
 				],
 			}),
-			Ok(10.0.into())
+			Ok((-1.0).into())
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
@@ -288,7 +288,7 @@
 					3.into(),
 				],
 			}),
-			Ok((-0.1).into())
+			Ok((-6.1).into())
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {

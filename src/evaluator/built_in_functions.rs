@@ -1,3 +1,5 @@
+use crate::evaluator::EvalError::ArgCount;
+
 use super::{ExpressionResult, Expression, EvalError, Number};
 
 pub fn get_builtin_function(name: &str) -> Option<&dyn Fn(&[Expression]) -> ExpressionResult> {
@@ -43,7 +45,12 @@ fn eval_add(args: &[Expression]) -> ExpressionResult {
 	Ok(res)
 }
 
-fn eval_sub(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+fn eval_sub(args: &[Expression]) -> ExpressionResult {
+	match args[..] {
+		[ ref expr1, ref expr2 ] => Ok(expr1.eval()? - expr2.eval()?),
+		_ => Err(EvalError::ArgCount),
+	}
+}
 
 fn eval_mult(args: &[Expression]) -> ExpressionResult { unimplemented!() }
 
