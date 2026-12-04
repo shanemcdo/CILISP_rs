@@ -88,9 +88,19 @@ fn eval_remainder(args: &[Expression]) -> ExpressionResult {
 	}
 }
 
-fn eval_exp(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+fn eval_exp(args: &[Expression]) -> ExpressionResult { 
+	match args[..] {
+		[ ref expr ] => Ok(expr.eval()?.exp()),
+		_ => Err(EvalError::ArgCount),
+	}
+}
 
-fn eval_exp2(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+fn eval_exp2(args: &[Expression]) -> ExpressionResult { 
+	match args[..] {
+		[ ref expr ] => Ok(expr.eval()?.exp2()),
+		_ => Err(EvalError::ArgCount),
+	}
+}
 
 fn eval_pow(args: &[Expression]) -> ExpressionResult { unimplemented!() }
 

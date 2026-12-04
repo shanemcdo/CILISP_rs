@@ -116,4 +116,18 @@ impl Number {
 			Self::Float(f) => f.abs().into(),
 		}
 	}
+
+	pub fn exp(self) -> Self {
+		(match self {
+			Self::Int(i)   => i as f32,
+			Self::Float(f) => f,
+		}).exp().into()
+	}
+
+	pub fn exp2(self) -> Self {
+		(match self {
+			Self::Int(i)   => i as f32,
+			Self::Float(f) => f,
+		}).exp2().into()
+	}
 }
