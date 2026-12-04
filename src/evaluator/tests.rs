@@ -1,4 +1,3 @@
-	use core::f32;
 	use super::*;
 
 	#[test]
@@ -845,7 +844,7 @@
 				name: "log".into(),
 				args: vec![ 10.into() ],
 			}),
-			Ok(f32::consts::LN_10.into())
+			Ok(core::f32::consts::LN_10.into())
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
@@ -859,28 +858,28 @@
 				name: "log".into(),
 				args: vec![ (-5).into() ],
 			}),
-			Ok(0.03125.into())
+			Err(EvalError::Math)
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: "log".into(),
 				args: vec![ 2.5.into() ],
 			}),
-			Ok(5.656854249492381.into())
+			Ok(0.9162907318741551.into())
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: "log".into(),
 				args: vec![ 0.0.into() ],
 			}),
-			Ok(1.0.into())
+			Err(EvalError::Math)
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
 				name: "log".into(),
 				args: vec![ (-3.1).into() ],
 			}),
-			Ok(0.11662912394210093.into())
+			Err(EvalError::Math)
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {

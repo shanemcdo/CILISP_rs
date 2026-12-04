@@ -115,7 +115,16 @@ fn eval_pow(args: &[Expression]) -> ExpressionResult {
 	}
 }
 
-fn eval_log(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+fn eval_log(args: &[Expression]) -> ExpressionResult { 
+	match args[..] {
+		[ ref expr ] => match expr.eval()? {
+			Number::Float(..=0.0) |
+			Number::Int(..=0) => Err(EvalError::Math),
+			num => Ok(num.log()),
+		},
+		_ => Err(EvalError::ArgCount),
+	}
+}
 
 fn eval_sqrt(args: &[Expression]) -> ExpressionResult { unimplemented!() }
 

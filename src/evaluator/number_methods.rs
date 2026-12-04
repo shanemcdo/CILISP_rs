@@ -130,4 +130,11 @@ impl Number {
 			Self::Float(f) => f,
 		}).exp2().into()
 	}
+
+	pub fn log(self) -> Self {
+		(match self {
+			Self::Int(i)   => i as f32,
+			Self::Float(f) => f,
+		}).ln().into()
+	}
 }
