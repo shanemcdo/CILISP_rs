@@ -38,7 +38,7 @@ impl Add for Number {
 }
 
 impl AddAssign for Number {
-	fn add_assign(&mut self, other: Self) { 
+	fn add_assign(&mut self, other: Self) {
 		*self = *self + other;
 	}
 }
@@ -70,7 +70,7 @@ impl Mul for Number {
 }
 
 impl MulAssign for Number {
-	fn mul_assign(&mut self, other: Self) { 
+	fn mul_assign(&mut self, other: Self) {
 		*self = *self * other;
 	}
 }

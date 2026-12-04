@@ -24,21 +24,21 @@ pub fn get_builtin_function(name: &str) -> Option<&dyn Fn(&[Expression]) -> Expr
 	}
 }
 
-fn eval_neg(args: &[Expression]) -> ExpressionResult { 
+fn eval_neg(args: &[Expression]) -> ExpressionResult {
 	match args[..] {
 		[ ref expr ] => Ok(-expr.eval()?),
 		_ => Err(EvalError::ArgCount),
 	}
 }
 
-fn eval_abs(args: &[Expression]) -> ExpressionResult { 
+fn eval_abs(args: &[Expression]) -> ExpressionResult {
 	match args[..] {
 		[ ref expr ] => Ok(expr.eval()?.abs()),
 		_ => Err(EvalError::ArgCount),
 	}
 }
 
-fn eval_add(args: &[Expression]) -> ExpressionResult { 
+fn eval_add(args: &[Expression]) -> ExpressionResult {
 	let mut res = 0.into();
 	for arg in args {
 		res += arg.eval()?;
@@ -53,7 +53,7 @@ fn eval_sub(args: &[Expression]) -> ExpressionResult {
 	}
 }
 
-fn eval_mult(args: &[Expression]) -> ExpressionResult { 
+fn eval_mult(args: &[Expression]) -> ExpressionResult {
 	let mut res = 1.into();
 	for arg in args {
 		res *= arg.eval()?;
@@ -61,7 +61,7 @@ fn eval_mult(args: &[Expression]) -> ExpressionResult {
 	Ok(res)
 }
 
-fn eval_div(args: &[Expression]) -> ExpressionResult { 
+fn eval_div(args: &[Expression]) -> ExpressionResult {
 	match args[..] {
 		[ ref expr1, ref expr2 ] => {
 			let num2 = expr2.eval()?;
@@ -75,7 +75,7 @@ fn eval_div(args: &[Expression]) -> ExpressionResult {
 	}
 }
 
-fn eval_remainder(args: &[Expression]) -> ExpressionResult { 
+fn eval_remainder(args: &[Expression]) -> ExpressionResult {
 	match args[..] {
 		[ ref expr1, ref expr2 ] => {
 			let num2 = expr2.eval()?;
@@ -89,21 +89,21 @@ fn eval_remainder(args: &[Expression]) -> ExpressionResult {
 	}
 }
 
-fn eval_exp(args: &[Expression]) -> ExpressionResult { 
+fn eval_exp(args: &[Expression]) -> ExpressionResult {
 	match args[..] {
 		[ ref expr ] => Ok(expr.eval()?.exp()),
 		_ => Err(EvalError::ArgCount),
 	}
 }
 
-fn eval_exp2(args: &[Expression]) -> ExpressionResult { 
+fn eval_exp2(args: &[Expression]) -> ExpressionResult {
 	match args[..] {
 		[ ref expr ] => Ok(expr.eval()?.exp2()),
 		_ => Err(EvalError::ArgCount),
 	}
 }
 
-fn eval_pow(args: &[Expression]) -> ExpressionResult { 
+fn eval_pow(args: &[Expression]) -> ExpressionResult {
 	match args[..] {
 		[ ref expr1, ref expr2 ] => match (expr1.eval()?, expr2.eval()?){
 			(Number::Int(_)                 , Number::Int(..=0)) => Err(EvalError::Math),
@@ -116,7 +116,7 @@ fn eval_pow(args: &[Expression]) -> ExpressionResult {
 	}
 }
 
-fn eval_log(args: &[Expression]) -> ExpressionResult { 
+fn eval_log(args: &[Expression]) -> ExpressionResult {
 	match args[..] {
 		[ ref expr ] => match expr.eval()? {
 			Number::Float(..=0.0) |
@@ -127,7 +127,7 @@ fn eval_log(args: &[Expression]) -> ExpressionResult {
 	}
 }
 
-fn eval_sqrt(args: &[Expression]) -> ExpressionResult { 
+fn eval_sqrt(args: &[Expression]) -> ExpressionResult {
 	match args[..] {
 		[ ref expr ] => match expr.eval()? {
 			Number::Float(..0.0) |
@@ -138,7 +138,7 @@ fn eval_sqrt(args: &[Expression]) -> ExpressionResult {
 	}
 }
 
-fn eval_cbrt(args: &[Expression]) -> ExpressionResult { 
+fn eval_cbrt(args: &[Expression]) -> ExpressionResult {
 	match args[..] {
 		[ ref expr ] => match expr.eval()? {
 			Number::Float(..0.0) |
@@ -149,7 +149,7 @@ fn eval_cbrt(args: &[Expression]) -> ExpressionResult {
 	}
 }
 
-fn eval_hypot(args: &[Expression]) -> ExpressionResult { 
+fn eval_hypot(args: &[Expression]) -> ExpressionResult {
 	let mut res = Number::from(0.0);
 	for arg in args {
 		res = res.hypot(arg.eval()?);
@@ -157,8 +157,8 @@ fn eval_hypot(args: &[Expression]) -> ExpressionResult {
 	Ok(res)
 }
 
-fn eval_max(args: &[Expression]) -> ExpressionResult { 
-	let Some(first) = args.first() else { 
+fn eval_max(args: &[Expression]) -> ExpressionResult {
+	let Some(first) = args.first() else {
 		return Err(EvalError::ArgCount);
 	};
 	let mut res = first.eval()?;
@@ -171,8 +171,8 @@ fn eval_max(args: &[Expression]) -> ExpressionResult {
 	Ok(res)
 }
 
-fn eval_min(args: &[Expression]) -> ExpressionResult { 
-	let Some(first) = args.first() else { 
+fn eval_min(args: &[Expression]) -> ExpressionResult {
+	let Some(first) = args.first() else {
 		return Err(EvalError::ArgCount);
 	};
 	let mut res = first.eval()?;
