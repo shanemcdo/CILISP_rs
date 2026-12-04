@@ -103,10 +103,10 @@ impl Rem for Number {
 }
 
 impl Number {
-	pub fn to_float(self) -> Self {
+	pub fn to_float(self) -> f32 {
 		match self {
-			Self::Int(i) => (i as f32).into(),
-			Self::Float(_)    => self,
+			Self::Int(i) => i as f32,
+			Self::Float(f) => f,
 		}
 	}
 
@@ -118,23 +118,19 @@ impl Number {
 	}
 
 	pub fn exp(self) -> Self {
-		(match self {
-			Self::Int(i)   => i as f32,
-			Self::Float(f) => f,
-		}).exp().into()
+		self.to_float().exp().into()
 	}
 
 	pub fn exp2(self) -> Self {
-		(match self {
-			Self::Int(i)   => i as f32,
-			Self::Float(f) => f,
-		}).exp2().into()
+		self.to_float().exp2().into()
 	}
 
 	pub fn log(self) -> Self {
-		(match self {
-			Self::Int(i)   => i as f32,
-			Self::Float(f) => f,
-		}).ln().into()
+		self.to_float().ln().into()
 	}
+
+	pub fn sqrt(self) -> Self {
+		self.to_float().sqrt().into()
+	}
+
 }
