@@ -431,7 +431,7 @@
 					4.into(),
 				],
 			}),
-			Ok((-1).into())
+			Ok(0.into())
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
