@@ -13,7 +13,7 @@ impl<T: Into<Number>> From<T> for Expression {
 }
 
 
-#[derive(PartialEq, Debug, Copy, Clone)]
+#[derive(Debug, Copy, Clone)]
 pub enum Number {
 	Int(i64),
 	Float(f32),

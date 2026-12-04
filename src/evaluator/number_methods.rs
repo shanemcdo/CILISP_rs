@@ -1,6 +1,18 @@
 use std::ops::{Neg, Add, Sub, Mul, Div, Rem, AddAssign};
 use super::Number;
 
+
+impl PartialEq for Number {
+	fn eq(&self, other: &Self) -> bool {
+		match (*self, *other) {
+			(Self::Int(self_inner), Self::Int(self_other)) => self_inner == self_other,
+			// TODO: decide whether putting almost equal within the eq function is okay.
+			(Self::Float(self_inner), Self::Float(self_other)) => (self_inner - self_other).abs() < 1e-7,
+			_ => false,
+		}
+	}
+}
+
 impl Neg for Number{
 	type Output = Self;
 
