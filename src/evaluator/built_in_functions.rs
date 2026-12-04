@@ -137,7 +137,13 @@ fn eval_sqrt(args: &[Expression]) -> ExpressionResult {
 	}
 }
 
-fn eval_hypot(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+fn eval_hypot(args: &[Expression]) -> ExpressionResult { 
+	let mut res = Number::from(0.0);
+	for arg in args {
+		res = res.hypot(arg.eval()?);
+	}
+	Ok(res)
+}
 
 fn eval_max(args: &[Expression]) -> ExpressionResult { unimplemented!() }
 
