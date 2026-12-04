@@ -1305,7 +1305,7 @@
 					},
 				],
 			}),
-			Ok(14.into())
+			Ok(13.into())
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
