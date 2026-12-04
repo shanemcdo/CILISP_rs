@@ -74,7 +74,19 @@ fn eval_div(args: &[Expression]) -> ExpressionResult {
 	}
 }
 
-fn eval_remainder(args: &[Expression]) -> ExpressionResult { unimplemented!() }
+fn eval_remainder(args: &[Expression]) -> ExpressionResult { 
+	match args[..] {
+		[ ref expr1, ref expr2 ] => {
+			let num2 = expr2.eval()?;
+			if let Number::Int(0) = num2 {
+				Err(EvalError::Math)
+			} else {
+				Ok(expr1.eval()? % num2)
+			}
+		},
+		_ => Err(EvalError::ArgCount),
+	}
+}
 
 fn eval_exp(args: &[Expression]) -> ExpressionResult { unimplemented!() }
 

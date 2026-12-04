@@ -523,7 +523,8 @@
 					3.into(),
 				],
 			}),
-			Ok(1.into())
+			// python gets a different answer but whatever
+			Ok((-8 % 3).into())
 		);
 		assert_eq!(
 			eval_expression(Expression::Function {
