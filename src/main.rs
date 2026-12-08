@@ -9,7 +9,6 @@ use parser::{parse_tokens, ParseError};
 use evaluator::eval_expression;
 
 fn main() -> Result<(), ()> {
-	println!("{}", 85_f32.exp());
 	loop {
 		let mut line = String::new();
 		match io::stdin().read_line(&mut line) {
