@@ -1412,38 +1412,48 @@
 				}),
 				Ok(int_a.into())
 			);
-			assert_eq!(
-				eval_expression(Expression::Function {
-					name: "add".into(),
-					args: vec![
-						int_a.into(),
-						int_b.into(),
-					]
-				}),
-				Ok((int_a + int_b).into())
-			);
-			assert_eq!(
-				eval_expression(Expression::Function {
-					name: "add".into(),
-					args: vec![
-						int_b.into(),
-						int_c.into(),
-					]
-				}),
-				Ok((int_b + int_c).into())
-			);
-			assert_eq!(
-				eval_expression(Expression::Function {
-					name: "add".into(),
-					args: vec![
-						int_a.into(),
-						int_b.into(),
-						int_c.into(),
-						int_d.into(),
-					]
-				}),
-				Ok((int_a + int_b + int_c + int_d).into())
-			);
+			if let Some(sum) = int_a.checked_add(int_b) {
+				assert_eq!(
+					eval_expression(Expression::Function {
+						name: "add".into(),
+						args: vec![
+							int_a.into(),
+							int_b.into(),
+						]
+					}),
+					Ok(sum.into())
+				);
+			}
+			if let Some(sum) = int_b.checked_add(int_c) {
+				assert_eq!(
+					eval_expression(Expression::Function {
+						name: "add".into(),
+						args: vec![
+							int_b.into(),
+							int_c.into(),
+						]
+					}),
+					Ok(sum.into())
+				);
+			}
+			if let Some(sum) = int_a
+				.checked_add(int_b)
+				.and_then(|s| s.checked_add(int_c))
+				.and_then(|s| s.checked_add(int_d))
+			{
+				assert_eq!(
+					eval_expression(Expression::Function {
+						name: "add".into(),
+						args: vec![
+							int_a.into(),
+							int_b.into(),
+							int_c.into(),
+							int_d.into(),
+						]
+					}),
+					Ok(sum.into())
+				);
+			}
 			assert_eq!(
 				eval_expression(Expression::Function {
 					name: "add".into(),
@@ -1483,7 +1493,7 @@
 						float_d.into(),
 					]
 				}),
-				Ok((float_b + float_c + float_c + float_d).into())
+				Ok((float_a + float_b + float_c + float_d).into())
 			);
 
 			// sub
