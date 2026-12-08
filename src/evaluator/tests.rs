@@ -1497,36 +1497,42 @@
 			);
 
 			// sub
-			assert_eq!(
-				eval_expression(Expression::Function {
-					name: "sub".into(),
-					args: vec![
-						int_a.into(),
-						int_b.into(),
-					]
-				}),
-				Ok((int_a - int_b).into())
-			);
-			assert_eq!(
-				eval_expression(Expression::Function {
-					name: "sub".into(),
-					args: vec![
-						int_b.into(),
-						int_c.into(),
-					]
-				}),
-				Ok((int_b - int_c).into())
-			);
-			assert_eq!(
-				eval_expression(Expression::Function {
-					name: "sub".into(),
-					args: vec![
-						int_c.into(),
-						int_d.into(),
-					]
-				}),
-				Ok((int_c - int_c).into())
-			);
+			if let Some(diff) = int_a.checked_sub(int_b) {
+				assert_eq!(
+					eval_expression(Expression::Function {
+						name: "sub".into(),
+						args: vec![
+							int_a.into(),
+							int_b.into(),
+						]
+					}),
+					Ok(diff.into())
+				);
+			}
+			if let Some(diff) = int_b.checked_sub(int_c) {
+				assert_eq!(
+					eval_expression(Expression::Function {
+						name: "sub".into(),
+						args: vec![
+							int_b.into(),
+							int_c.into(),
+						]
+					}),
+					Ok(diff.into())
+				);
+			}
+			if let Some(diff) = int_c.checked_sub(int_d) {
+				assert_eq!(
+					eval_expression(Expression::Function {
+						name: "sub".into(),
+						args: vec![
+							int_c.into(),
+							int_d.into(),
+						]
+					}),
+					Ok(diff.into())
+				);
+			}
 			assert_eq!(
 				eval_expression(Expression::Function {
 					name: "sub".into(),
@@ -1555,7 +1561,7 @@
 						float_d.into(),
 					]
 				}),
-				Ok((float_c - float_c).into())
+				Ok((float_c - float_d).into())
 			);
 
 			// mult
