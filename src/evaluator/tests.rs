@@ -1694,7 +1694,7 @@
 						int_d.into(),
 					]
 				}),
-				Ok((int_c / int_c).into())
+				Ok((int_c / int_d).into())
 			);
 			assert_eq!(
 				eval_expression(Expression::Function {
@@ -1724,7 +1724,7 @@
 						float_d.into(),
 					]
 				}),
-				Ok((float_c / float_c).into())
+				Ok((float_c / float_d).into())
 			);
 
 			// remainder
@@ -1756,7 +1756,7 @@
 						int_d.into(),
 					]
 				}),
-				Ok((int_c % int_c).into())
+				Ok((int_c % int_d).into())
 			);
 			assert_eq!(
 				eval_expression(Expression::Function {
@@ -1786,7 +1786,7 @@
 						float_d.into(),
 					]
 				}),
-				Ok((float_c % float_c).into())
+				Ok((float_c % float_d).into())
 			);
 
 			// exp
