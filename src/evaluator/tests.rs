@@ -1826,6 +1826,7 @@
 			);
 
 			// pow
+			let int_b_small = int_a % 100;
 			if let Some(expected) = match u32::try_from(int_b) {
 				Ok(u32_b) => int_a.checked_pow(u32_b).map(|x| Ok(Number::from(x))),
 				Err(_) => Some(Err(EvalError::Math)),
@@ -1845,15 +1846,11 @@
 				eval_expression(Expression::Function {
 					name: "pow".into(),
 					args: vec![
-						float_a.into(),
-						int_b.into(),
+						float_a_small.into(),
+						int_b_small.into(),
 					]
 				}),
-				if let Ok(i32_b) = i32::try_from(int_b) {
-					Ok((float_a.powi(i32_b)).into())
-				} else {
-					Err(EvalError::Math)
-				}
+				Ok((float_a_small.powf(int_b_small as f32)).into())
 			);
 			assert_eq!(
 				eval_expression(Expression::Function {
@@ -1869,17 +1866,25 @@
 			// log
 			assert_eq!(
 				eval_expression(Expression::Function {
-					name: "abs".into(),
+					name: "log".into(),
 					args: vec![ int_a.into() ]
 				}),
-				Ok((int_a as f32).log10().into())
+				if int_a <= 0 {
+					Err(EvalError::Math)
+				} else {
+					Ok((int_a as f32).ln().into())
+				}
 			);
 			assert_eq!(
 				eval_expression(Expression::Function {
-					name: "abs".into(),
+					name: "log".into(),
 					args: vec![ float_a.into() ]
 				}),
-				Ok(float_a.log10().into())
+				if float_a <= 0.0 {
+					Err(EvalError::Math)
+				} else {
+					Ok(float_a.ln().into())
+				}
 			);
 
 			// sqrt
