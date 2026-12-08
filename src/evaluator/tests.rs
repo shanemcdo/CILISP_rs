@@ -1917,7 +1917,7 @@
 					name: "hypot".into(),
 					args: vec![ ]
 				}),
-				Ok(1.into())
+				Ok(0.0.into())
 			);
 			assert_eq!(
 				eval_expression(Expression::Function {
