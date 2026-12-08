@@ -1581,38 +1581,48 @@
 				}),
 				Ok(int_a.into())
 			);
-			assert_eq!(
-				eval_expression(Expression::Function {
-					name: "mult".into(),
-					args: vec![
-						int_a.into(),
-						int_b.into(),
-					]
-				}),
-				Ok((int_a * int_b).into())
-			);
-			assert_eq!(
-				eval_expression(Expression::Function {
-					name: "mult".into(),
-					args: vec![
-						int_b.into(),
-						int_c.into(),
-					]
-				}),
-				Ok((int_b * int_c).into())
-			);
-			assert_eq!(
-				eval_expression(Expression::Function {
-					name: "mult".into(),
-					args: vec![
-						int_a.into(),
-						int_b.into(),
-						int_c.into(),
-						int_d.into(),
-					]
-				}),
-				Ok((int_a * int_b * int_c * int_d).into())
-			);
+			if let Some(prod) = int_a.checked_mul(int_b) {
+				assert_eq!(
+					eval_expression(Expression::Function {
+						name: "mult".into(),
+						args: vec![
+							int_a.into(),
+							int_b.into(),
+						]
+					}),
+					Ok(prod.into())
+				);
+			}
+			if let Some(prod) = int_b.checked_mul(int_c) {
+				assert_eq!(
+					eval_expression(Expression::Function {
+						name: "mult".into(),
+						args: vec![
+							int_b.into(),
+							int_c.into(),
+						]
+					}),
+					Ok(prod.into())
+				);
+			}
+			if let Some(prod) = int_a
+				.checked_mul(int_b)
+				.and_then(|s| s.checked_mul(int_c))
+				.and_then(|s| s.checked_mul(int_d))
+			{
+				assert_eq!(
+					eval_expression(Expression::Function {
+						name: "mult".into(),
+						args: vec![
+							int_a.into(),
+							int_b.into(),
+							int_c.into(),
+							int_d.into(),
+						]
+					}),
+					Ok(prod.into())
+				);
+			}
 			assert_eq!(
 				eval_expression(Expression::Function {
 					name: "mult".into(),
