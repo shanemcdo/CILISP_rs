@@ -1893,14 +1893,22 @@
 					name: "sqrt".into(),
 					args: vec![ int_a.into() ]
 				}),
-				Ok((int_a as f32).sqrt().into())
+				if int_a <= 0 {
+					Err(EvalError::Math)
+				} else {
+					Ok((int_a as f32).sqrt().into())
+				}
 			);
 			assert_eq!(
 				eval_expression(Expression::Function {
 					name: "sqrt".into(),
 					args: vec![ float_a.into() ]
 				}),
-				Ok(float_a.sqrt().into())
+				if float_a <= 0.0 {
+					Err(EvalError::Math)
+				} else {
+					Ok(float_a.sqrt().into())
+				}
 			);
 
 			// hypot
