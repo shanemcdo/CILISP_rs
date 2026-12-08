@@ -1790,35 +1790,39 @@
 			);
 
 			// exp
+			// note that the exp of any number bigger than ~85 is "inf"
+			// also note that inf != inf
+			let int_a_small = int_a % 85;
+			let float_a_small = float_a % 85.0;
 			assert_eq!(
 				eval_expression(Expression::Function {
 					name: "exp".into(),
-					args: vec![ int_a.into() ]
+					args: vec![ int_a_small.into() ]
 				}),
-				Ok((int_a as f32).exp().into())
+				Ok((int_a_small as f32).exp().into())
 			);
 			assert_eq!(
 				eval_expression(Expression::Function {
 					name: "exp".into(),
-					args: vec![ float_a.into() ]
+					args: vec![ float_a_small.into() ]
 				}),
-				Ok(float_a.exp().into())
+				Ok(float_a_small.exp().into())
 			);
 
 			// exp2
 			assert_eq!(
 				eval_expression(Expression::Function {
-					name: "abs".into(),
-					args: vec![ int_a.into() ]
+					name: "exp2".into(),
+					args: vec![ int_a_small.into() ]
 				}),
-				Ok((int_a as f32).exp2().into())
+				Ok((int_a_small as f32).exp2().into())
 			);
 			assert_eq!(
 				eval_expression(Expression::Function {
-					name: "abs".into(),
-					args: vec![ float_a.into() ]
+					name: "exp2".into(),
+					args: vec![ float_a_small.into() ]
 				}),
-				Ok(float_a.exp2().into())
+				Ok(float_a_small.exp2().into())
 			);
 
 			// pow
