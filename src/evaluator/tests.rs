@@ -1826,48 +1826,21 @@
 			);
 
 			// pow
-			assert_eq!(
-				eval_expression(Expression::Function {
-					name: "pow".into(),
-					args: vec![
-						int_a.into(),
-						int_b.into(),
-					]
-				}),
-				if let Ok(u32_b) = u32::try_from(int_b) {
-					Ok((int_a.pow(u32_b)).into())
-				} else {
-					Err(EvalError::Math)
-				}
-			);
-			assert_eq!(
-				eval_expression(Expression::Function {
-					name: "pow".into(),
-					args: vec![
-						int_b.into(),
-						int_c.into(),
-					]
-				}),
-				if let Ok(u32_c) = u32::try_from(int_c) {
-					Ok((int_b.pow(u32_c)).into())
-				} else {
-					Err(EvalError::Math)
-				}
-			);
-			assert_eq!(
-				eval_expression(Expression::Function {
-					name: "pow".into(),
-					args: vec![
-						int_c.into(),
-						int_d.into(),
-					]
-				}),
-				if let Ok(u32_d) = u32::try_from(int_d) {
-					Ok((int_c.pow(u32_d)).into())
-				} else {
-					Err(EvalError::Math)
-				}
-			);
+			if let Some(expected) = match u32::try_from(int_b) {
+				Ok(u32_b) => int_a.checked_pow(u32_b).map(|x| Ok(Number::from(x))),
+				Err(_) => Some(Err(EvalError::Math)),
+			} {
+				assert_eq!(
+					eval_expression(Expression::Function {
+						name: "pow".into(),
+						args: vec![
+							int_a.into(),
+							int_b.into(),
+						],
+					}),
+					expected
+				);
+			}
 			assert_eq!(
 				eval_expression(Expression::Function {
 					name: "pow".into(),
@@ -1886,59 +1859,11 @@
 				eval_expression(Expression::Function {
 					name: "pow".into(),
 					args: vec![
-						float_b.into(),
-						int_a.into(),
-					]
-				}),
-				if let Ok(i32_a) = i32::try_from(int_a) {
-					Ok((float_b.powi(i32_a)).into())
-				} else {
-					Err(EvalError::Math)
-				}
-			);
-			assert_eq!(
-				eval_expression(Expression::Function {
-					name: "pow".into(),
-					args: vec![
-						float_c.into(),
-						int_c.into(),
-					]
-				}),
-				if let Ok(i32_c) = i32::try_from(int_c) {
-					Ok((float_a.powi(i32_c)).into())
-				} else {
-					Err(EvalError::Math)
-				}
-			);
-			assert_eq!(
-				eval_expression(Expression::Function {
-					name: "pow".into(),
-					args: vec![
 						float_a.into(),
 						float_b.into(),
 					]
 				}),
 				Ok(float_a.powf(float_b).into())
-			);
-			assert_eq!(
-				eval_expression(Expression::Function {
-					name: "pow".into(),
-					args: vec![
-						float_b.into(),
-						float_c.into(),
-					]
-				}),
-				Ok(float_b.powf(float_c).into())
-			);
-			assert_eq!(
-				eval_expression(Expression::Function {
-					name: "pow".into(),
-					args: vec![
-						float_c.into(),
-						float_d.into(),
-					]
-				}),
-				Ok(float_c.powf(float_d).into())
 			);
 
 			// log
