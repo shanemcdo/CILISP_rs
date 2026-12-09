@@ -6,7 +6,11 @@ pub enum Token {
 	Sign(Sign),
 	Int(u32),
 	Float(f32),
+	Keyword(Keyword),
 }
+
+#[derive(PartialEq, Debug)]
+pub enum Keyword { Quit }
 
 #[derive(PartialEq, Debug)]
 pub enum Sign { Plus, Minus }
@@ -74,7 +78,11 @@ impl Tokenizer {
 						if ch.is_some() {
 							self.unget_character();
 						}
-						return Ok(Some(Token::Ident(partial.iter().collect())));
+						let string: String = partial.iter().collect();
+						return Ok(Some(match string.as_str() {
+							"quit" => Token::Keyword(Keyword::Quit),
+							_ => Token::Ident(string),
+						}))
 					}
 				}
 				State::Int => match ch {
@@ -313,6 +321,14 @@ mod tests {
 				Token::Int(3),
 				Token::RParen,
 			])
+		);
+	}
+
+	#[test]
+	fn tokenizing_quit() {
+		assert_eq!(
+			tokenize_string("quit".into()),
+			Ok(vec![ Token::Keyword(Keyword::Quit) ]),
 		);
 	}
 }

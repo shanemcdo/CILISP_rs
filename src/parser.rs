@@ -1,4 +1,4 @@
-use super::tokenizer::{Token, Sign};
+use super::tokenizer::{Token, Sign, Keyword};
 
 #[derive(PartialEq, Debug)]
 pub enum Expression {
@@ -73,6 +73,7 @@ impl Parser {
 			},
 			Some(Token::Ident(_)) |
 			Some(Token::RParen) => Err(ParseError::Invalid),
+			Some(Token::Keyword(Keyword::Quit)) => todo!(),
 			None => Err(ParseError::Empty),
 		}
 	}
