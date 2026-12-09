@@ -3,6 +3,11 @@ use super::tokenizer::{Token, Sign, Keyword, TokenizerError, tokenize_string};
 #[derive(PartialEq, Debug)]
 pub enum Expression {
 	Number(Number),
+	Symbol(String),
+	Let {
+		symbols: Vec<(String, Expression)>,
+		expr: Box<Expression>
+	},
 	Function { name: String, args: Vec<Expression> },
 	Quit,
 }
@@ -64,24 +69,73 @@ impl Parser {
 		}
 	}
 
+	fn expect_token(&mut self, token: Token) -> Result<(), ParseError> {
+		match self.get_token() {
+			Some(other) if *other == token => Ok(()),
+			Some(_) => Err(ParseError::Invalid),
+			None => Err(ParseError::Incomplete),
+		}
+	}
+
 	fn parse_expression(&mut self) -> ParseResult {
 		match self.get_token() {
-			Some(Token::LParen) => self.parse_function(),
+			Some(Token::LParen) => match self.get_token() {
+				Some(Token::LParen) => self.parse_let_expression(),
+				Some(Token::Ident(_)) => {
+					self.unget_token();
+					self.parse_function()
+				},
+				Some(_) => Err(ParseError::Invalid),
+				None => Err(ParseError::Incomplete),
+			},
 			Some(Token::Sign(_)) |
 			Some(Token::Int(_)) |
 			Some(Token::Float(_)) => {
 				self.unget_token();
 				self.parse_number()
 			},
-			Some(Token::Ident(_)) |
+			Some(Token::Ident(name)) => Ok(Expression::Symbol(name.clone())),
+			Some(Token::Keyword(Keyword::Let)) |
 			Some(Token::RParen) => Err(ParseError::Invalid),
 			Some(Token::Keyword(Keyword::Quit)) => Ok(Expression::Quit),
-			Some(Token::Keyword(Keyword::Let)) => todo!(),
 			None => Err(ParseError::Empty),
 		}
 	}
 
+	fn parse_let_expression(&mut self) -> ParseResult {
+		// note: first two parens of let expression already read in and confirmed
+		// v v
+		// ( ( let ( x 0 ) ) x )
+		self.expect_token(Token::Keyword(Keyword::Let))?;
+		let mut symbols = vec![];
+		loop {
+			match self.get_token() {
+				Some(Token::RParen) => break,
+				Some(Token::LParen) => (),
+				Some(_) => return Err(ParseError::Invalid),
+				None => return Err(ParseError::Incomplete),
+			}
+			let symbol = match self.get_token() {
+				Some(Token::Ident(name)) => name.clone(),
+				Some(_) => return Err(ParseError::Invalid),
+				None => return Err(ParseError::Incomplete),
+			};
+			let expr = self.parse_expression()?;
+			symbols.push((symbol, expr));
+			self.expect_token(Token::RParen)?;
+		};
+		if symbols.len() < 1 {
+			return Err(ParseError::Invalid);
+		}
+		let expr = Box::new(self.parse_expression()?);
+			self.expect_token(Token::RParen)?;
+		Ok(Expression::Let { symbols, expr })
+	}
+
 	fn parse_function(&mut self) -> ParseResult {
+		// note: first parens of function expression already read in and confirmed
+		// v
+		// ( add 1 2 )
 		let Some(Token::Ident(name)) = self.get_token() else {
 			return Err(ParseError::Invalid);
 		};
@@ -284,7 +338,7 @@ mod tests {
 			parse_tokens(vec![
 				Token::Ident("add".into()),
 			]),
-			Err(ParseError::Invalid)
+			Ok(Expression::Symbol("add".into()))
 		);
 		assert_eq!(
 			parse_tokens(vec![
@@ -297,6 +351,10 @@ mod tests {
 				Token::LParen,
 				Token::RParen,
 			]),
+			Err(ParseError::Invalid)
+		);
+		assert_eq!(
+			parse_string("((let) x)".into()),
 			Err(ParseError::Invalid)
 		);
 	}
@@ -395,7 +453,7 @@ mod tests {
 				symbols: vec![
 					("x".into(), 0.into()),
 				],
-				expr: Expression::Symbol("x".into())
+				expr: Box::new(Expression::Symbol("x".into())),
 			})
 		);
 		assert_eq!(
@@ -403,15 +461,15 @@ mod tests {
 			Ok(Expression::Let {
 				symbols: vec![
 					("x".into(), 5.into()),
-					("x".into(), 10.into()),
+					("y".into(), 10.into()),
 				],
-				expr: Expression::Function {
+				expr: Box::new(Expression::Function {
 					name: "add".into(),
 					args: vec![
 						Expression::Symbol("x".into()),
 						Expression::Symbol("y".into()),
 					]
-				}
+				})
 			})
 		);
 	}

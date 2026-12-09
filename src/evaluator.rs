@@ -30,6 +30,8 @@ impl Expression {
 				};
 				Err(EvalError::InvalidFunction)
 			},
+			Expression::Let { .. } => todo!(),
+			Expression::Symbol(_) => todo!(),
 			Expression::Quit => Err(EvalError::UserQuit),
 		}
 	}
