@@ -51,7 +51,7 @@ impl Expression {
 			Expression::Let { symbols, expr } => {
 				let new_env = Environment::new();
 				new_env.borrow_mut().parent = Some(Rc::clone(&env));
-				for (symbol, expr) in symbols {
+				for (typ, symbol, expr) in symbols {
 					let num = expr.eval(Rc::clone(&new_env))?;
 					new_env.borrow_mut().symbols.insert(
 						symbol.clone(),

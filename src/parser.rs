@@ -121,7 +121,7 @@ impl Parser {
 				None => return Err(ParseError::Incomplete),
 			};
 			let expr = self.parse_expression()?;
-			symbols.push((symbol, expr));
+			symbols.push((None, symbol, expr));
 			self.expect_token(Token::RParen)?;
 		};
 		if symbols.is_empty() {
