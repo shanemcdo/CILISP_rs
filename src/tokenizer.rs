@@ -6,11 +6,15 @@ pub enum Token {
 	Sign(Sign),
 	Int(u32),
 	Float(f32),
+	Type(Type),
 	Keyword(Keyword),
 }
 
 #[derive(PartialEq, Debug)]
 pub enum Keyword { Quit, Let }
+
+#[derive(PartialEq, Debug)]
+pub enum Type { Int, Float }
 
 #[derive(PartialEq, Debug)]
 pub enum Sign { Plus, Minus }
@@ -365,6 +369,59 @@ mod tests {
 				Token::Int(0),
 				Token::RParen,
 				Token::LParen,
+				Token::Ident("y".into()),
+				Token::Int(1),
+				Token::RParen,
+				Token::RParen,
+				Token::LParen,
+				Token::Ident("add".into()),
+				Token::Ident("x".into()),
+				Token::Ident("y".into()),
+				Token::RParen,
+				Token::RParen,
+			]),
+		);
+	}
+
+	#[test]
+	fn tokenizing_cast() {
+		assert_eq!(
+			tokenize_string("int".into()),
+			Ok(vec![ Token::Type(Type::Int) ]),
+		);
+		assert_eq!(
+			tokenize_string("float".into()),
+			Ok(vec![ Token::Type(Type::Float) ]),
+		);
+		assert_eq!(
+			tokenize_string("( (let (int x 0)) x )".into()),
+			Ok(vec![
+				Token::LParen,
+				Token::LParen,
+				Token::Keyword(Keyword::Let),
+				Token::LParen,
+				Token::Type(Type::Int),
+				Token::Ident("x".into()),
+				Token::Int(0),
+				Token::RParen,
+				Token::RParen,
+				Token::Ident("x".into()),
+				Token::RParen,
+			]),
+		);
+		assert_eq!(
+			tokenize_string("( (let (int x 0) (float y 1)) (add x y) )".into()),
+			Ok(vec![
+				Token::LParen,
+				Token::LParen,
+				Token::Keyword(Keyword::Let),
+				Token::LParen,
+				Token::Type(Type::Int),
+				Token::Ident("x".into()),
+				Token::Int(0),
+				Token::RParen,
+				Token::LParen,
+				Token::Type(Type::Float),
 				Token::Ident("y".into()),
 				Token::Int(1),
 				Token::RParen,
