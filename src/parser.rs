@@ -377,6 +377,46 @@ mod tests {
 	}
 
 	#[test]
+	fn let_expression() {
+		assert_eq!(
+			parse_tokens(vec![
+				Token::LParen,
+				Token::LParen,
+				Token::Keyword(Keyword::Let),
+				Token::LParen,
+				Token::Ident("x".into()),
+				Token::Int(0),
+				Token::RParen,
+				Token::RParen,
+				Token::Ident("x".into()),
+				Token::RParen,
+			]),
+			Ok(Expression::Let {
+				symbols: vec![
+					("x".into(), 0.into()),
+				],
+				expr: Expression::Symbol("x".into())
+			})
+		);
+		assert_eq!(
+			parse_string("((let (x 5) (y 10)) (add x y))".into()),
+			Ok(Expression::Let {
+				symbols: vec![
+					("x".into(), 5.into()),
+					("x".into(), 10.into()),
+				],
+				expr: Expression::Function {
+					name: "add".into(),
+					args: vec![
+						Expression::Symbol("x".into()),
+						Expression::Symbol("y".into()),
+					]
+				}
+			})
+		);
+	}
+
+	#[test]
 	fn empty() {
 		assert_eq!(
 			parse_tokens(vec![]),
