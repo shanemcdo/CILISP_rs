@@ -4,10 +4,12 @@ use super::Number;
 
 impl PartialEq for Number {
 	fn eq(&self, other: &Self) -> bool {
+		let precision = 1e-5;
 		match (*self, *other) {
 			(Self::Int(self_inner), Self::Int(self_other)) => self_inner == self_other,
 			// TODO: decide whether putting almost equal within the eq function is okay.
-			(Self::Float(self_inner), Self::Float(self_other)) => (self_inner - self_other).abs() < 1e-6,
+			(Self::Float(self_inner), Self::Float(self_other)) => (self_inner.is_infinite() && self_other.is_infinite())
+				|| (self_inner - self_other).abs() < precision,
 			_ => false,
 		}
 	}

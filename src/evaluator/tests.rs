@@ -1826,7 +1826,6 @@
 			);
 
 			// pow
-			let int_b_small = int_a % 100;
 			if let Some(expected) = match u32::try_from(int_b) {
 				Ok(u32_b) => int_a.checked_pow(u32_b).map(|x| Ok(Number::from(x))),
 				Err(_) => Some(Err(EvalError::Math)),
@@ -1839,18 +1838,24 @@
 							int_b.into(),
 						],
 					}),
-					expected
+					expected,
+					"Testing int pow with {} and {}",
+					int_a,
+					int_b,
 				);
 			}
 			assert_eq!(
 				eval_expression(Expression::Function {
 					name: "pow".into(),
 					args: vec![
-						float_a_small.into(),
-						int_b_small.into(),
+						float_a.into(),
+						int_b.into(),
 					]
 				}),
-				Ok((float_a_small.powf(int_b_small as f32)).into())
+				Ok((float_a.powf(int_b as f32)).into()),
+				"Testing mixed pow with {} and {}",
+				float_a,
+				int_b,
 			);
 			assert_eq!(
 				eval_expression(Expression::Function {
@@ -1860,7 +1865,10 @@
 						float_b.into(),
 					]
 				}),
-				Ok(float_a.powf(float_b).into())
+				Ok(float_a.powf(float_b).into()),
+				"Testing float pow with {} and {}",
+				float_a,
+				float_b,
 			);
 
 			// log
