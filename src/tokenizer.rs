@@ -169,7 +169,7 @@ mod tests {
 	}
 
 	#[test]
-	fn tokenizing_Paren() {
+	fn tokenizing_paren() {
 		assert_eq!(
 			tokenize_string("(".into()),
 			Ok(vec![ Token::LParen ])
