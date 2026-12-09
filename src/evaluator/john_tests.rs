@@ -219,3 +219,23 @@ fn task1() {
 	assert_eq!(eval_string("(add 1 (add 2 (add 3 (add 4 (add 5 (add 6 (add 7)))))))".into()), Ok(28.into()));
 	assert_eq!(eval_string("(add 1 (add 2 (add 3 (add 4 (add 5 (add 6 (sub 0 -7.0)))))))".into()), Ok(28.000000.into()));
 }
+
+// https://github.com/dempseyucla/232_CILISP/blob/master/instructions/task_2.md
+#[test]
+fn task2() {
+	assert_eq!(eval_string("x".into()), Err(EvalError::UnknownVariable));
+	assert_eq!(eval_string("( (let (x 1) ) x )".into()), Ok(1.into()));
+	assert_eq!(eval_string("( (let (x 1) (x 2)) x )".into()), Ok(1.into()));
+	assert_eq!(eval_string("( (let (x 1)) ( (let (x 2)) x ) )".into()), Ok(2.into()));
+	assert_eq!(eval_string("( (let (x 1)) ( (let (y 2)) (add x y) ) )".into()), Ok(3.into()));
+	assert_eq!(eval_string("( (let (a ( (let (b 2)) (add b 3) ))) a )".into()), Ok(5.into()));
+	assert_eq!(eval_string("( (let (a ( (let (b 2)) (add b 3) ))) (add a b) )".into()), Err(EvalError::UnknownVariable));
+	assert_eq!(eval_string("( (let (a 1) (b a)) ((let (a 2)) b ) )".into()), Ok(1.into()));
+	assert_eq!(eval_string("( (let (b a)) ((let (a 2)) b ) )".into()), Err(EvalError::UnknownVariable));
+	assert_eq!(eval_string("( (let (y 1) (x y)) ( (let (y 2) (c x)) x ) )".into()), Ok(1.into()));
+	assert_eq!(eval_string("(add ((let (abc 1)) (sub 3 abc)) 4)".into()), Ok(6.into()));
+	assert_eq!(eval_string("(mult ((let (a 1) (b 2)) (add a b)) (sqrt 2))".into()), Ok(4.242641.into()));
+	assert_eq!(eval_string("(add ((let (a ((let (b 2)) (mult b (sqrt 10))))) (div a 2)) ((let (c 5)) (sqrt c)))".into()), Ok(5.398346.into()));
+	assert_eq!(eval_string("((let (first (sub 5 1)) (second 2)) (add (pow 2 first) (sqrt second)))".into()), Ok(17.414214.into()));
+	assert_eq!(eval_string("((let (abc 1)) (sub ((let (abc 2) (de 3)) (add abc de)) abc))".into()), Ok(4.into()));
+}
