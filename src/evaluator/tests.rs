@@ -2124,3 +2124,19 @@ fn test_eval_string() {
 		Err(EvalError::ParseError(ParseError::Incomplete))
 	);
 }
+
+#[test]
+fn test_eval_let() {
+	assert_eq!(
+		eval_string("((let (x 0)) x)".into()),
+		Ok(0.into()),
+	);
+	assert_eq!(
+		eval_string("((let (x 10) (y x)) y)".into()),
+		Ok(10.into()),
+	);
+	assert_eq!(
+		eval_string("((let (x 10.0) (y 20)) (add x y))".into()),
+		Ok(30.0.into()),
+	);
+}
