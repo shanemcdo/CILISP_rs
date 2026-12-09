@@ -15,6 +15,7 @@ pub enum EvalError {
 	InvalidFunction,
 	Math,
 	UserQuit,
+	UnknownVariable,
 	ParseError(ParseError)
 }
 
@@ -31,7 +32,7 @@ impl Expression {
 				Err(EvalError::InvalidFunction)
 			},
 			Expression::Let { .. } => todo!(),
-			Expression::Symbol(_) => todo!(),
+			Expression::Symbol(name) => Err(EvalError::UnknownVariable),
 			Expression::Quit => Err(EvalError::UserQuit),
 		}
 	}
