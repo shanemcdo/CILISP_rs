@@ -2140,3 +2140,19 @@ fn test_eval_let() {
 		Ok(30.0.into()),
 	);
 }
+
+#[test]
+fn casting() {
+	assert_eq!(
+		eval_string("((let (float x 5)) x)".into()),
+		Ok(5.0.into()),
+	);
+	assert_eq!(
+		eval_string("((let (int x 10.5) (y x)) y)".into()),
+		Ok(10.into()),
+	);
+	assert_eq!(
+		eval_string("((let (int x 10.5) (float y x)) y)".into()),
+		Ok(10.0.into()),
+	);
+}
