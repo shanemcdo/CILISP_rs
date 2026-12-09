@@ -2,14 +2,41 @@ mod tokenizer;
 mod parser;
 mod evaluator;
 
-use std::io;
+use std::io::{self, Write};
 use tokenizer::tokenize_string;
 
 use parser::{parse_tokens, ParseError};
 use evaluator::eval_expression;
 
+use structopt::StructOpt;
+
+#[derive(Debug, StructOpt)]
+#[structopt(
+	name = "CILISP",
+	about = "A tokenizer, parser, and interpreter for the CILISP language",
+)]
+struct Args {
+	/// Whether or not to display tokens
+	#[structopt(short, long)]
+	tokens: bool,
+
+	/// Whether or not to display the nodes of the AST
+	#[structopt(short, long)]
+	nodes: bool,
+
+	/// Whether or not to display the nodes of the AST
+	#[structopt(short, long)]
+	interpret: bool,
+}
+
 fn main() -> Result<(), ()> {
+	let mut args = Args::from_args();
+	if !args.tokens && !args.nodes {
+		args.interpret = true;
+	}
 	loop {
+		print!("CILISP> ");
+		io::stdout().flush().map_err(|_| ())?;
 		let mut line = String::new();
 		match io::stdin().read_line(&mut line) {
 			Ok(_) => {}
@@ -17,19 +44,25 @@ fn main() -> Result<(), ()> {
 		}
 		let tokens = tokenize_string(line).map_err(|_| ())?;
 
-		println!("Tokens:");
-		for token in &tokens {
-			println!("  {:?}", token);
+		if args.tokens {
+			println!("Tokens:");
+			for token in &tokens {
+				println!("  {:?}", token);
+			}
 		}
 
 		match parse_tokens(tokens) {
 			Ok(expr) => {
-				println!("AST: {:?}", expr);
-				match eval_expression(expr) {
-					Ok(num) => println!("Result: {:?}", num),
-					Err(err) => {
-						println!("Error: {:?}", err);
-						return Err(());
+				if args.nodes {
+					println!("AST: {:?}", expr);
+				}
+				if args.interpret {
+					match eval_expression(expr) {
+						Ok(num) => println!("Result: {:?}", num),
+						Err(err) => {
+							println!("Error: {:?}", err);
+							return Err(());
+						}
 					}
 				}
 			}
