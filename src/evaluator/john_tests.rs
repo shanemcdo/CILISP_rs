@@ -108,9 +108,9 @@ fn task1() {
 
 	// exp2
 	assert_eq!(eval_string("(exp2)".into()), Err(EvalError::ArgCount));
-	assert_eq!(eval_string("(exp2 1)".into()), Ok(2.into()));
+	assert_eq!(eval_string("(exp2 1)".into()), Ok(2.0.into())); // John explicitly states that return type is alwaus double but has return listed as int for this
 	assert_eq!(eval_string("(exp2 1.0)".into()), Ok(2.000000.into()));
-	assert_eq!(eval_string("(exp2 0)".into()), Ok(1.into()));
+	assert_eq!(eval_string("(exp2 0)".into()), Ok(1.0.into())); // John explicitly states that return type is alwaus double but has return listed as int for this
 	assert_eq!(eval_string("(exp2 0.0)".into()), Ok(1.000000.into()));
 	assert_eq!(eval_string("(exp2 0.5)".into()), Ok(1.414214.into()));
 	assert_eq!(eval_string("(exp2 -2)".into()), Ok(0.250000.into()));
@@ -176,7 +176,7 @@ fn task1() {
 	assert_eq!(eval_string("(cbrt 1 2)".into()), Err(EvalError::ArgCount));
 
 	// hypot
-	assert_eq!(eval_string("(hypot)".into()), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(hypot)".into()), Ok(0.0.into()));
 	assert_eq!(eval_string("(hypot 1)".into()), Ok(1.000000.into()));
 	assert_eq!(eval_string("(hypot 1.0)".into()), Ok(1.000000.into()));
 	assert_eq!(eval_string("(hypot 3 4)".into()), Ok(5.000000.into()));

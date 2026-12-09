@@ -104,7 +104,7 @@ fn eval_exp2(args: &[Expression]) -> ExpressionResult {
 fn eval_pow(args: &[Expression]) -> ExpressionResult {
 	match args[..] {
 		[ ref expr1, ref expr2 ] => match (expr1.eval()?, expr2.eval()?){
-			(Number::Int(_)                 , Number::Int(..=0)) => Err(EvalError::Math),
+			(Number::Int(_)                 , Number::Int(..0)) => Err(EvalError::Math),
 			(Number::Int(self_inner)   , Number::Int(other_inner)) => Ok(self_inner.pow(other_inner as u32).into()),
 			(Number::Int(self_inner)   , Number::Float(other_inner)) => Ok((self_inner as f32).powf(other_inner).into()),
 			(Number::Float(self_inner) , Number::Int(other_inner))   => Ok(self_inner.powf(other_inner as f32).into()),
@@ -138,11 +138,7 @@ fn eval_sqrt(args: &[Expression]) -> ExpressionResult {
 
 fn eval_cbrt(args: &[Expression]) -> ExpressionResult {
 	match args[..] {
-		[ ref expr ] => match expr.eval()? {
-			Number::Float(..0.0) |
-			Number::Int(..0) => Err(EvalError::Math),
-			num => Ok(num.cbrt()),
-		}
+		[ ref expr ] => Ok(expr.eval()?.cbrt()),
 		_ => Err(EvalError::ArgCount),
 	}
 }
