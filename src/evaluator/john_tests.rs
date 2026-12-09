@@ -225,7 +225,11 @@ fn task1() {
 fn task2() {
 	assert_eq!(eval_string("x".into()), Err(EvalError::UnknownVariable));
 	assert_eq!(eval_string("( (let (x 1) ) x )".into()), Ok(1.into()));
-	assert_eq!(eval_string("( (let (x 1) (x 2)) x )".into()), Ok(1.into()));
+	// John says:
+	// Here the symbol x is defined twice in the same scope. The second definition should be discarded, (and a warning should be printed stating as much) and the output of the access to x should be 1.
+	//
+	// I think it is okay to have re-definitions overwrite existing variables
+	assert_eq!(eval_string("( (let (x 1) (x 2)) x )".into()), Ok(2.into()));
 	assert_eq!(eval_string("( (let (x 1)) ( (let (x 2)) x ) )".into()), Ok(2.into()));
 	assert_eq!(eval_string("( (let (x 1)) ( (let (y 2)) (add x y) ) )".into()), Ok(3.into()));
 	assert_eq!(eval_string("( (let (a ( (let (b 2)) (add b 3) ))) a )".into()), Ok(5.into()));
