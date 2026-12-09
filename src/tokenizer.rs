@@ -10,7 +10,7 @@ pub enum Token {
 }
 
 #[derive(PartialEq, Debug)]
-pub enum Keyword { Quit }
+pub enum Keyword { Quit, Let }
 
 #[derive(PartialEq, Debug)]
 pub enum Sign { Plus, Minus }
@@ -81,6 +81,7 @@ impl Tokenizer {
 						let string: String = partial.iter().collect();
 						return Ok(Some(match string.as_str() {
 							"quit" => Token::Keyword(Keyword::Quit),
+							"let" => Token::Keyword(Keyword::Let),
 							_ => Token::Ident(string),
 						}))
 					}
@@ -164,7 +165,7 @@ mod tests {
 	}
 
 	#[test]
-	fn tokenizing_paren() {
+	fn tokenizing_Paren() {
 		assert_eq!(
 			tokenize_string("(".into()),
 			Ok(vec![ Token::LParen ])
@@ -329,6 +330,52 @@ mod tests {
 		assert_eq!(
 			tokenize_string("quit".into()),
 			Ok(vec![ Token::Keyword(Keyword::Quit) ]),
+		);
+	}
+
+	#[test]
+	fn tokenizing_let() {
+		assert_eq!(
+			tokenize_string("let".into()),
+			Ok(vec![ Token::Keyword(Keyword::Let) ]),
+		);
+		assert_eq!(
+			tokenize_string("( (let (x 0)) x )".into()),
+			Ok(vec![
+				Token::LParen,
+				Token::LParen,
+				Token::Keyword(Keyword::Let),
+				Token::LParen,
+				Token::Ident("x".into()),
+				Token::Int(0),
+				Token::RParen,
+				Token::RParen,
+				Token::Ident("x".into()),
+				Token::RParen,
+			]),
+		);
+		assert_eq!(
+			tokenize_string("( (let (x 0) (y 1)) (add x y) )".into()),
+			Ok(vec![
+				Token::LParen,
+				Token::LParen,
+				Token::Keyword(Keyword::Let),
+				Token::LParen,
+				Token::Ident("x".into()),
+				Token::Int(0),
+				Token::RParen,
+				Token::LParen,
+				Token::Ident("y".into()),
+				Token::Int(1),
+				Token::RParen,
+				Token::RParen,
+				Token::LParen,
+				Token::Ident("add".into()),
+				Token::Ident("x".into()),
+				Token::Ident("y".into()),
+				Token::RParen,
+				Token::RParen,
+			]),
 		);
 	}
 }

@@ -76,6 +76,7 @@ impl Parser {
 			Some(Token::Ident(_)) |
 			Some(Token::RParen) => Err(ParseError::Invalid),
 			Some(Token::Keyword(Keyword::Quit)) => Ok(Expression::Quit),
+			Some(Token::Keyword(Keyword::Let)) => todo!(),
 			None => Err(ParseError::Empty),
 		}
 	}
