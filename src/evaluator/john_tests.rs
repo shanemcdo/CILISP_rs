@@ -243,3 +243,10 @@ fn task2() {
 	assert_eq!(eval_string("((let (first (sub 5 1)) (second 2)) (add (pow 2 first) (sqrt second)))".into()), Ok(17.414214.into()));
 	assert_eq!(eval_string("((let (abc 1)) (sub ((let (abc 2) (de 3)) (add abc de)) abc))".into()), Ok(4.into()));
 }
+
+#[test]
+fn task3() {
+	assert_eq!(eval_string("((let (int a 1.25))(add a 1))".into()), Ok(2.into()));
+	assert_eq!(eval_string("((let (double a 5))(add a 25))".into()), Ok(30.0.into()));
+	assert_eq!(eval_string("((let (double $_1 (add 1 2))) (mult $_1 3))".into()), Ok(9.0.into()));
+}
