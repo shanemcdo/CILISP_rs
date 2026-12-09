@@ -51,17 +51,24 @@ impl Expression {
 				let new_env = Environment::new();
 				new_env.borrow_mut().parent = Some(Rc::clone(&env));
 				for (symbol, expr) in symbols {
+					let num = expr.eval(Rc::clone(&new_env))?;
 					new_env.borrow_mut().symbols.insert(
 						symbol.clone(),
-						expr.eval(Rc::clone(&new_env))?
+						num
 					);
 				};
 				expr.eval(new_env)
 			},
-			Expression::Symbol(name) => match env.borrow().symbols.get(name) {
-				Some(num) => Ok(*num),
-				None => Err(EvalError::UnknownVariable),
-			}
+			Expression::Symbol(name) => {
+				let mut current_env = Some(env);
+				while let Some(env) = current_env {
+					if let Some(num) = env.borrow().symbols.get(name) {
+						return Ok(*num);
+					};
+					current_env = env.borrow().parent.clone();
+				};
+				Err(EvalError::UnknownVariable)
+			},
 			Expression::Quit => Err(EvalError::UserQuit),
 		}
 	}
