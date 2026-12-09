@@ -1,5 +1,3 @@
-use crate::evaluator::EvalError::ArgCount;
-
 use super::{ExpressionResult, Expression, EvalError, Number};
 
 pub fn get_builtin_function(name: &str) -> Option<&dyn Fn(&[Expression]) -> ExpressionResult> {
