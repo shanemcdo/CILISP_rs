@@ -1926,7 +1926,7 @@
 						int_a.into(),
 					]
 				}),
-				Ok(int_a.into())
+				Ok((int_a as f32).abs().into())
 			);
 			assert_eq!(
 				eval_expression(Expression::Function {
@@ -2091,7 +2091,7 @@
 						float_d.into(),
 					]
 				}),
-				Ok(if (int_min as f32) > float_min {
+				Ok(if (int_min as f32) < float_min {
 					int_min.into()
 				} else {
 					float_min.into()
