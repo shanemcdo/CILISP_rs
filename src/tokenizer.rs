@@ -84,6 +84,8 @@ impl Tokenizer {
 						}
 						let string: String = partial.iter().collect();
 						return Ok(Some(match string.as_str() {
+							"int" => Token::Type(Type::Int),
+							"float" => Token::Type(Type::Float),
 							"quit" => Token::Keyword(Keyword::Quit),
 							"let" => Token::Keyword(Keyword::Let),
 							_ => Token::Ident(string),
