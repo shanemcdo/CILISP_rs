@@ -1,12 +1,11 @@
 use super::tokenizer::{Token, Sign, Keyword, TokenizerError, tokenize_string};
-use std::collections::HashMap;
 
 #[derive(PartialEq, Debug)]
 pub enum Expression {
 	Number(Number),
 	Symbol(String),
 	Let {
-		symbols: HashMap<String, Expression>,
+		symbols: Vec<(String, Expression)>,
 		expr: Box<Expression>
 	},
 	Function { name: String, args: Vec<Expression> },
@@ -107,7 +106,7 @@ impl Parser {
 		// v v
 		// ( ( let ( x 0 ) ) x )
 		self.expect_token(Token::Keyword(Keyword::Let))?;
-		let mut symbols = HashMap::new();
+		let mut symbols = vec![];
 		loop {
 			match self.get_token() {
 				Some(Token::RParen) => break,
@@ -121,7 +120,7 @@ impl Parser {
 				None => return Err(ParseError::Incomplete),
 			};
 			let expr = self.parse_expression()?;
-			symbols.insert(symbol, expr);
+			symbols.push((symbol, expr));
 			self.expect_token(Token::RParen)?;
 		};
 		if symbols.is_empty() {
@@ -450,19 +449,19 @@ mod tests {
 				Token::RParen,
 			]),
 			Ok(Expression::Let {
-				symbols: HashMap::from([
+				symbols: vec![
 					("x".into(), 0.into()),
-				]),
+				],
 				expr: Box::new(Expression::Symbol("x".into())),
 			})
 		);
 		assert_eq!(
 			parse_string("((let (x 5) (y 10)) (add x y))".into()),
 			Ok(Expression::Let {
-				symbols: HashMap::from([
+				symbols: vec![
 					("x".into(), 5.into()),
 					("y".into(), 10.into()),
-				]),
+				],
 				expr: Box::new(Expression::Function {
 					name: "add".into(),
 					args: vec![
