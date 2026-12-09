@@ -1,11 +1,11 @@
-use super::tokenizer::{Token, Sign, Keyword, TokenizerError, tokenize_string};
+use super::tokenizer::{Token, Sign, Keyword, Type, TokenizerError, tokenize_string};
 
 #[derive(PartialEq, Debug)]
 pub enum Expression {
 	Number(Number),
 	Symbol(String),
 	Let {
-		symbols: Vec<(String, Expression)>,
+		symbols: Vec<(Option<Type>, String, Expression)>,
 		expr: Box<Expression>
 	},
 	Function { name: String, args: Vec<Expression> },
@@ -94,6 +94,7 @@ impl Parser {
 				self.parse_number()
 			},
 			Some(Token::Ident(name)) => Ok(Expression::Symbol(name.clone())),
+			Some(Token::Type(_)) => todo!(),
 			Some(Token::Keyword(Keyword::Let)) |
 			Some(Token::RParen) => Err(ParseError::Invalid),
 			Some(Token::Keyword(Keyword::Quit)) => Ok(Expression::Quit),
@@ -450,7 +451,7 @@ mod tests {
 			]),
 			Ok(Expression::Let {
 				symbols: vec![
-					("x".into(), 0.into()),
+					(None, "x".into(), 0.into()),
 				],
 				expr: Box::new(Expression::Symbol("x".into())),
 			})
@@ -459,8 +460,8 @@ mod tests {
 			parse_string("((let (x 5) (y 10)) (add x y))".into()),
 			Ok(Expression::Let {
 				symbols: vec![
-					("x".into(), 5.into()),
-					("y".into(), 10.into()),
+					(None, "x".into(), 5.into()),
+					(None, "y".into(), 10.into()),
 				],
 				expr: Box::new(Expression::Function {
 					name: "add".into(),
@@ -519,6 +520,31 @@ mod tests {
 					(-9.0).into(),
 					(-1).into(),
 				],
+			})
+		);
+	}
+
+	#[test]
+	fn casting() {
+		assert_eq!(
+			parse_tokens(vec![
+				Token::LParen,
+				Token::LParen,
+				Token::Keyword(Keyword::Let),
+				Token::LParen,
+				Token::Type(Type::Int),
+				Token::Ident("x".into()),
+				Token::Int(0),
+				Token::RParen,
+				Token::RParen,
+				Token::Ident("x".into()),
+				Token::RParen,
+			]),
+			Ok(Expression::Let {
+				symbols: vec![
+					(Some(Type::Int), "x".into(), 0.into()),
+				],
+				expr: Box::new(Expression::Symbol("x".into())),
 			})
 		);
 	}
