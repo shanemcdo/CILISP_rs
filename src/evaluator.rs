@@ -7,7 +7,23 @@ mod john_tests;
 
 use built_in_functions::get_builtin_function;
 use super::parser::{Expression, Number, ParseError, parse_string};
+use std::collections::HashMap;
+use std::rc::Rc;
+use std::cell::RefCell;
 
+struct Environment {
+	parent: Option<Rc<RefCell<Environment>>>,
+	symbols: HashMap<String, Number>,
+}
+
+impl Environment {
+	fn new() -> Rc<RefCell<Self>> {
+		Rc::new(RefCell::new(Self {
+			parent: None,
+			symbols: HashMap::new(),
+		}))
+	}
+}
 
 #[derive(PartialEq, Debug)]
 pub enum EvalError {
@@ -22,26 +38,39 @@ pub enum EvalError {
 pub type ExpressionResult = Result<Number, EvalError>;
 
 impl Expression {
-	pub fn eval(&self) -> ExpressionResult {
+	fn eval(&self, env: Rc<RefCell<Environment>>) -> ExpressionResult {
 		match &self {
 			Expression::Number(num) => Ok(*num),
 			Expression::Function { name, args } => {
 				if let Some(function) = get_builtin_function(name.as_str()) {
-					return function(args);
+					return function(args, env);
 				};
 				Err(EvalError::InvalidFunction)
 			},
-			Expression::Let { .. } => todo!(),
-			Expression::Symbol(name) => Err(EvalError::UnknownVariable),
+			Expression::Let { symbols, expr } => {
+				let new_env = Environment::new();
+				new_env.borrow_mut().parent = Some(Rc::clone(&env));
+				for (symbol, expr) in symbols {
+					new_env.borrow_mut().symbols.insert(
+						symbol.clone(),
+						expr.eval(Rc::clone(&new_env))?
+					);
+				};
+				expr.eval(new_env)
+			},
+			Expression::Symbol(name) => match env.borrow().symbols.get(name) {
+				Some(num) => Ok(*num),
+				None => Err(EvalError::UnknownVariable),
+			}
 			Expression::Quit => Err(EvalError::UserQuit),
 		}
 	}
 }
 
 pub fn eval_expression(expr: Expression) -> ExpressionResult {
-	expr.eval()
+	expr.eval(Environment::new())
 }
 
 pub fn eval_string(string: String) -> ExpressionResult {
-	parse_string(string).map_err(EvalError::ParseError)?.eval()
+	eval_expression(parse_string(string).map_err(EvalError::ParseError)?)
 }

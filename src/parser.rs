@@ -18,7 +18,6 @@ impl<T: Into<Number>> From<T> for Expression {
 	}
 }
 
-
 #[derive(Debug, Copy, Clone)]
 pub enum Number {
 	Int(i64),
