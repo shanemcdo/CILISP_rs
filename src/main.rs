@@ -60,7 +60,7 @@ fn main() -> Result<(), ()> {
 					match eval_expression(expr) {
 						Ok(num) => println!("Result: {:?}", num),
 						Err(err) => {
-							println!("Error: {:?}", err);
+							println!("Eval Error: {:?}", err);
 							return Err(());
 						}
 					}

@@ -3,7 +3,8 @@ use super::tokenizer::{Token, Sign, Keyword};
 #[derive(PartialEq, Debug)]
 pub enum Expression {
 	Number(Number),
-	Function { name: String, args: Vec<Expression> }
+	Function { name: String, args: Vec<Expression> },
+	Quit,
 }
 
 impl<T: Into<Number>> From<T> for Expression {
@@ -73,7 +74,7 @@ impl Parser {
 			},
 			Some(Token::Ident(_)) |
 			Some(Token::RParen) => Err(ParseError::Invalid),
-			Some(Token::Keyword(Keyword::Quit)) => todo!(),
+			Some(Token::Keyword(Keyword::Quit)) => Ok(Expression::Quit),
 			None => Err(ParseError::Empty),
 		}
 	}

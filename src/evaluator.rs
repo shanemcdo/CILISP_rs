@@ -11,7 +11,8 @@ use super::parser::{Expression, Number};
 pub enum EvalError {
 	ArgCount,
 	InvalidFunction,
-	Math
+	Math,
+	UserQuit,
 }
 
 pub type ExpressionResult = Result<Number, EvalError>;
@@ -25,7 +26,8 @@ impl Expression {
 					return function(args);
 				};
 				Err(EvalError::InvalidFunction)
-			}
+			},
+			Expression::Quit => Err(EvalError::UserQuit),
 		}
 	}
 }
