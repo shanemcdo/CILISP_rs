@@ -124,7 +124,7 @@ impl Parser {
 			symbols.push((symbol, expr));
 			self.expect_token(Token::RParen)?;
 		};
-		if symbols.len() < 1 {
+		if symbols.is_empty() {
 			return Err(ParseError::Invalid);
 		}
 		let expr = Box::new(self.parse_expression()?);
