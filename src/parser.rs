@@ -94,7 +94,7 @@ impl Parser {
 				self.parse_number()
 			},
 			Some(Token::Ident(name)) => Ok(Expression::Symbol(name.clone())),
-			Some(Token::Type(_)) => todo!(),
+			Some(Token::Type(_)) |
 			Some(Token::Keyword(Keyword::Let)) |
 			Some(Token::RParen) => Err(ParseError::Invalid),
 			Some(Token::Keyword(Keyword::Quit)) => Ok(Expression::Quit),
@@ -115,13 +115,22 @@ impl Parser {
 				Some(_) => return Err(ParseError::Invalid),
 				None => return Err(ParseError::Incomplete),
 			}
+			let mut typ = None;
 			let symbol = match self.get_token() {
 				Some(Token::Ident(name)) => name.clone(),
+				Some(Token::Type(t)) => {
+					typ = Some(*t);
+					match self.get_token() {
+						Some(Token::Ident(name)) => name.clone(),
+						Some(_) => return Err(ParseError::Invalid),
+						None => return Err(ParseError::Incomplete),
+					}
+				},
 				Some(_) => return Err(ParseError::Invalid),
 				None => return Err(ParseError::Incomplete),
 			};
 			let expr = self.parse_expression()?;
-			symbols.push((None, symbol, expr));
+			symbols.push((typ, symbol, expr));
 			self.expect_token(Token::RParen)?;
 		};
 		if symbols.is_empty() {

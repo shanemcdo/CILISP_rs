@@ -13,7 +13,7 @@ pub enum Token {
 #[derive(PartialEq, Debug)]
 pub enum Keyword { Quit, Let }
 
-#[derive(PartialEq, Debug)]
+#[derive(PartialEq, Debug, Copy, Clone)]
 pub enum Type { Int, Float }
 
 #[derive(PartialEq, Debug)]
