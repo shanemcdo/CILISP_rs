@@ -35,6 +35,7 @@ pub enum EvalError {
 	ParseError(ParseError)
 }
 
+// TODO: maybe consider including warnings somehow? maybe in EvalError?
 pub type ExpressionResult = Result<Number, EvalError>;
 
 impl Expression {
