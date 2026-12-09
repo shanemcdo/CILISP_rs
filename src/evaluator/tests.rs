@@ -1006,7 +1006,7 @@ fn eval_cbrt() {
 			name: "cbrt".into(),
 			args: vec![(-5).into() ],
 		}),
-		Err(EvalError::Math)
+		Ok((-1.70997).into())
 	);
 	assert_eq!(
 		eval_expression(Expression::Function {
@@ -1027,7 +1027,7 @@ fn eval_cbrt() {
 			name: "cbrt".into(),
 			args: vec![(-3.1).into() ],
 		}),
-		Err(EvalError::Math)
+		Ok((-1.458099).into())
 	);
 	assert_eq!(
 		eval_expression(Expression::Function {
