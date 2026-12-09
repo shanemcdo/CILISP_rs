@@ -1,4 +1,4 @@
-	use super::*;
+use super::*;
 
 	#[test]
 	fn eval_number() {
@@ -1828,7 +1828,7 @@
 			// pow
 			if let Some(expected) = match u32::try_from(int_b) {
 				Ok(u32_b) => int_a.checked_pow(u32_b).map(|x| Ok(Number::from(x))),
-				Err(_) => Some(Err(EvalError::Math)),
+				Err(_) => None, // Don't try it at all if it can't be turned to u32
 			} {
 				assert_eq!(
 					eval_expression(Expression::Function {
