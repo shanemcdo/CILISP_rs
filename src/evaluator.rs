@@ -4,7 +4,7 @@ mod number_methods;
 mod tests;
 
 use built_in_functions::get_builtin_function;
-use super::parser::{Expression, Number};
+use super::parser::{Expression, Number, ParseError, parse_string};
 
 
 #[derive(PartialEq, Debug)]
@@ -13,6 +13,7 @@ pub enum EvalError {
 	InvalidFunction,
 	Math,
 	UserQuit,
+	ParseError(ParseError)
 }
 
 pub type ExpressionResult = Result<Number, EvalError>;
@@ -36,3 +37,6 @@ pub fn eval_expression(expr: Expression) -> ExpressionResult {
 	expr.eval()
 }
 
+pub fn eval_string(string: String) -> ExpressionResult {
+	parse_string(string).map_err(EvalError::ParseError)?.eval()
+}

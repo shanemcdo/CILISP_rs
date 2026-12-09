@@ -1,4 +1,4 @@
-use super::tokenizer::{Token, Sign, Keyword};
+use super::tokenizer::{Token, Sign, Keyword, TokenizerError, tokenize_string};
 
 #[derive(PartialEq, Debug)]
 pub enum Expression {
@@ -38,6 +38,7 @@ pub enum ParseError {
 	Incomplete,
 	Invalid,
 	Empty,
+	TokenizerError(TokenizerError),
 }
 
 pub type ParseResult = Result<Expression, ParseError>;
@@ -125,6 +126,10 @@ impl From<Vec<Token>> for Parser {
 pub fn parse_tokens(tokens: Vec<Token>) -> ParseResult {
 	let mut parser = Parser::from(tokens);
 	parser.parse_expression()
+}
+
+pub fn parse_string(string: String) -> ParseResult {
+	parse_tokens(tokenize_string(string).map_err(ParseError::TokenizerError)?)
 }
 
 #[cfg(test)]
@@ -395,7 +400,7 @@ mod tests {
 	}
 
 	#[test]
-	fn parse_string() {
+	fn test_parse_string() {
 		assert_eq!(
 			parse_string("(add 3 6 9.0)".into()),
 			Ok(Expression::Function {
@@ -410,7 +415,7 @@ mod tests {
 		assert_eq!(
 			parse_string("(mult 4 -9.0 -1)".into()),
 			Ok(Expression::Function {
-				name: "add".into(),
+				name: "mult".into(),
 				args: vec![
 					4.into(),
 					(-9.0).into(),

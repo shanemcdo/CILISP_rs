@@ -2110,17 +2110,17 @@ use super::*;
 	}
 
 #[test]
-fn eval_string() {
+fn test_eval_string() {
 	assert_eq!(
 		eval_string("(add 1 2 3 4)".into()),
 		Ok(10.into()),
-	)
+	);
 	assert_eq!(
 		eval_string("(abs(mult 1.0 -3 5))".into()),
 		Ok(15.0.into()),
-	)
+	);
 	assert_eq!(
 		eval_string("(abs(mult 1.0 -3 5)".into()),
 		Err(EvalError::ParseError(ParseError::Incomplete))
-	)
+	);
 }
