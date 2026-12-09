@@ -393,4 +393,30 @@ mod tests {
 		assert_eq!(Expression::from(10), 10i64.into());
 		assert_eq!(Expression::from(10.0), 10.0.into());
 	}
+
+	#[test]
+	fn parse_string() {
+		assert_eq!(
+			parse_string("(add 3 6 9.0)".into()),
+			Ok(Expression::Function {
+				name: "add".into(),
+				args: vec![
+					3.into(),
+					6.into(),
+					9.0.into(),
+				],
+			})
+		);
+		assert_eq!(
+			parse_string("(mult 4 -9.0 -1)".into()),
+			Ok(Expression::Function {
+				name: "add".into(),
+				args: vec![
+					4.into(),
+					(-9.0).into(),
+					(-1).into(),
+				],
+			})
+		);
+	}
 }
