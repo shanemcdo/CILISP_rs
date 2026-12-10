@@ -2161,12 +2161,10 @@ fn casting() {
 fn test_rand() {
 	for _ in 0..=1000 {
 		let Ok(num) = eval_string("(rand)") else {
-			assert!(false, "Rand failed to return");
-			unreachable!();
+			panic!("Rand failed to return");
 		};
 		let Number::Float(f) = num else {
-			assert!(false, "rand should return float");
-			unreachable!();
+			panic!("rand should return float");
 		};
 		assert!(f <= 1.0, "rand number should be less than 1");
 		assert!(f >= 0.0, "rand number should be greather than 0");
