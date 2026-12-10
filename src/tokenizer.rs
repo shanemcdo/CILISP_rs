@@ -175,15 +175,15 @@ mod tests {
 	#[test]
 	fn tokenizing_paren() {
 		assert_eq!(
-			tokenize_string("(".into()),
+			tokenize_string("("),
 			Ok(vec![ Token::LParen ])
 		);
 		assert_eq!(
-			tokenize_string(")".into()),
+			tokenize_string(")"),
 			Ok(vec![ Token::RParen ])
 		);
 		assert_eq!(
-			tokenize_string("( )".into()),
+			tokenize_string("( )"),
 			Ok(vec![ Token::LParen, Token::RParen ])
 		);
 	}
@@ -191,23 +191,23 @@ mod tests {
 	#[test]
 	fn tokenizing_sign() {
 		assert_eq!(
-			tokenize_string("-".into()),
+			tokenize_string("-"),
 			Ok(vec![ Token::Sign(Sign::Minus) ])
 		);
 		assert_eq!(
-			tokenize_string("+".into()),
+			tokenize_string("+"),
 			Ok(vec![ Token::Sign(Sign::Plus) ])
 		);
 		assert_eq!(
-			tokenize_string("+++".into()),
+			tokenize_string("+++"),
 			Ok(vec![ Token::Sign(Sign::Plus), Token::Sign(Sign::Plus), Token::Sign(Sign::Plus) ])
 		);
 		assert_eq!(
-			tokenize_string("---".into()),
+			tokenize_string("---"),
 			Ok(vec![ Token::Sign(Sign::Minus), Token::Sign(Sign::Minus), Token::Sign(Sign::Minus) ])
 		);
 		assert_eq!(
-			tokenize_string("+-+-+-".into()),
+			tokenize_string("+-+-+-"),
 			Ok(vec![ Token::Sign(Sign::Plus), Token::Sign(Sign::Minus), Token::Sign(Sign::Plus), Token::Sign(Sign::Minus), Token::Sign(Sign::Plus), Token::Sign(Sign::Minus) ])
 		);
 	}
@@ -215,11 +215,11 @@ mod tests {
 	#[test]
 	fn tokenizing_ident() {
 		assert_eq!(
-			tokenize_string("add".into()),
+			tokenize_string("add"),
 			Ok(vec![ Token::Ident("add".into()) ])
 		);
 		assert_eq!(
-			tokenize_string("add sub div mult".into()),
+			tokenize_string("add sub div mult"),
 			Ok(vec![
 				Token::Ident("add".into()),
 				Token::Ident("sub".into()),
@@ -228,7 +228,7 @@ mod tests {
 			])
 		);
 		assert_eq!(
-			tokenize_string("abc def dsdlkasmldkamslkdml ghi".into()),
+			tokenize_string("abc def dsdlkasmldkamslkdml ghi"),
 			Ok(vec![
 				Token::Ident("abc".into()),
 				Token::Ident("def".into()),
@@ -237,7 +237,7 @@ mod tests {
 			])
 		);
 		assert_eq!(
-			tokenize_string("abc_123 abc_def exp2".into()),
+			tokenize_string("abc_123 abc_def exp2"),
 			Ok(vec![
 				Token::Ident("abc_123".into()),
 				Token::Ident("abc_def".into()),
@@ -245,7 +245,7 @@ mod tests {
 			])
 		);
 		assert_eq!(
-			tokenize_string("$123 $$a abc".into()),
+			tokenize_string("$123 $$a abc"),
 			Ok(vec![
 				Token::Ident("$123".into()),
 				Token::Ident("$$a".into()),
@@ -257,15 +257,15 @@ mod tests {
 	#[test]
 	fn tokenizing_int() {
 		assert_eq!(
-			tokenize_string("1".into()),
+			tokenize_string("1"),
 			Ok(vec![ Token::Int(1) ])
 		);
 		assert_eq!(
-			tokenize_string("1000000".into()),
+			tokenize_string("1000000"),
 			Ok(vec![ Token::Int(1_000_000) ])
 		);
 		assert_eq!(
-			tokenize_string("1 2 213123123 3".into()),
+			tokenize_string("1 2 213123123 3"),
 			Ok(vec![
 				Token::Int(1),
 				Token::Int(2),
@@ -283,19 +283,19 @@ mod tests {
 	#[test]
 	fn tokenizing_float() {
 		assert_eq!(
-			tokenize_string("1.0".into()),
+			tokenize_string("1.0"),
 			Ok(vec![ Token::Float(1.0) ])
 		);
 		assert_eq!(
-			tokenize_string("1.5".into()),
+			tokenize_string("1.5"),
 			Ok(vec![ Token::Float(1.5) ])
 		);
 		assert_eq!(
-			tokenize_string("1000000.0".into()),
+			tokenize_string("1000000.0"),
 			Ok(vec![ Token::Float(1_000_000.0) ])
 		);
 		assert_eq!(
-			tokenize_string("1.0 2.5 213123123.1 3.333".into()),
+			tokenize_string("1.0 2.5 213123123.1 3.333"),
 			Ok(vec![
 				Token::Float(1.0),
 				Token::Float(2.5),
@@ -308,7 +308,7 @@ mod tests {
 	#[test]
 	fn tokenizing_expr() {
 		assert_eq!(
-			tokenize_string("(add 1 2 3)".into()),
+			tokenize_string("(add 1 2 3)"),
 			Ok(vec![
 				Token::LParen,
 				Token::Ident("add".into()),
@@ -319,7 +319,7 @@ mod tests {
 			])
 		);
 		assert_eq!(
-			tokenize_string("(sub 3.5 2)".into()),
+			tokenize_string("(sub 3.5 2)"),
 			Ok(vec![
 				Token::LParen,
 				Token::Ident("sub".into()),
@@ -329,7 +329,7 @@ mod tests {
 			])
 		);
 		assert_eq!(
-			tokenize_string("(mult -2.5 3)".into()),
+			tokenize_string("(mult -2.5 3)"),
 			Ok(vec![
 				Token::LParen,
 				Token::Ident("mult".into()),
@@ -344,7 +344,7 @@ mod tests {
 	#[test]
 	fn tokenizing_quit() {
 		assert_eq!(
-			tokenize_string("quit".into()),
+			tokenize_string("quit"),
 			Ok(vec![ Token::Keyword(Keyword::Quit) ]),
 		);
 	}
@@ -352,11 +352,11 @@ mod tests {
 	#[test]
 	fn tokenizing_let() {
 		assert_eq!(
-			tokenize_string("let".into()),
+			tokenize_string("let"),
 			Ok(vec![ Token::Keyword(Keyword::Let) ]),
 		);
 		assert_eq!(
-			tokenize_string("( (let (x 0)) x )".into()),
+			tokenize_string("( (let (x 0)) x )"),
 			Ok(vec![
 				Token::LParen,
 				Token::LParen,
@@ -371,7 +371,7 @@ mod tests {
 			]),
 		);
 		assert_eq!(
-			tokenize_string("( (let (x 0) (y 1)) (add x y) )".into()),
+			tokenize_string("( (let (x 0) (y 1)) (add x y) )"),
 			Ok(vec![
 				Token::LParen,
 				Token::LParen,
@@ -398,15 +398,15 @@ mod tests {
 	#[test]
 	fn tokenizing_cast() {
 		assert_eq!(
-			tokenize_string("int".into()),
+			tokenize_string("int"),
 			Ok(vec![ Token::Type(Type::Int) ]),
 		);
 		assert_eq!(
-			tokenize_string("float".into()),
+			tokenize_string("float"),
 			Ok(vec![ Token::Type(Type::Float) ]),
 		);
 		assert_eq!(
-			tokenize_string("( (let (int x 0)) x )".into()),
+			tokenize_string("( (let (int x 0)) x )"),
 			Ok(vec![
 				Token::LParen,
 				Token::LParen,
@@ -422,7 +422,7 @@ mod tests {
 			]),
 		);
 		assert_eq!(
-			tokenize_string("( (let (int x 0) (float y 1)) (add x y) )".into()),
+			tokenize_string("( (let (int x 0) (float y 1)) (add x y) )"),
 			Ok(vec![
 				Token::LParen,
 				Token::LParen,
@@ -448,13 +448,14 @@ mod tests {
 		);
 	}
 
+	#[test]
 	fn tokenizing_cond() {
 		assert_eq!(
-			tokenize_string("cond".into()),
+			tokenize_string("cond"),
 			Ok(vec![ Token::Keyword(Keyword::Cond) ]),
 		);
 		assert_eq!(
-			tokenize_string("( cond 1 10 -3.5)".into()),
+			tokenize_string("( cond 1 10 -3.5)"),
 			Ok(vec![
 				Token::LParen,
 				Token::Keyword(Keyword::Cond),
@@ -466,13 +467,14 @@ mod tests {
 		);
 	}
 
+	#[test]
 	fn tokenizing_lambda() {
 		assert_eq!(
-			tokenize_string("lambda".into()),
+			tokenize_string("lambda"),
 			Ok(vec![ Token::Keyword(Keyword::Lambda) ]),
 		);
 		assert_eq!(
-			tokenize_string("((let (f lambda () 10)) (f))".into()),
+			tokenize_string("((let (f lambda () 10)) (f))"),
 			Ok(vec![
 				Token::LParen,
 				Token::LParen,

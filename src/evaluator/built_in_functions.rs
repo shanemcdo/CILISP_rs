@@ -186,7 +186,7 @@ fn eval_min(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionRes
 	Ok(res)
 }
 
-fn eval_read(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_read(args: &[Expression], _env: Rc<RefCell<Environment>>) -> ExpressionResult {
 	let [] = args[..] else {
 		return Err(EvalError::ArgCount);
 	};
@@ -203,7 +203,7 @@ fn eval_read(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionRe
 	}
 }
 
-fn eval_rand(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_rand(args: &[Expression], _env: Rc<RefCell<Environment>>) -> ExpressionResult {
 	let [] = args[..] else {
 		return Err(EvalError::ArgCount);
 	};
