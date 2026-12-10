@@ -8,6 +8,11 @@ pub enum Expression {
 		symbols: Vec<(Option<Type>, String, Expression)>,
 		expr: Box<Expression>
 	},
+	Cond {
+		condition: Box<Expression>,
+		true_expr: Box<Expression>,
+		false_expr: Box<Expression>,
+	},
 	Function { name: String, args: Vec<Expression> },
 	Quit,
 }
@@ -95,6 +100,7 @@ impl Parser {
 			},
 			Some(Token::Ident(name)) => Ok(Expression::Symbol(name.clone())),
 			Some(Token::Type(_)) |
+			Some(Token::Keyword(Keyword::Cond)) |
 			Some(Token::Keyword(Keyword::Let)) |
 			Some(Token::RParen) => Err(ParseError::Invalid),
 			Some(Token::Keyword(Keyword::Quit)) => Ok(Expression::Quit),
@@ -139,14 +145,32 @@ impl Parser {
 		Ok(Expression::Let { symbols, expr })
 	}
 
+	fn parse_cond(&mut self) -> ParseResult {
+		// note: first paren, and keyword of cond expression already read in and confirmed
+		// v vvvv
+		// ( cond 1 2 3 )
+		//
+		let condition = Box::new(self.parse_expression()?);
+		let true_expr = Box::new(self.parse_expression()?);
+		let false_expr = Box::new(self.parse_expression()?);
+		self.expect_token(Token::RParen)?;
+		Ok(Expression::Cond {
+			condition,
+			true_expr,
+			false_expr,
+		})
+	}
+
 	fn parse_function(&mut self) -> ParseResult {
 		// note: first parens of function expression already read in and confirmed
 		// v
 		// ( add 1 2 )
-		let Some(Token::Ident(name)) = self.get_token() else {
-			return Err(ParseError::Invalid);
-		};
-		let name = name.clone();
+		let name = match self.get_token() {
+			Some(Token::Ident(name)) => Ok(name),
+			Some(Token::Keyword(Keyword::Cond)) => return self.parse_cond(),
+			Some(_) => Err(ParseError::Invalid),
+			None => Err(ParseError::Incomplete)
+		}?.clone();
 		let mut args = vec![];
 		loop {
 			match self.get_token() {

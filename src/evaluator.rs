@@ -67,6 +67,9 @@ impl Expression {
 				};
 				expr.eval(new_env)
 			},
+			Expression::Cond { condition, true_expr, false_expr } => {
+				todo!()
+			},
 			Expression::Symbol(name) => {
 				let mut current_env = Some(env);
 				while let Some(env) = current_env {

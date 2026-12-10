@@ -11,7 +11,7 @@ pub enum Token {
 }
 
 #[derive(PartialEq, Debug)]
-pub enum Keyword { Quit, Let }
+pub enum Keyword { Quit, Let, Cond }
 
 #[derive(PartialEq, Debug, Copy, Clone)]
 pub enum Type { Int, Float }
@@ -88,6 +88,7 @@ impl Tokenizer {
 							"float" => Token::Type(Type::Float),
 							"quit" => Token::Keyword(Keyword::Quit),
 							"let" => Token::Keyword(Keyword::Let),
+							"cond" => Token::Keyword(Keyword::Cond),
 							_ => Token::Ident(string),
 						}))
 					}
