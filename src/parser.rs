@@ -249,11 +249,13 @@ pub fn parse_tokens_index(tokens: &[Token], index: &mut usize) -> ParseResult {
 	res
 }
 
+#[allow(dead_code)]
 pub fn parse_tokens(tokens: &[Token]) -> ParseResult {
 	let mut _i = 0usize;
 	parse_tokens_index(tokens, &mut _i)
 }
 
+#[allow(dead_code)]
 pub fn parse_string(string: &str) -> ParseResult {
 	parse_tokens(&tokenize_string(string).map_err(ParseError::TokenizerError)?)
 }

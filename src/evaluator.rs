@@ -44,6 +44,7 @@ pub enum EvalError {
 	UserQuit,
 	UnknownVariable,
 	IO,
+	#[allow(dead_code)]
 	ParseError(ParseError)
 }
 
@@ -133,6 +134,7 @@ pub fn eval_expression(expr: Expression) -> ExpressionResult {
 	expr.eval(Environment::new())
 }
 
+#[allow(dead_code)]
 pub fn eval_string(string: &str) -> ExpressionResult {
 	eval_expression(parse_string(string).map_err(EvalError::ParseError)?)
 }
