@@ -247,7 +247,7 @@ pub fn parse_tokens(tokens: &[Token]) -> ParseResult {
 	parser.parse_expression()
 }
 
-pub fn parse_string(string: String) -> ParseResult {
+pub fn parse_string(string: &str) -> ParseResult {
 	parse_tokens(&tokenize_string(string).map_err(ParseError::TokenizerError)?)
 }
 

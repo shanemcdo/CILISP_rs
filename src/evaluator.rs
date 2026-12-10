@@ -133,6 +133,6 @@ pub fn eval_expression(expr: Expression) -> ExpressionResult {
 	expr.eval(Environment::new())
 }
 
-pub fn eval_string(string: String) -> ExpressionResult {
+pub fn eval_string(string: &str) -> ExpressionResult {
 	eval_expression(parse_string(string).map_err(EvalError::ParseError)?)
 }

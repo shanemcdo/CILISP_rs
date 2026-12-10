@@ -34,15 +34,15 @@ fn main() -> Result<(), ()> {
 	if !args.tokens && !args.nodes {
 		args.interpret = true;
 	}
+	let mut line = String::new();
 	loop {
 		print!("CILISP> ");
 		io::stdout().flush().map_err(|_| ())?;
-		let mut line = String::new();
 		match io::stdin().read_line(&mut line) {
 			Ok(_) => {}
 			Err(_) => break
 		}
-		let tokens = tokenize_string(line).map_err(|_| ())?;
+		let tokens = tokenize_string(&line).map_err(|_| ())?;
 
 		if args.tokens {
 			println!("Tokens:");
@@ -66,10 +66,11 @@ fn main() -> Result<(), ()> {
 					}
 				}
 			}
-			Err(ParseError::Incomplete) => {},
+			Err(ParseError::Incomplete) => continue,
 			Err(ParseError::Empty) => {},
 			_ => return Err(()),
 		}
+		line.clear();
 	}
 
 	Ok(())

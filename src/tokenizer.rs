@@ -131,8 +131,8 @@ impl Tokenizer {
 	}
 }
 
-impl From<String> for Tokenizer {
-	fn from(s: String) -> Self {
+impl From<&str> for Tokenizer {
+	fn from(s: &str) -> Self {
 		Self {
 			characters: s.chars().collect(),
 			index: 0,
@@ -143,7 +143,7 @@ impl From<String> for Tokenizer {
 
 // TODO: impl iter for Tokenizer
 
-pub fn tokenize_string(s: String) -> Result<Vec<Token>, TokenizerError> {
+pub fn tokenize_string(s: &str) -> Result<Vec<Token>, TokenizerError> {
 	let mut tokenizer = Tokenizer::from(s);
 	let mut res = vec![];
 	while let Some(token) = tokenizer.get_token()? {
@@ -275,7 +275,7 @@ mod tests {
 		);
 		let max = u32::MAX;
 		assert_eq!(
-			tokenize_string(max.to_string()),
+			tokenize_string(&max.to_string()),
 			Ok(vec![ Token::Int(max) ])
 		);
 	}
