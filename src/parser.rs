@@ -83,15 +83,7 @@ impl Parser {
 
 	fn parse_expression(&mut self) -> ParseResult {
 		match self.get_token() {
-			Some(Token::LParen) => match self.get_token() {
-				Some(Token::LParen) => self.parse_let_expression(),
-				Some(Token::Ident(_)) => {
-					self.unget_token();
-					self.parse_function()
-				},
-				Some(_) => Err(ParseError::Invalid),
-				None => Err(ParseError::Incomplete),
-			},
+			Some(Token::LParen) => self.parse_function(),
 			Some(Token::Sign(_)) |
 			Some(Token::Int(_)) |
 			Some(Token::Float(_)) => {
@@ -150,6 +142,7 @@ impl Parser {
 		// v vvvv
 		// ( cond 1 2 3 )
 		//
+		println!("parsing cond");
 		let condition = Box::new(self.parse_expression()?);
 		let true_expr = Box::new(self.parse_expression()?);
 		let false_expr = Box::new(self.parse_expression()?);
@@ -167,6 +160,7 @@ impl Parser {
 		// ( add 1 2 )
 		let name = match self.get_token() {
 			Some(Token::Ident(name)) => Ok(name),
+			Some(Token::LParen) => return self.parse_let_expression(),
 			Some(Token::Keyword(Keyword::Cond)) => return self.parse_cond(),
 			Some(_) => Err(ParseError::Invalid),
 			None => Err(ParseError::Incomplete)
