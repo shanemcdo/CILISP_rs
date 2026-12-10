@@ -1,7 +1,9 @@
 use super::*;
 use std::io::{self, Write};
 
-pub fn get_builtin_function(name: &str) -> Option<&dyn Fn(&[Expression], Rc<RefCell<Environment>>) -> ExpressionResult> {
+pub type BuiltinFunction = dyn Fn(&[Expression], Rc<RefCell<Environment>>) -> ExpressionResult;
+
+pub fn get_builtin_function(name: &str) -> Option<&BuiltinFunction> {
 	match name {
 		"neg" => Some(&eval_neg),
 		"abs" => Some(&eval_abs),
