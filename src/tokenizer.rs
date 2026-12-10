@@ -461,7 +461,8 @@ mod tests {
 				Token::Keyword(Keyword::Cond),
 				Token::Int(1),
 				Token::Int(10),
-				Token::Float(-3.5),
+				Token::Sign(Sign::Minus),
+				Token::Float(3.5),
 				Token::RParen,
 			]),
 		);
