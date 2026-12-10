@@ -35,6 +35,7 @@ fn main() -> Result<(), ()> {
 		args.interpret = true;
 	}
 	let mut line = String::new();
+	let mut tokens = vec![];
 	loop {
 		print!("CILISP> ");
 		io::stdout().flush().map_err(|_| ())?;
@@ -42,7 +43,9 @@ fn main() -> Result<(), ()> {
 			Ok(_) => {}
 			Err(_) => break
 		}
-		let tokens = tokenize_string(&line).map_err(|_| ())?;
+		let mut new_tokens = tokenize_string(&line).map_err(|_| ())?;
+		tokens.append(&mut new_tokens);
+		line.clear();
 
 		if args.tokens {
 			println!("Tokens:");
@@ -70,7 +73,7 @@ fn main() -> Result<(), ()> {
 			Err(ParseError::Empty) => {},
 			_ => return Err(()),
 		}
-		line.clear();
+		tokens.clear();
 	}
 
 	Ok(())
