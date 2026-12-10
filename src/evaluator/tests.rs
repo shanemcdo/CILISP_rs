@@ -2238,4 +2238,6 @@ fn test_lambda() {
 	assert_eq!(eval_string("((let (int f lambda (x) (cond (less x 0) quit (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) ) )) (f 10.0))"), Ok(3628800.into()));
 	assert_eq!(eval_string("((let (int f lambda (x) (cond (less x 0) quit (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) ) )) (f -5))"), Err(EvalError::UserQuit));
 	assert_eq!(eval_string("((let (int f lambda (x) (cond (less x 0) quit (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) ) ))"), Err(EvalError::ParseError(ParseError::Incomplete)));
+	assert_eq!(eval_string("((let (int f lambda (x) (cond (less x 0) quit (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) ) )) (f))"), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("((let (int f lambda (x) (cond (less x 0) quit (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) ) )) (f 5 1))"), Err(EvalError::ArgCount));
 }
