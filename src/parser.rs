@@ -182,7 +182,6 @@ impl Parser {
 		// v vvvv
 		// ( cond 1 2 3 )
 		//
-		println!("parsing cond");
 		let condition = Box::new(self.parse_expression()?);
 		let true_expr = Box::new(self.parse_expression()?);
 		let false_expr = Box::new(self.parse_expression()?);
