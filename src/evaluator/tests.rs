@@ -2112,15 +2112,15 @@ fn random_looping_tests() {
 #[test]
 fn test_eval_string() {
 	assert_eq!(
-		eval_string("(add 1 2 3 4)".into()),
+		eval_string("(add 1 2 3 4)"),
 		Ok(10.into()),
 	);
 	assert_eq!(
-		eval_string("(abs(mult 1.0 -3 5))".into()),
+		eval_string("(abs(mult 1.0 -3 5))"),
 		Ok(15.0.into()),
 	);
 	assert_eq!(
-		eval_string("(abs(mult 1.0 -3 5)".into()),
+		eval_string("(abs(mult 1.0 -3 5)"),
 		Err(EvalError::ParseError(ParseError::Incomplete))
 	);
 }
@@ -2128,15 +2128,15 @@ fn test_eval_string() {
 #[test]
 fn test_eval_let() {
 	assert_eq!(
-		eval_string("((let (x 0)) x)".into()),
+		eval_string("((let (x 0)) x)"),
 		Ok(0.into()),
 	);
 	assert_eq!(
-		eval_string("((let (x 10) (y x)) y)".into()),
+		eval_string("((let (x 10) (y x)) y)"),
 		Ok(10.into()),
 	);
 	assert_eq!(
-		eval_string("((let (x 10.0) (y 20)) (add x y))".into()),
+		eval_string("((let (x 10.0) (y 20)) (add x y))"),
 		Ok(30.0.into()),
 	);
 }
@@ -2144,15 +2144,15 @@ fn test_eval_let() {
 #[test]
 fn casting() {
 	assert_eq!(
-		eval_string("((let (float x 5)) x)".into()),
+		eval_string("((let (float x 5)) x)"),
 		Ok(5.0.into()),
 	);
 	assert_eq!(
-		eval_string("((let (int x 10.5) (y x)) y)".into()),
+		eval_string("((let (int x 10.5) (y x)) y)"),
 		Ok(10.into()),
 	);
 	assert_eq!(
-		eval_string("((let (int x 10.5) (float y x)) y)".into()),
+		eval_string("((let (int x 10.5) (float y x)) y)"),
 		Ok(10.0.into()),
 	);
 }
@@ -2160,7 +2160,7 @@ fn casting() {
 #[test]
 fn test_rand() {
 	for _ in 0..=1000 {
-		let Ok(num) = eval_string("(rand)".into()) else {
+		let Ok(num) = eval_string("(rand)") else {
 			assert!(false, "Rand failed to return");
 			unreachable!();
 		};
@@ -2175,66 +2175,66 @@ fn test_rand() {
 
 #[test]
 fn test_print() {
-	assert_eq!(eval_string("(print)".into()), Err(EvalError::ArgCount));
-	assert_eq!(eval_string("(print 10.0)".into()), Ok(10.0.into()));
-	assert_eq!(eval_string("(print (mult 5 2 3))".into()), Ok(30.into()));
-	assert_eq!(eval_string("(print 1 2)".into()), Err(EvalError::ArgCount));
-	assert_eq!(eval_string("(print 1 2 3)".into()), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(print)"), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(print 10.0)"), Ok(10.0.into()));
+	assert_eq!(eval_string("(print (mult 5 2 3))"), Ok(30.into()));
+	assert_eq!(eval_string("(print 1 2)"), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(print 1 2 3)"), Err(EvalError::ArgCount));
 }
 
 #[test]
 fn test_equal() {
-	assert_eq!(eval_string("(equal)".into()), Err(EvalError::ArgCount));
-	assert_eq!(eval_string("(equal 0)".into()), Err(EvalError::ArgCount));
-	assert_eq!(eval_string("(equal 0 0)".into()), Ok(1.into()));
-	assert_eq!(eval_string("(equal 0 1)".into()), Ok(0.into()));
-	assert_eq!(eval_string("(equal 1 0)".into()), Ok(0.into()));
-	assert_eq!(eval_string("(less 1.1 1)".into()), Ok(0.into()));
-	assert_eq!(eval_string("(equal 0 1 2)".into()), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(equal)"), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(equal 0)"), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(equal 0 0)"), Ok(1.into()));
+	assert_eq!(eval_string("(equal 0 1)"), Ok(0.into()));
+	assert_eq!(eval_string("(equal 1 0)"), Ok(0.into()));
+	assert_eq!(eval_string("(less 1.1 1)"), Ok(0.into()));
+	assert_eq!(eval_string("(equal 0 1 2)"), Err(EvalError::ArgCount));
 }
 
 #[test]
 fn test_less() {
-	assert_eq!(eval_string("(less)".into()), Err(EvalError::ArgCount));
-	assert_eq!(eval_string("(less 0)".into()), Err(EvalError::ArgCount));
-	assert_eq!(eval_string("(less 0 0)".into()), Ok(0.into()));
-	assert_eq!(eval_string("(less 0 1)".into()), Ok(1.into()));
-	assert_eq!(eval_string("(less 1 0)".into()), Ok(0.into()));
-	assert_eq!(eval_string("(less 1.1 1)".into()), Ok(0.into()));
-	assert_eq!(eval_string("(less 0 1 2)".into()), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(less)"), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(less 0)"), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(less 0 0)"), Ok(0.into()));
+	assert_eq!(eval_string("(less 0 1)"), Ok(1.into()));
+	assert_eq!(eval_string("(less 1 0)"), Ok(0.into()));
+	assert_eq!(eval_string("(less 1.1 1)"), Ok(0.into()));
+	assert_eq!(eval_string("(less 0 1 2)"), Err(EvalError::ArgCount));
 }
 
 #[test]
 fn test_greater() {
-	assert_eq!(eval_string("(greater)".into()), Err(EvalError::ArgCount));
-	assert_eq!(eval_string("(greater 0)".into()), Err(EvalError::ArgCount));
-	assert_eq!(eval_string("(greater 0 0)".into()), Ok(0.into()));
-	assert_eq!(eval_string("(greater 0 1)".into()), Ok(0.into()));
-	assert_eq!(eval_string("(greater 1 0)".into()), Ok(1.into()));
-	assert_eq!(eval_string("(greater 1.1 1)".into()), Ok(1.into()));
-	assert_eq!(eval_string("(greater 0 1 2)".into()), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(greater)"), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(greater 0)"), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(greater 0 0)"), Ok(0.into()));
+	assert_eq!(eval_string("(greater 0 1)"), Ok(0.into()));
+	assert_eq!(eval_string("(greater 1 0)"), Ok(1.into()));
+	assert_eq!(eval_string("(greater 1.1 1)"), Ok(1.into()));
+	assert_eq!(eval_string("(greater 0 1 2)"), Err(EvalError::ArgCount));
 }
 
 #[test]
 fn test_cond() {
-	assert_eq!(eval_string("(cond)".into()), Err(EvalError::ParseError(ParseError::Invalid)));
-	assert_eq!(eval_string("(cond 0)".into()), Err(EvalError::ParseError(ParseError::Invalid)));
-	assert_eq!(eval_string("(cond 0 1)".into()), Err(EvalError::ParseError(ParseError::Invalid)));
-	assert_eq!(eval_string("(cond 0 1 2)".into()), Ok(2.into()));
-	assert_eq!(eval_string("(cond 1 1 2)".into()), Ok(1.into()));
-	assert_eq!(eval_string("(cond 0 1 2 3)".into()), Err(EvalError::ParseError(ParseError::Invalid)));
-	assert_eq!(eval_string("(cond 0.0 1 2)".into()), Ok(2.into()));
-	assert_eq!(eval_string("(cond 0.5 1 2)".into()), Ok(1.into()));
+	assert_eq!(eval_string("(cond)"), Err(EvalError::ParseError(ParseError::Invalid)));
+	assert_eq!(eval_string("(cond 0)"), Err(EvalError::ParseError(ParseError::Invalid)));
+	assert_eq!(eval_string("(cond 0 1)"), Err(EvalError::ParseError(ParseError::Invalid)));
+	assert_eq!(eval_string("(cond 0 1 2)"), Ok(2.into()));
+	assert_eq!(eval_string("(cond 1 1 2)"), Ok(1.into()));
+	assert_eq!(eval_string("(cond 0 1 2 3)"), Err(EvalError::ParseError(ParseError::Invalid)));
+	assert_eq!(eval_string("(cond 0.0 1 2)"), Ok(2.into()));
+	assert_eq!(eval_string("(cond 0.5 1 2)"), Ok(1.into()));
 }
 
 #[test]
 fn test_lambda() {
-	assert_eq!(eval_string("((let (f lambda () 0)) (f))".into()), Ok(0.into()));
-	assert_eq!(eval_string("((let (f lambda (x y) (add x y))) (f 10 5))".into()), Ok(15.into()));
+	assert_eq!(eval_string("((let (f lambda () 0)) (f))"), Ok(0.into()));
+	assert_eq!(eval_string("((let (f lambda (x y) (add x y))) (f 10 5))"), Ok(15.into()));
 	//factorial
-	assert_eq!(eval_string("((let (f lambda (x) (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) )) (f 5))".into()), Ok(120.into()));
-	assert_eq!(eval_string("((let (int f lambda (x) (cond (less x 0) quit (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) ) )) (f 5))".into()), Ok(120.into()));
-	assert_eq!(eval_string("((let (int f lambda (x) (cond (less x 0) quit (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) ) )) (f 10))".into()), Ok(3628800.into()));
-	assert_eq!(eval_string("((let (int f lambda (x) (cond (less x 0) quit (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) ) )) (f 10.0))".into()), Ok(3628800.into()));
-	assert_eq!(eval_string("((let (int f lambda (x) (cond (less x 0) quit (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) ) )) (f -5))".into()), Err(EvalError::UserQuit));
+	assert_eq!(eval_string("((let (f lambda (x) (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) )) (f 5))"), Ok(120.into()));
+	assert_eq!(eval_string("((let (int f lambda (x) (cond (less x 0) quit (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) ) )) (f 5))"), Ok(120.into()));
+	assert_eq!(eval_string("((let (int f lambda (x) (cond (less x 0) quit (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) ) )) (f 10))"), Ok(3628800.into()));
+	assert_eq!(eval_string("((let (int f lambda (x) (cond (less x 0) quit (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) ) )) (f 10.0))"), Ok(3628800.into()));
+	assert_eq!(eval_string("((let (int f lambda (x) (cond (less x 0) quit (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) ) )) (f -5))"), Err(EvalError::UserQuit));
 }
