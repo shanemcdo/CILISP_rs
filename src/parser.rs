@@ -555,4 +555,23 @@ mod tests {
 			})
 		);
 	}
+
+	#[test]
+	fn cond() {
+		assert_eq!(
+			parse_tokens(vec![
+				Token::LParen,
+				Token::Keyword(Keyword::Cond),
+				Token::Int(1),
+				Token::Int(2),
+				Token::Int(3),
+				Token::RParen,
+			]),
+			Ok(Expression::Cond {
+				condition: Box::new(Expression::Number(Number::Int(1))),
+				true_expr: Box::new(Expression::Number(Number::Int(2))),
+				false_expr: Box::new(Expression::Number(Number::Int(3))),
+			})
+		);
+	}
 }
