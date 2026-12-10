@@ -94,6 +94,7 @@ impl Parser {
 			Some(Token::Type(_)) |
 			Some(Token::Keyword(Keyword::Cond)) |
 			Some(Token::Keyword(Keyword::Let)) |
+			Some(Token::Keyword(Keyword::Lambda)) |
 			Some(Token::RParen) => Err(ParseError::Invalid),
 			Some(Token::Keyword(Keyword::Quit)) => Ok(Expression::Quit),
 			None => Err(ParseError::Empty),
