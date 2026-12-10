@@ -2156,3 +2156,61 @@ fn casting() {
 		Ok(10.0.into()),
 	);
 }
+
+#[test]
+fn test_rand() {
+	for _ in 0..=1000 {
+		let Ok(num) = eval_string("(rand)".into()) else {
+			assert!(false, "Rand failed to return");
+			unreachable!();
+		};
+		let Number::Float(f) = num else {
+			assert!(false, "rand should return float");
+			unreachable!();
+		};
+		assert!(f <= 1.0, "rand number should be less than 1");
+		assert!(f >= 0.0, "rand number should be greather than 0");
+	};
+}
+
+#[test]
+fn test_print() {
+	assert_eq!(eval_string("(print)".into()), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(print 10.0)".into()), Ok(10.0.into()));
+	assert_eq!(eval_string("(print (mult 5 2 3))".into()), Ok(30.into()));
+	assert_eq!(eval_string("(print 1 2)".into()), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(print 1 2 3)".into()), Err(EvalError::ArgCount));
+}
+
+#[test]
+fn test_equal() {
+	assert_eq!(eval_string("(equal)".into()), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(equal 0)".into()), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(equal 0 0)".into()), Ok(1.into()));
+	assert_eq!(eval_string("(equal 0 1)".into()), Ok(0.into()));
+	assert_eq!(eval_string("(equal 1 0)".into()), Ok(0.into()));
+	assert_eq!(eval_string("(less 1.1 1)".into()), Ok(0.into()));
+	assert_eq!(eval_string("(equal 0 1 2)".into()), Err(EvalError::ArgCount));
+}
+
+#[test]
+fn test_less() {
+	assert_eq!(eval_string("(less)".into()), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(less 0)".into()), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(less 0 0)".into()), Ok(0.into()));
+	assert_eq!(eval_string("(less 0 1)".into()), Ok(1.into()));
+	assert_eq!(eval_string("(less 1 0)".into()), Ok(0.into()));
+	assert_eq!(eval_string("(less 1.1 1)".into()), Ok(0.into()));
+	assert_eq!(eval_string("(less 0 1 2)".into()), Err(EvalError::ArgCount));
+}
+
+#[test]
+fn test_greater() {
+	assert_eq!(eval_string("(greater)".into()), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(greater 0)".into()), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(greater 0 0)".into()), Ok(0.into()));
+	assert_eq!(eval_string("(greater 0 1)".into()), Ok(0.into()));
+	assert_eq!(eval_string("(greater 1 0)".into()), Ok(1.into()));
+	assert_eq!(eval_string("(greater 1.1 1)".into()), Ok(1.into()));
+	assert_eq!(eval_string("(greater 0 1 2)".into()), Err(EvalError::ArgCount));
+}
