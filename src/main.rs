@@ -63,7 +63,7 @@ fn main() -> Result<(), ()> {
 						println!("AST: {:?}", expr);
 					}
 					if args.interpret {
-						match eval_expression(expr) {
+						match eval_expression(&expr) {
 							Ok(num) => println!("Result: {:?}", num),
 							Err(err) => {
 								println!("Eval Error: {:?}", err);

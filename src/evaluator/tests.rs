@@ -3,19 +3,19 @@ use super::*;
 #[test]
 fn eval_number() {
 	assert_eq!(
-		eval_expression(10.into()),
+		eval_expression(&10.into()),
 		Ok(10.into())
 	);
 	assert_eq!(
-		eval_expression(3.5.into()),
+		eval_expression(&3.5.into()),
 		Ok(3.5.into())
 	);
 	assert_eq!(
-		eval_expression(300.9.into()),
+		eval_expression(&300.9.into()),
 		Ok(300.9.into())
 	);
 	assert_eq!(
-		eval_expression((-300.9).into()),
+		eval_expression(&(-300.9).into()),
 		Ok((-300.9).into())
 	);
 }
@@ -27,56 +27,56 @@ fn eval_number() {
 #[test]
 fn eval_neg() {
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "neg".into(),
 			args: vec![ 10.into() ],
 		}),
 		Ok((-10).into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "neg".into(),
 			args: vec![ 0.into() ],
 		}),
 		Ok(0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "neg".into(),
 			args: vec![ (-5).into() ],
 		}),
 		Ok(5.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "neg".into(),
 			args: vec![ 2.5.into() ],
 		}),
 		Ok((-2.5).into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "neg".into(),
 			args: vec![ 0.0.into() ],
 		}),
 		Ok(0.0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "neg".into(),
 			args: vec![ (-3.1).into() ],
 		}),
 		Ok(3.1.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "neg".into(),
 			args: vec![ ],
 		}),
 		Err(EvalError::ArgCount)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "neg".into(),
 			args: vec![
 				(-3.1).into(),
@@ -93,56 +93,56 @@ fn eval_neg() {
 #[test]
 fn eval_abs() {
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "abs".into(),
 			args: vec![ 10.into() ],
 		}),
 		Ok(10.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "abs".into(),
 			args: vec![ 0.into() ],
 		}),
 		Ok(0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "abs".into(),
 			args: vec![ (-5).into() ],
 		}),
 		Ok(5.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "abs".into(),
 			args: vec![ 2.5.into() ],
 		}),
 		Ok(2.5.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "abs".into(),
 			args: vec![ 0.0.into() ],
 		}),
 		Ok(0.0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "abs".into(),
 			args: vec![ (-3.1).into() ],
 		}),
 		Ok(3.1.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "abs".into(),
 			args: vec![ ],
 		}),
 		Err(EvalError::ArgCount)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "abs".into(),
 			args: vec![
 				(-3.1).into(),
@@ -161,7 +161,7 @@ fn eval_abs() {
 #[test]
 fn eval_add() {
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "add".into(),
 			args: vec![
 				1.into(),
@@ -171,7 +171,7 @@ fn eval_add() {
 		Ok(3.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "add".into(),
 			args: vec![
 				(-1).into(),
@@ -181,7 +181,7 @@ fn eval_add() {
 		Ok(4.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "add".into(),
 			args: vec![
 				1.into(),
@@ -193,7 +193,7 @@ fn eval_add() {
 		Ok(10.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "add".into(),
 			args: vec![
 				1.into(),
@@ -205,7 +205,7 @@ fn eval_add() {
 		Ok(10.0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "add".into(),
 			args: vec![
 				(-3.1).into(),
@@ -215,7 +215,7 @@ fn eval_add() {
 		Ok((-0.1).into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "add".into(),
 			args: vec![
 				1.into(),
@@ -224,7 +224,7 @@ fn eval_add() {
 		Ok(1.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "add".into(),
 			args: vec![
 			],
@@ -240,7 +240,7 @@ fn eval_add() {
 #[test]
 fn eval_sub() {
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "sub".into(),
 			args: vec![
 				1.into(),
@@ -250,7 +250,7 @@ fn eval_sub() {
 		Ok((-1).into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "sub".into(),
 			args: vec![
 				(-1).into(),
@@ -260,7 +260,7 @@ fn eval_sub() {
 		Ok((-6).into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "sub".into(),
 			args: vec![
 				3.into(),
@@ -270,7 +270,7 @@ fn eval_sub() {
 		Ok((-1).into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "sub".into(),
 			args: vec![
 				3.into(),
@@ -280,7 +280,7 @@ fn eval_sub() {
 		Ok((-1.0).into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "sub".into(),
 			args: vec![
 				(-3.1).into(),
@@ -290,14 +290,14 @@ fn eval_sub() {
 		Ok((-6.1).into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "sub".into(),
 			args: vec![ ],
 		}),
 		Err(EvalError::ArgCount)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "sub".into(),
 			args: vec![
 				1.into(),
@@ -308,7 +308,7 @@ fn eval_sub() {
 		Err(EvalError::ArgCount)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "sub".into(),
 			args: vec![
 				1.into(),
@@ -332,7 +332,7 @@ fn eval_sub() {
 #[test]
 fn eval_mult() {
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "mult".into(),
 			args: vec![
 				1.into(),
@@ -342,7 +342,7 @@ fn eval_mult() {
 		Ok(2.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "mult".into(),
 			args: vec![
 				(-1).into(),
@@ -352,7 +352,7 @@ fn eval_mult() {
 		Ok((-5).into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "mult".into(),
 			args: vec![
 				1.into(),
@@ -364,7 +364,7 @@ fn eval_mult() {
 		Ok(24.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "mult".into(),
 			args: vec![
 				1.into(),
@@ -376,7 +376,7 @@ fn eval_mult() {
 		Ok(24.0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "mult".into(),
 			args: vec![
 				(-3.1).into(),
@@ -386,7 +386,7 @@ fn eval_mult() {
 		Ok((-9.3).into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "mult".into(),
 			args: vec![
 			],
@@ -403,7 +403,7 @@ fn eval_mult() {
 #[test]
 fn eval_div() {
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "div".into(),
 			args: vec![
 				4.into(),
@@ -413,7 +413,7 @@ fn eval_div() {
 		Ok(2.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "div".into(),
 			args: vec![
 				(-9).into(),
@@ -423,7 +423,7 @@ fn eval_div() {
 		Ok((-3).into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "div".into(),
 			args: vec![
 				3.into(),
@@ -433,7 +433,7 @@ fn eval_div() {
 		Ok(0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "div".into(),
 			args: vec![
 				3.into(),
@@ -443,7 +443,7 @@ fn eval_div() {
 		Ok(0.75.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "div".into(),
 			args: vec![
 				(-6.0).into(),
@@ -453,14 +453,14 @@ fn eval_div() {
 		Ok((-2.0).into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "div".into(),
 			args: vec![ ],
 		}),
 		Err(EvalError::ArgCount)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "div".into(),
 			args: vec![
 				1.into(),
@@ -471,7 +471,7 @@ fn eval_div() {
 		Err(EvalError::ArgCount)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "div".into(),
 			args: vec![
 				1.into(),
@@ -485,7 +485,7 @@ fn eval_div() {
 		Err(EvalError::ArgCount)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "div".into(),
 			args: vec![
 				4.into(),
@@ -505,7 +505,7 @@ fn eval_div() {
 #[test]
 fn eval_remainder() {
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "remainder".into(),
 			args: vec![
 				4.into(),
@@ -515,7 +515,7 @@ fn eval_remainder() {
 		Ok(0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "remainder".into(),
 			args: vec![
 				(-8).into(),
@@ -526,7 +526,7 @@ fn eval_remainder() {
 		Ok((-8 % 3).into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "remainder".into(),
 			args: vec![
 				8.into(),
@@ -536,7 +536,7 @@ fn eval_remainder() {
 		Ok(2.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "remainder".into(),
 			args: vec![
 				3.into(),
@@ -546,7 +546,7 @@ fn eval_remainder() {
 		Ok(3.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "remainder".into(),
 			args: vec![
 				3.into(),
@@ -556,7 +556,7 @@ fn eval_remainder() {
 		Ok(3.0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "remainder".into(),
 			args: vec![
 				6.0.into(),
@@ -566,14 +566,14 @@ fn eval_remainder() {
 		Ok(0.0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "remainder".into(),
 			args: vec![ ],
 		}),
 		Err(EvalError::ArgCount)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "remainder".into(),
 			args: vec![
 				1.into(),
@@ -584,7 +584,7 @@ fn eval_remainder() {
 		Err(EvalError::ArgCount)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "remainder".into(),
 			args: vec![
 				1.into(),
@@ -606,56 +606,56 @@ fn eval_remainder() {
 #[test]
 fn eval_exp() {
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "exp".into(),
 			args: vec![ 10.into() ],
 		}),
 		Ok(22_026.465.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "exp".into(),
 			args: vec![ 0.into() ],
 		}),
 		Ok(1.0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "exp".into(),
 			args: vec![ (-5).into() ],
 		}),
 		Ok(0.006_737_947.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "exp".into(),
 			args: vec![ 2.5.into() ],
 		}),
 		Ok(12.182_494.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "exp".into(),
 			args: vec![ 0.0.into() ],
 		}),
 		Ok(1.0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "exp".into(),
 			args: vec![ (-3.1).into() ],
 		}),
 		Ok(0.045_049_2.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "exp".into(),
 			args: vec![ ],
 		}),
 		Err(EvalError::ArgCount)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "exp".into(),
 			args: vec![
 				(-3.1).into(),
@@ -674,56 +674,56 @@ fn eval_exp() {
 #[test]
 fn eval_exp2() {
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "exp2".into(),
 			args: vec![ 10.into() ],
 		}),
 		Ok(1024.0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "exp2".into(),
 			args: vec![ 0.into() ],
 		}),
 		Ok(1.0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "exp2".into(),
 			args: vec![ (-5).into() ],
 		}),
 		Ok(0.03125.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "exp2".into(),
 			args: vec![ 2.5.into() ],
 		}),
 		Ok(5.656_854.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "exp2".into(),
 			args: vec![ 0.0.into() ],
 		}),
 		Ok(1.0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "exp2".into(),
 			args: vec![ (-3.1).into() ],
 		}),
 		Ok(0.116_629_12.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "exp2".into(),
 			args: vec![ ],
 		}),
 		Err(EvalError::ArgCount)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "exp2".into(),
 			args: vec![
 				(-3.1).into(),
@@ -741,7 +741,7 @@ fn eval_exp2() {
 #[test]
 fn eval_pow() {
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "pow".into(),
 			args: vec![
 				1.into(),
@@ -751,7 +751,7 @@ fn eval_pow() {
 		Ok(1.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "pow".into(),
 			args: vec![
 				(-1).into(),
@@ -761,7 +761,7 @@ fn eval_pow() {
 		Ok((-1).into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "pow".into(),
 			args: vec![
 				3.into(),
@@ -771,7 +771,7 @@ fn eval_pow() {
 		Ok(81.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "pow".into(),
 			args: vec![
 				3.into(),
@@ -781,7 +781,7 @@ fn eval_pow() {
 		Ok(81.0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "pow".into(),
 			args: vec![
 				(-3.1).into(),
@@ -791,14 +791,14 @@ fn eval_pow() {
 		Ok((-29.790997).into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "pow".into(),
 			args: vec![ ],
 		}),
 		Err(EvalError::ArgCount)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "pow".into(),
 			args: vec![
 				1.into(),
@@ -807,7 +807,7 @@ fn eval_pow() {
 		Err(EvalError::ArgCount)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "pow".into(),
 			args: vec![
 				1.into(),
@@ -818,7 +818,7 @@ fn eval_pow() {
 		Err(EvalError::ArgCount)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "pow".into(),
 			args: vec![
 				1.into(),
@@ -840,56 +840,56 @@ fn eval_pow() {
 #[test]
 fn eval_log() {
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "log".into(),
 			args: vec![ 10.into() ],
 		}),
 		Ok(core::f32::consts::LN_10.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "log".into(),
 			args: vec![ 0.into() ],
 		}),
 		Err(EvalError::Math)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "log".into(),
 			args: vec![ (-5).into() ],
 		}),
 		Err(EvalError::Math)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "log".into(),
 			args: vec![ 2.5.into() ],
 		}),
 		Ok(0.916_290_76.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "log".into(),
 			args: vec![ 0.0.into() ],
 		}),
 		Err(EvalError::Math)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "log".into(),
 			args: vec![ (-3.1).into() ],
 		}),
 		Err(EvalError::Math)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "log".into(),
 			args: vec![ ],
 		}),
 		Err(EvalError::ArgCount)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "log".into(),
 			args: vec![
 				(-3.1).into(),
@@ -907,63 +907,63 @@ fn eval_log() {
 #[test]
 fn eval_sqrt() {
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "sqrt".into(),
 			args: vec![ 16.into() ],
 		}),
 		Ok(4.0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "sqrt".into(),
 			args: vec![ 10.into() ],
 		}),
 		Ok(3.162_277_7.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "sqrt".into(),
 			args: vec![ 0.into() ],
 		}),
 		Ok(0.0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "sqrt".into(),
 			args: vec![(-5).into() ],
 		}),
 		Err(EvalError::Math)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "sqrt".into(),
 			args: vec![ 2.5.into() ],
 		}),
 		Ok(1.581_138_8.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "sqrt".into(),
 			args: vec![ 0.0.into() ],
 		}),
 		Ok(0.0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "sqrt".into(),
 			args: vec![(-3.1).into() ],
 		}),
 		Err(EvalError::Math)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "sqrt".into(),
 			args: vec![ ],
 		}),
 		Err(EvalError::ArgCount)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "sqrt".into(),
 			args: vec![
 				(-3.1).into(),
@@ -981,63 +981,63 @@ fn eval_sqrt() {
 #[test]
 fn eval_cbrt() {
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "cbrt".into(),
 			args: vec![ 8.into() ],
 		}),
 		Ok(2.0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "cbrt".into(),
 			args: vec![ 10.into() ],
 		}),
 		Ok(2.154_434_7.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "cbrt".into(),
 			args: vec![ 0.into() ],
 		}),
 		Ok(0.0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "cbrt".into(),
 			args: vec![(-5).into() ],
 		}),
 		Ok((-1.70997).into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "cbrt".into(),
 			args: vec![ 2.5.into() ],
 		}),
 		Ok(1.357_208_8.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "cbrt".into(),
 			args: vec![ 0.0.into() ],
 		}),
 		Ok(0.0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "cbrt".into(),
 			args: vec![(-3.1).into() ],
 		}),
 		Ok((-1.458099).into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "cbrt".into(),
 			args: vec![ ],
 		}),
 		Err(EvalError::ArgCount)
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "cbrt".into(),
 			args: vec![
 				(-3.1).into(),
@@ -1057,7 +1057,7 @@ fn eval_cbrt() {
 #[test]
 fn eval_hypot() {
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "hypot".into(),
 			args: vec![
 				1.into(),
@@ -1067,7 +1067,7 @@ fn eval_hypot() {
 		Ok(2.236_068.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "hypot".into(),
 			args: vec![
 				(-1).into(),
@@ -1077,7 +1077,7 @@ fn eval_hypot() {
 		Ok(5.099_019_5.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "hypot".into(),
 			args: vec![
 				1.into(),
@@ -1089,7 +1089,7 @@ fn eval_hypot() {
 		Ok(5.477_226.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "hypot".into(),
 			args: vec![
 				1.into(),
@@ -1101,7 +1101,7 @@ fn eval_hypot() {
 		Ok(5.477_226.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "hypot".into(),
 			args: vec![
 				(-3.1).into(),
@@ -1111,7 +1111,7 @@ fn eval_hypot() {
 		Ok(4.313_931.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "hypot".into(),
 			args: vec![
 				1.into(),
@@ -1120,7 +1120,7 @@ fn eval_hypot() {
 		Ok(1.0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "hypot".into(),
 			args: vec![
 			],
@@ -1137,7 +1137,7 @@ fn eval_hypot() {
 #[test]
 fn eval_max() {
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "max".into(),
 			args: vec![
 				1.into(),
@@ -1147,7 +1147,7 @@ fn eval_max() {
 		Ok(2.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "max".into(),
 			args: vec![
 				(-1).into(),
@@ -1157,7 +1157,7 @@ fn eval_max() {
 		Ok(5.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "max".into(),
 			args: vec![
 				1.into(),
@@ -1169,7 +1169,7 @@ fn eval_max() {
 		Ok(4.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "max".into(),
 			args: vec![
 				1.into(),
@@ -1181,7 +1181,7 @@ fn eval_max() {
 		Ok(4.0.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "max".into(),
 			args: vec![
 				(-3.1).into(),
@@ -1191,7 +1191,7 @@ fn eval_max() {
 		Ok(3.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "max".into(),
 			args: vec![
 				1.into(),
@@ -1200,7 +1200,7 @@ fn eval_max() {
 		Ok(1.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "max".into(),
 			args: vec![
 			],
@@ -1217,7 +1217,7 @@ fn eval_max() {
 #[test]
 fn eval_min() {
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "min".into(),
 			args: vec![
 				1.into(),
@@ -1227,7 +1227,7 @@ fn eval_min() {
 		Ok(1.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "min".into(),
 			args: vec![
 				(-1).into(),
@@ -1237,7 +1237,7 @@ fn eval_min() {
 		Ok((-1).into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "min".into(),
 			args: vec![
 				1.into(),
@@ -1249,7 +1249,7 @@ fn eval_min() {
 		Ok(1.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "min".into(),
 			args: vec![
 				1.into(),
@@ -1261,7 +1261,7 @@ fn eval_min() {
 		Ok(1.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "min".into(),
 			args: vec![
 				(-3.1).into(),
@@ -1271,7 +1271,7 @@ fn eval_min() {
 		Ok((-3.1).into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "min".into(),
 			args: vec![
 				1.into(),
@@ -1280,7 +1280,7 @@ fn eval_min() {
 		Ok(1.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "min".into(),
 			args: vec![
 			],
@@ -1292,7 +1292,7 @@ fn eval_min() {
 #[test]
 fn eval_nested() {
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "add".into(),
 			args: vec![
 				5.into(),
@@ -1308,7 +1308,7 @@ fn eval_nested() {
 		Ok(13.into())
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "sub".into(),
 			args: vec![
 				100.0.into(),
@@ -1328,21 +1328,21 @@ fn eval_nested() {
 #[test]
 fn eval_invalid_function_name() {
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "def_12314".into(),
 			args: vec![ ],
 		}),
 		Err(EvalError::InvalidFunction),
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "abc".into(),
 			args: vec![ ],
 		}),
 		Err(EvalError::InvalidFunction),
 	);
 	assert_eq!(
-		eval_expression(Expression::Function {
+		eval_expression(&Expression::Function {
 			name: "sub2".into(),
 			args: vec![ ],
 		}),
@@ -1365,14 +1365,14 @@ fn random_looping_tests() {
 
 		// neg
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "neg".into(),
 				args: vec![ int_a.into() ]
 			}),
 			Ok((-int_a).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "neg".into(),
 				args: vec![ float_a.into() ]
 			}),
@@ -1381,14 +1381,14 @@ fn random_looping_tests() {
 
 		// abs
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "abs".into(),
 				args: vec![ int_a.into() ]
 			}),
 			Ok(int_a.abs().into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "abs".into(),
 				args: vec![ float_a.into() ]
 			}),
@@ -1397,14 +1397,14 @@ fn random_looping_tests() {
 
 		// add
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "add".into(),
 				args: vec![ ]
 			}),
 			Ok(0.into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "add".into(),
 				args: vec![
 					int_a.into(),
@@ -1414,7 +1414,7 @@ fn random_looping_tests() {
 		);
 		if let Some(sum) = int_a.checked_add(int_b) {
 			assert_eq!(
-				eval_expression(Expression::Function {
+				eval_expression(&Expression::Function {
 					name: "add".into(),
 					args: vec![
 						int_a.into(),
@@ -1426,7 +1426,7 @@ fn random_looping_tests() {
 		}
 		if let Some(sum) = int_b.checked_add(int_c) {
 			assert_eq!(
-				eval_expression(Expression::Function {
+				eval_expression(&Expression::Function {
 					name: "add".into(),
 					args: vec![
 						int_b.into(),
@@ -1442,7 +1442,7 @@ fn random_looping_tests() {
 			.and_then(|s| s.checked_add(int_d))
 		{
 			assert_eq!(
-				eval_expression(Expression::Function {
+				eval_expression(&Expression::Function {
 					name: "add".into(),
 					args: vec![
 						int_a.into(),
@@ -1455,7 +1455,7 @@ fn random_looping_tests() {
 			);
 		}
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "add".into(),
 				args: vec![
 					float_a.into(),
@@ -1464,7 +1464,7 @@ fn random_looping_tests() {
 			Ok(float_a.into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "add".into(),
 				args: vec![
 					float_a.into(),
@@ -1474,7 +1474,7 @@ fn random_looping_tests() {
 			Ok((float_a + float_b).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "add".into(),
 				args: vec![
 					float_b.into(),
@@ -1484,7 +1484,7 @@ fn random_looping_tests() {
 			Ok((float_b + float_c).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "add".into(),
 				args: vec![
 					float_a.into(),
@@ -1499,7 +1499,7 @@ fn random_looping_tests() {
 		// sub
 		if let Some(diff) = int_a.checked_sub(int_b) {
 			assert_eq!(
-				eval_expression(Expression::Function {
+				eval_expression(&Expression::Function {
 					name: "sub".into(),
 					args: vec![
 						int_a.into(),
@@ -1511,7 +1511,7 @@ fn random_looping_tests() {
 		}
 		if let Some(diff) = int_b.checked_sub(int_c) {
 			assert_eq!(
-				eval_expression(Expression::Function {
+				eval_expression(&Expression::Function {
 					name: "sub".into(),
 					args: vec![
 						int_b.into(),
@@ -1523,7 +1523,7 @@ fn random_looping_tests() {
 		}
 		if let Some(diff) = int_c.checked_sub(int_d) {
 			assert_eq!(
-				eval_expression(Expression::Function {
+				eval_expression(&Expression::Function {
 					name: "sub".into(),
 					args: vec![
 						int_c.into(),
@@ -1534,7 +1534,7 @@ fn random_looping_tests() {
 			);
 		}
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "sub".into(),
 				args: vec![
 					float_a.into(),
@@ -1544,7 +1544,7 @@ fn random_looping_tests() {
 			Ok((float_a - float_b).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "sub".into(),
 				args: vec![
 					float_b.into(),
@@ -1554,7 +1554,7 @@ fn random_looping_tests() {
 			Ok((float_b - float_c).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "sub".into(),
 				args: vec![
 					float_c.into(),
@@ -1566,14 +1566,14 @@ fn random_looping_tests() {
 
 		// mult
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "mult".into(),
 				args: vec![ ]
 			}),
 			Ok(1.into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "mult".into(),
 				args: vec![
 					int_a.into(),
@@ -1583,7 +1583,7 @@ fn random_looping_tests() {
 		);
 		if let Some(prod) = int_a.checked_mul(int_b) {
 			assert_eq!(
-				eval_expression(Expression::Function {
+				eval_expression(&Expression::Function {
 					name: "mult".into(),
 					args: vec![
 						int_a.into(),
@@ -1595,7 +1595,7 @@ fn random_looping_tests() {
 		}
 		if let Some(prod) = int_b.checked_mul(int_c) {
 			assert_eq!(
-				eval_expression(Expression::Function {
+				eval_expression(&Expression::Function {
 					name: "mult".into(),
 					args: vec![
 						int_b.into(),
@@ -1611,7 +1611,7 @@ fn random_looping_tests() {
 			.and_then(|s| s.checked_mul(int_d))
 		{
 			assert_eq!(
-				eval_expression(Expression::Function {
+				eval_expression(&Expression::Function {
 					name: "mult".into(),
 					args: vec![
 						int_a.into(),
@@ -1624,7 +1624,7 @@ fn random_looping_tests() {
 			);
 		}
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "mult".into(),
 				args: vec![
 					float_a.into(),
@@ -1633,7 +1633,7 @@ fn random_looping_tests() {
 			Ok(float_a.into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "mult".into(),
 				args: vec![
 					float_a.into(),
@@ -1643,7 +1643,7 @@ fn random_looping_tests() {
 			Ok((float_a * float_b).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "mult".into(),
 				args: vec![
 					float_b.into(),
@@ -1653,7 +1653,7 @@ fn random_looping_tests() {
 			Ok((float_b * float_c).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "mult".into(),
 				args: vec![
 					float_a.into(),
@@ -1667,7 +1667,7 @@ fn random_looping_tests() {
 
 		// div
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "div".into(),
 				args: vec![
 					int_a.into(),
@@ -1677,7 +1677,7 @@ fn random_looping_tests() {
 			Ok((int_a / int_b).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "div".into(),
 				args: vec![
 					int_b.into(),
@@ -1687,7 +1687,7 @@ fn random_looping_tests() {
 			Ok((int_b / int_c).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "div".into(),
 				args: vec![
 					int_c.into(),
@@ -1697,7 +1697,7 @@ fn random_looping_tests() {
 			Ok((int_c / int_d).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "div".into(),
 				args: vec![
 					float_a.into(),
@@ -1707,7 +1707,7 @@ fn random_looping_tests() {
 			Ok((float_a / float_b).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "div".into(),
 				args: vec![
 					float_b.into(),
@@ -1717,7 +1717,7 @@ fn random_looping_tests() {
 			Ok((float_b / float_c).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "div".into(),
 				args: vec![
 					float_c.into(),
@@ -1729,7 +1729,7 @@ fn random_looping_tests() {
 
 		// remainder
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "remainder".into(),
 				args: vec![
 					int_a.into(),
@@ -1739,7 +1739,7 @@ fn random_looping_tests() {
 			Ok((int_a % int_b).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "remainder".into(),
 				args: vec![
 					int_b.into(),
@@ -1749,7 +1749,7 @@ fn random_looping_tests() {
 			Ok((int_b % int_c).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "remainder".into(),
 				args: vec![
 					int_c.into(),
@@ -1759,7 +1759,7 @@ fn random_looping_tests() {
 			Ok((int_c % int_d).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "remainder".into(),
 				args: vec![
 					float_a.into(),
@@ -1769,7 +1769,7 @@ fn random_looping_tests() {
 			Ok((float_a % float_b).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "remainder".into(),
 				args: vec![
 					float_b.into(),
@@ -1779,7 +1779,7 @@ fn random_looping_tests() {
 			Ok((float_b % float_c).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "remainder".into(),
 				args: vec![
 					float_c.into(),
@@ -1795,14 +1795,14 @@ fn random_looping_tests() {
 		let int_a_small = int_a % 85;
 		let float_a_small = float_a % 85.0;
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "exp".into(),
 				args: vec![ int_a_small.into() ]
 			}),
 			Ok((int_a_small as f32).exp().into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "exp".into(),
 				args: vec![ float_a_small.into() ]
 			}),
@@ -1811,14 +1811,14 @@ fn random_looping_tests() {
 
 		// exp2
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "exp2".into(),
 				args: vec![ int_a_small.into() ]
 			}),
 			Ok((int_a_small as f32).exp2().into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "exp2".into(),
 				args: vec![ float_a_small.into() ]
 			}),
@@ -1831,7 +1831,7 @@ fn random_looping_tests() {
 			Err(_) => None, // Don't try it at all if it can't be turned to u32
 		} {
 			assert_eq!(
-				eval_expression(Expression::Function {
+				eval_expression(&Expression::Function {
 					name: "pow".into(),
 					args: vec![
 						int_a.into(),
@@ -1845,7 +1845,7 @@ fn random_looping_tests() {
 			);
 		}
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "pow".into(),
 				args: vec![
 					float_a.into(),
@@ -1858,7 +1858,7 @@ fn random_looping_tests() {
 			int_b,
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "pow".into(),
 				args: vec![
 					float_a.into(),
@@ -1873,7 +1873,7 @@ fn random_looping_tests() {
 
 		// log
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "log".into(),
 				args: vec![ int_a.into() ]
 			}),
@@ -1884,7 +1884,7 @@ fn random_looping_tests() {
 			}
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "log".into(),
 				args: vec![ float_a.into() ]
 			}),
@@ -1897,7 +1897,7 @@ fn random_looping_tests() {
 
 		// sqrt
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "sqrt".into(),
 				args: vec![ int_a.into() ]
 			}),
@@ -1908,7 +1908,7 @@ fn random_looping_tests() {
 			}
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "sqrt".into(),
 				args: vec![ float_a.into() ]
 			}),
@@ -1921,14 +1921,14 @@ fn random_looping_tests() {
 
 		// hypot
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "hypot".into(),
 				args: vec![ ]
 			}),
 			Ok(0.0.into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "hypot".into(),
 				args: vec![
 					int_a.into(),
@@ -1937,7 +1937,7 @@ fn random_looping_tests() {
 			Ok((int_a as f32).abs().into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "hypot".into(),
 				args: vec![
 					int_a.into(),
@@ -1947,7 +1947,7 @@ fn random_looping_tests() {
 			Ok(((int_a as f32).hypot(int_b as f32)).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "hypot".into(),
 				args: vec![
 					int_b.into(),
@@ -1957,7 +1957,7 @@ fn random_looping_tests() {
 			Ok(((int_b as f32).hypot(int_c as f32)).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "hypot".into(),
 				args: vec![
 					int_a.into(),
@@ -1969,7 +1969,7 @@ fn random_looping_tests() {
 			Ok(((int_a as f32).hypot(int_b as f32).hypot(int_c as f32).hypot(int_d as f32)).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "hypot".into(),
 				args: vec![
 					float_a.into(),
@@ -1978,7 +1978,7 @@ fn random_looping_tests() {
 			Ok(float_a.into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "hypot".into(),
 				args: vec![
 					float_a.into(),
@@ -1988,7 +1988,7 @@ fn random_looping_tests() {
 			Ok((float_a.hypot(float_b)).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "hypot".into(),
 				args: vec![
 					float_b.into(),
@@ -1998,7 +1998,7 @@ fn random_looping_tests() {
 			Ok((float_b.hypot(float_c)).into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "hypot".into(),
 				args: vec![
 					float_a.into(),
@@ -2013,7 +2013,7 @@ fn random_looping_tests() {
 		// max
 		let int_max = int_a.max(int_b).max(int_c).max(int_d);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "max".into(),
 				args: vec![
 					int_a.into(),
@@ -2026,7 +2026,7 @@ fn random_looping_tests() {
 		);
 		let float_max = float_a.max(float_b).max(float_c).max(float_d);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "max".into(),
 				args: vec![
 					float_a.into(),
@@ -2038,7 +2038,7 @@ fn random_looping_tests() {
 			Ok(float_max.into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "max".into(),
 				args: vec![
 					int_a.into(),
@@ -2061,7 +2061,7 @@ fn random_looping_tests() {
 		// min
 		let int_min = int_a.min(int_b).min(int_c).min(int_d);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "min".into(),
 				args: vec![
 					int_a.into(),
@@ -2074,7 +2074,7 @@ fn random_looping_tests() {
 		);
 		let float_min = float_a.min(float_b).min(float_c).min(float_d);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "min".into(),
 				args: vec![
 					float_a.into(),
@@ -2086,7 +2086,7 @@ fn random_looping_tests() {
 			Ok(float_min.into())
 		);
 		assert_eq!(
-			eval_expression(Expression::Function {
+			eval_expression(&Expression::Function {
 				name: "min".into(),
 				args: vec![
 					int_a.into(),
