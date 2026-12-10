@@ -251,3 +251,77 @@ fn task3() {
 	assert_eq!(eval_string("((let (float a 5))(add a 25))".into()), Ok(30.0.into()));
 	assert_eq!(eval_string("((let (float $_1 (add 1 2))) (mult $_1 3))".into()), Ok(9.0.into()));
 }
+
+#[test]
+fn task4() {
+	assert_eq!(eval_string("(print)".into()), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(print 1)".into()), Ok(1.into()));
+	assert_eq!(eval_string("(print 1 2)".into()), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(add 1 (print 2) )".into()), Ok(3.into()));
+
+	// John's tests are more of an example Here
+	// assert_eq!(eval_string("(rand)".into()), Ok(0.000008.into()));
+	// assert_eq!(eval_string("(rand)".into()), Ok(0.131538.into()));
+	// assert_eq!(eval_string("(rand)".into()), Ok(0.755605.into()));
+	// assert_eq!(eval_string("(rand)".into()), Ok(0.458650.into()));
+	// assert_eq!(eval_string("(rand)".into()), Ok(0.532767.into()));
+	// assert_eq!(eval_string("(rand)".into()), Ok(0.218959.into()));
+	// assert_eq!(eval_string("(rand)".into()), Ok(0.047045.into()));
+	// assert_eq!(eval_string("(rand)".into()), Ok(0.678865.into()));
+	// assert_eq!(eval_string("(rand)".into()), Ok(0.679296.into()));
+	// assert_eq!(eval_string("(rand)".into()), Ok(0.934693.into()));
+
+	// TODO: figure out a way to do read tests
+	// assert_eq!(eval_string("(read)".into()), NEXT);
+	// read :: 1
+	// Integer : 1
+	//
+	// assert_eq!(eval_string("(read)".into()), NEXT);
+	// read :: asdf
+	// WARNING: Invalid read entry! NAN returned!
+	// Double : nan
+	//
+	// assert_eq!(eval_string("(read)".into()), NEXT);
+	// read :: .5
+	// WARNING: Invalid read entry! NAN returned!
+	// Double : nan
+	//
+	// assert_eq!(eval_string("(read)".into()), NEXT);
+	// read :: -5.5
+	// Double : -5.500000
+	//
+	// assert_eq!(eval_string("(add (read) (read))".into()), NEXT);
+	// read :: 10
+	// read :: -10
+	// Integer : 0
+
+	assert_eq!(eval_string("(equal 0 0)".into()), Ok(1.into()));
+	assert_eq!(eval_string("(equal 0 0.0)".into()), Ok(1.into()));
+	assert_eq!(eval_string("(equal 0 0.0001)".into()), Ok(0.into()));
+	assert_eq!(eval_string("(less 0 0)".into()), Ok(0.into()));
+	assert_eq!(eval_string("(less -1 0)".into()), Ok(1.into()));
+	assert_eq!(eval_string("(less 0 -0.00001)".into()), Ok(0.into()));
+	assert_eq!(eval_string("(greater 0 1)".into()), Ok(0.into()));
+	assert_eq!(eval_string("(greater 1 0)".into()), Ok(1.into()));
+	assert_eq!(eval_string("(greater 0 0.0)".into()), Ok(0.into()));
+	assert_eq!(eval_string("( ( let (x 0) (y 1) ) (less x y) )".into()), Ok(1.into()));
+	assert_eq!(eval_string("(cond 0 5 6)".into()), Ok(6.into()));
+	assert_eq!(eval_string("(cond 1 5 6)".into()), Ok(5.into()));
+	assert_eq!(eval_string("(cond (less 0 1) 5 6)".into()), Ok(5.into()));
+	assert_eq!(eval_string("(cond (less 1 0) 5 6)".into()), Ok(6.into()));
+
+	// TODO: figure out a way to test these
+	// assert_eq!(eval_string("( ( let (x (read)) (y (read)) ) (add (print x) (print x) (print y) (print y)) )".into()), NEXT);
+	// read :: -17.2
+	// Double : -17.200000
+	// Double : -17.200000
+	// read :: +127
+	// Integer : 127
+	// Integer : 127
+	// Double : 219.600000
+	//
+	// assert_eq!(eval_string("( ( let (x (rand)) ) (add (print x) (print x) ) )".into()), NEXT);
+	// Double : 0.383502
+	// Double : 0.383502
+	// Double : 0.767004
+}
