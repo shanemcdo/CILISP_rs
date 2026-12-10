@@ -135,10 +135,6 @@ impl Parser {
 				Some(_) => return Err(ParseError::Invalid),
 				None => return Err(ParseError::Incomplete),
 			};
-			if let Some(Token::Keyword(Keyword::Lambda)) = self.get_token() {
-			} else {
-				self.unget_token();
-			}
 			let args = match self.get_token() {
 				Some(Token::Keyword(Keyword::Lambda)) => Some(self.parse_args()?),
 				_ => {
