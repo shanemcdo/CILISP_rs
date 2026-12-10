@@ -5,7 +5,7 @@ mod evaluator;
 use std::io::{self, Write};
 use tokenizer::tokenize_string;
 
-use parser::{parse_tokens_partial, ParseError};
+use parser::{parse_tokens_index, ParseError};
 use evaluator::eval_expression;
 
 use structopt::StructOpt;
@@ -54,10 +54,11 @@ fn main() -> Result<(), ()> {
 			}
 		}
 
-		let mut t = &tokens[..];
-		while !t.is_empty() {
-			match parse_tokens_partial(&mut t) {
+		let mut index = 0;
+		while !tokens.is_empty() {
+			match parse_tokens_index(&tokens[..], &mut index) {
 				Ok(expr) => {
+					tokens.drain(..index);
 					if args.nodes {
 						println!("AST: {:?}", expr);
 					}
