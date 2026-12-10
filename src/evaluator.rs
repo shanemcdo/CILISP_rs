@@ -6,7 +6,7 @@ mod tests;
 mod john_tests;
 
 use built_in_functions::get_builtin_function;
-use super::parser::{Expression, Number, ParseError, parse_string};
+use super::parser::{Expression, Number, ParseError, Definition, parse_string};
 use super::tokenizer::Type;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -15,6 +15,7 @@ use std::cell::RefCell;
 struct Environment {
 	parent: Option<Rc<RefCell<Environment>>>,
 	symbols: HashMap<String, Number>,
+	lambdas: HashMap<String, Lambda>,
 }
 
 impl Environment {
@@ -22,8 +23,15 @@ impl Environment {
 		Rc::new(RefCell::new(Self {
 			parent: None,
 			symbols: HashMap::new(),
+			lambdas: HashMap::new(),
 		}))
 	}
+}
+
+struct Lambda {
+	casting_type: Option<Type>,
+	args: Vec<String>,
+	expr: Expression,
 }
 
 #[derive(PartialEq, Debug)]
@@ -50,20 +58,31 @@ impl Expression {
 				Err(EvalError::InvalidFunction)
 			},
 			Expression::Let { symbols, expr } => {
-				todo!();
-				/*let new_env = Environment::new();
+				// TODO: figure out how to do this with less cloning
+				let new_env = Environment::new();
 				new_env.borrow_mut().parent = Some(Rc::clone(&env));
-				for (typ, symbol, expr) in symbols {
-					let mut num = expr.eval(Rc::clone(&new_env))?;
-					if let Some(typ) = typ {
-						num = num.cast(*typ);
+				for (typ, symbol, def) in symbols {
+					match def {
+						Definition::Expression(expr) => {
+							let mut num = expr.eval(Rc::clone(&new_env))?;
+							if let Some(typ) = typ {
+								num = num.cast(*typ);
+							}
+							new_env.borrow_mut().symbols.insert(
+								symbol.clone(),
+								num
+							);
+						},
+						Definition::Lambda { args, expr } => {
+							new_env.borrow_mut().lambdas.insert(symbol.clone(), Lambda {
+								casting_type: *typ,
+								args: args.clone(),
+								expr: expr.clone(),
+							});
+						}
 					}
-					new_env.borrow_mut().symbols.insert(
-						symbol.clone(),
-						num
-					);
 				};
-				expr.eval(new_env)*/
+				expr.eval(new_env)
 			},
 			Expression::Cond { condition, true_expr, false_expr } => {
 				if condition.eval(Rc::clone(&env))?.to_float() != 0.0 {

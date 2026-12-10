@@ -1,6 +1,6 @@
 use super::tokenizer::{Token, Sign, Keyword, Type, TokenizerError, tokenize_string};
 
-#[derive(PartialEq, Debug)]
+#[derive(PartialEq, Debug, Clone)]
 pub enum Expression {
 	Number(Number),
 	Symbol(String),
@@ -23,7 +23,7 @@ impl<T: Into<Number>> From<T> for Expression {
 	}
 }
 
-#[derive(PartialEq, Debug)]
+#[derive(PartialEq, Debug, Clone)]
 pub enum Definition {
 	Expression(Expression),
 	Lambda {
