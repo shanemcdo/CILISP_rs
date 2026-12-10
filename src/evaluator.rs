@@ -43,6 +43,7 @@ pub enum EvalError {
 	Math,
 	UserQuit,
 	UnknownVariable,
+	IO,
 	ParseError(ParseError)
 }
 

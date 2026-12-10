@@ -1,4 +1,5 @@
 use super::*;
+use std::io::{self, Write};
 
 pub fn get_builtin_function(name: &str) -> Option<&dyn Fn(&[Expression], Rc<RefCell<Environment>>) -> ExpressionResult> {
 	match name {
@@ -186,7 +187,20 @@ fn eval_min(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionRes
 }
 
 fn eval_read(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
-	todo!();
+	let [] = args[..] else {
+		return Err(EvalError::ArgCount);
+	};
+	print!("read :: ");
+	io::stdout().flush().map_err(|_| EvalError::IO)?;
+	let mut buffer = String::new();
+	std::io::stdin().read_line(&mut buffer).map_err(|_| EvalError::IO)?;
+	if let Ok(i) = buffer.trim_end().parse::<i64>() {
+		Ok(i.into())
+	} else if let  Ok(f) = buffer.trim_end().parse::<f32>() {
+		Ok(f.into())
+	} else {
+		Err(EvalError::IO)
+	}
 }
 
 fn eval_rand(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
@@ -199,7 +213,7 @@ fn eval_rand(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionRe
 fn eval_equal(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
 	match args[..] {
 		[ ref expr1, ref expr2 ] => Ok(if expr1.eval(Rc::clone(&env))?.to_float() == expr2.eval(env)?.to_float() {
-			1 
+			1
 		} else {
 			0
 		}.into()),
@@ -210,7 +224,7 @@ fn eval_equal(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionR
 fn eval_less(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
 	match args[..] {
 		[ ref expr1, ref expr2 ] => Ok(if expr1.eval(Rc::clone(&env))?.to_float() < expr2.eval(env)?.to_float() {
-			1 
+			1
 		} else {
 			0
 		}.into()),
