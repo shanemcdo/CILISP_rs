@@ -7,6 +7,7 @@ mod john_tests;
 
 use built_in_functions::get_builtin_function;
 use super::parser::{Expression, Number, ParseError, parse_string};
+use super::tokenizer::Type;
 use std::collections::HashMap;
 use std::rc::Rc;
 use std::cell::RefCell;
@@ -52,7 +53,13 @@ impl Expression {
 				let new_env = Environment::new();
 				new_env.borrow_mut().parent = Some(Rc::clone(&env));
 				for (typ, symbol, expr) in symbols {
-					let num = expr.eval(Rc::clone(&new_env))?;
+					let mut num = expr.eval(Rc::clone(&new_env))?;
+					if let Some(typ) = typ {
+						num = match typ {
+							Type::Int => num.to_int(),
+							Type::Float => Ok(num.to_float().into()),
+						}?;
+					}
 					new_env.borrow_mut().symbols.insert(
 						symbol.clone(),
 						num

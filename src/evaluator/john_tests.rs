@@ -246,7 +246,8 @@ fn task2() {
 
 #[test]
 fn task3() {
+	// john has the type named double I named it float
 	assert_eq!(eval_string("((let (int a 1.25))(add a 1))".into()), Ok(2.into()));
-	assert_eq!(eval_string("((let (double a 5))(add a 25))".into()), Ok(30.0.into()));
-	assert_eq!(eval_string("((let (double $_1 (add 1 2))) (mult $_1 3))".into()), Ok(9.0.into()));
+	assert_eq!(eval_string("((let (float a 5))(add a 25))".into()), Ok(30.0.into()));
+	assert_eq!(eval_string("((let (float $_1 (add 1 2))) (mult $_1 3))".into()), Ok(9.0.into()));
 }

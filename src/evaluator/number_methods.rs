@@ -1,4 +1,6 @@
 use std::ops::{Add, AddAssign, Div, Mul, MulAssign, Neg, Rem, Sub};
+use super::ExpressionResult;
+
 use super::Number;
 
 
@@ -105,6 +107,13 @@ impl Rem for Number {
 }
 
 impl Number {
+	pub fn to_int(self) -> ExpressionResult {
+		match self {
+			Self::Int(_) => Ok(self),
+			Self::Float(f) => Ok((f as i64).into()),
+		}
+	}
+
 	pub fn to_float(self) -> f32 {
 		match self {
 			Self::Int(i) => i as f32,
