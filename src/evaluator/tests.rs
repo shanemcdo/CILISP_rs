@@ -610,7 +610,7 @@ fn eval_exp() {
 			name: "exp".into(),
 			args: vec![ 10.into() ],
 		}),
-		Ok(22026.465794806718.into())
+		Ok(22_026.465.into())
 	);
 	assert_eq!(
 		eval_expression(Expression::Function {
@@ -624,14 +624,14 @@ fn eval_exp() {
 			name: "exp".into(),
 			args: vec![ (-5).into() ],
 		}),
-		Ok(0.006737946999085467.into())
+		Ok(0.006_737_947.into())
 	);
 	assert_eq!(
 		eval_expression(Expression::Function {
 			name: "exp".into(),
 			args: vec![ 2.5.into() ],
 		}),
-		Ok(12.18249396070.into())
+		Ok(12.182_494.into())
 	);
 	assert_eq!(
 		eval_expression(Expression::Function {
@@ -645,7 +645,7 @@ fn eval_exp() {
 			name: "exp".into(),
 			args: vec![ (-3.1).into() ],
 		}),
-		Ok(0.0450492023935578.into())
+		Ok(0.045_049_2.into())
 	);
 	assert_eq!(
 		eval_expression(Expression::Function {
@@ -699,7 +699,7 @@ fn eval_exp2() {
 			name: "exp2".into(),
 			args: vec![ 2.5.into() ],
 		}),
-		Ok(5.656854249492381.into())
+		Ok(5.656_854.into())
 	);
 	assert_eq!(
 		eval_expression(Expression::Function {
@@ -713,7 +713,7 @@ fn eval_exp2() {
 			name: "exp2".into(),
 			args: vec![ (-3.1).into() ],
 		}),
-		Ok(0.11662912394210093.into())
+		Ok(0.116_629_12.into())
 	);
 	assert_eq!(
 		eval_expression(Expression::Function {
@@ -865,7 +865,7 @@ fn eval_log() {
 			name: "log".into(),
 			args: vec![ 2.5.into() ],
 		}),
-		Ok(0.9162907318741551.into())
+		Ok(0.916_290_76.into())
 	);
 	assert_eq!(
 		eval_expression(Expression::Function {
@@ -918,7 +918,7 @@ fn eval_sqrt() {
 			name: "sqrt".into(),
 			args: vec![ 10.into() ],
 		}),
-		Ok(3.1622776601683795.into())
+		Ok(3.162_277_7.into())
 	);
 	assert_eq!(
 		eval_expression(Expression::Function {
@@ -939,7 +939,7 @@ fn eval_sqrt() {
 			name: "sqrt".into(),
 			args: vec![ 2.5.into() ],
 		}),
-		Ok(1.5811388300841898.into())
+		Ok(1.581_138_8.into())
 	);
 	assert_eq!(
 		eval_expression(Expression::Function {
@@ -992,7 +992,7 @@ fn eval_cbrt() {
 			name: "cbrt".into(),
 			args: vec![ 10.into() ],
 		}),
-		Ok(2.154434690031884.into())
+		Ok(2.154_434_7.into())
 	);
 	assert_eq!(
 		eval_expression(Expression::Function {
@@ -1013,7 +1013,7 @@ fn eval_cbrt() {
 			name: "cbrt".into(),
 			args: vec![ 2.5.into() ],
 		}),
-		Ok(1.3572088082974534.into())
+		Ok(1.357_208_8.into())
 	);
 	assert_eq!(
 		eval_expression(Expression::Function {
@@ -1064,7 +1064,7 @@ fn eval_hypot() {
 				2.into(),
 			],
 		}),
-		Ok(2.23606797749979.into())
+		Ok(2.236_068.into())
 	);
 	assert_eq!(
 		eval_expression(Expression::Function {
@@ -1074,7 +1074,7 @@ fn eval_hypot() {
 				5.into(),
 			],
 		}),
-		Ok(5.0990195135927845.into())
+		Ok(5.099_019_5.into())
 	);
 	assert_eq!(
 		eval_expression(Expression::Function {
@@ -1086,7 +1086,7 @@ fn eval_hypot() {
 				4.into(),
 			],
 		}),
-		Ok(5.477225575051661.into())
+		Ok(5.477_226.into())
 	);
 	assert_eq!(
 		eval_expression(Expression::Function {
@@ -1098,7 +1098,7 @@ fn eval_hypot() {
 				4.0.into(),
 			],
 		}),
-		Ok(5.477225575051661.into())
+		Ok(5.477_226.into())
 	);
 	assert_eq!(
 		eval_expression(Expression::Function {
@@ -1108,7 +1108,7 @@ fn eval_hypot() {
 				3.into(),
 			],
 		}),
-		Ok(4.313930922024598.into())
+		Ok(4.313_931.into())
 	);
 	assert_eq!(
 		eval_expression(Expression::Function {

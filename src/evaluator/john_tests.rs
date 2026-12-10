@@ -12,15 +12,15 @@ fn task1() {
 	assert_eq!(eval_string("0.0"), Ok(0.000000.into()));
 	assert_eq!(eval_string("0.5"), Ok(0.500000.into()));
 	assert_eq!(eval_string("+0"), Ok(0.into()));
-	assert_eq!(eval_string("+10.55"), Ok(10.550000.into()));
-	assert_eq!(eval_string("-12.87"), Ok((-12.870000).into()));
+	assert_eq!(eval_string("+10.55"), Ok(10.55.into()));
+	assert_eq!(eval_string("-12.87"), Ok((-12.87).into()));
 	assert_eq!(eval_string("-12."), Ok((-12.000000).into()));
 	assert_eq!(eval_string("-12"), Ok((-12).into()));
 	assert_eq!(eval_string(".34 "), Err(EvalError::ParseError(ParseError::TokenizerError(TokenizerError::UnexpectedChar('.')))));
 
 	// neg
 	assert_eq!(eval_string("(neg 5)"), Ok((-5).into()));
-	assert_eq!(eval_string("(neg 5.5)"), Ok((-5.500000).into()));
+	assert_eq!(eval_string("(neg 5.5)"), Ok((-5.5).into()));
 	assert_eq!(eval_string("(neg -5.0)"), Ok(5.000000.into()));
 	assert_eq!(eval_string("(neg -5)"), Ok(5.into()));
 	assert_eq!(eval_string("(neg)"), Err(EvalError::ArgCount));
@@ -28,11 +28,11 @@ fn task1() {
 
 	// abs
 	assert_eq!(eval_string("(abs 1)"), Ok(1.into()));
-	assert_eq!(eval_string("(abs 1.2)"), Ok(1.200000.into()));
+	assert_eq!(eval_string("(abs 1.2)"), Ok(1.2.into()));
 	assert_eq!(eval_string("(abs -3)"), Ok(3.into()));
 	assert_eq!(eval_string("(abs 0)"), Ok(0.into()));
 	assert_eq!(eval_string("(abs 0.0)"), Ok(0.000000.into()));
-	assert_eq!(eval_string("(abs -1.4)"), Ok(1.400000.into()));
+	assert_eq!(eval_string("(abs -1.4)"), Ok(1.4.into()));
 	assert_eq!(eval_string("(abs)"), Err(EvalError::ArgCount));
 	assert_eq!(eval_string("(abs -1 2)"), Err(EvalError::ArgCount));
 
@@ -75,7 +75,7 @@ fn task1() {
 	assert_eq!(eval_string("(div 1.0 2)"), Ok(0.500000.into()));
 	assert_eq!(eval_string("(div 2 1)"), Ok(2.into()));
 	assert_eq!(eval_string("(div 2.0 1)"), Ok(2.000000.into()));
-	assert_eq!(eval_string("(div 5 2.0)"), Ok(2.500000.into()));
+	assert_eq!(eval_string("(div 5 2.0)"), Ok(2.5.into()));
 	assert_eq!(eval_string("(div -20.0 4)"), Ok((-5.000000).into()));
 	assert_eq!(eval_string("(div 1 2 3 4)"), Err(EvalError::ArgCount));
 	assert_eq!(eval_string("(div 1 2 3)"), Err(EvalError::ArgCount));
@@ -102,7 +102,7 @@ fn task1() {
 	assert_eq!(eval_string("(exp)"), Err(EvalError::ArgCount));
 	assert_eq!(eval_string("(exp 1)"), Ok(2.718282.into()));
 	assert_eq!(eval_string("(exp -1)"), Ok(0.367879.into()));
-	assert_eq!(eval_string("(exp 5.0)"), Ok(148.413159.into()));
+	assert_eq!(eval_string("(exp 5.0)"), Ok(148.413_16.into()));
 	assert_eq!(eval_string("(exp -2.0)"), Ok(0.135335.into()));
 	assert_eq!(eval_string("(exp 1 2)"), Err(EvalError::ArgCount));
 
@@ -124,7 +124,7 @@ fn task1() {
 	assert_eq!(eval_string("(pow 1 1)"), Ok(1.into()));
 	assert_eq!(eval_string("(pow 1 1.0)"), Ok(1.000000.into()));
 	assert_eq!(eval_string("(pow 2 1)"), Ok(2.into()));
-	assert_eq!(eval_string("(pow 2.1 1)"), Ok(2.100000.into()));
+	assert_eq!(eval_string("(pow 2.1 1)"), Ok(2.1.into()));
 	// TODO: fix this
 	// assert_eq!(eval_string("(pow -2 0.5)"), Ok(nan.into()));
 	assert_eq!(eval_string("(pow -2 0)"), Ok(1.into()));
@@ -194,7 +194,7 @@ fn task1() {
 	assert_eq!(eval_string("(max 1)"), Ok(1.into()));
 	assert_eq!(eval_string("(max -1)"), Ok((-1).into()));
 	assert_eq!(eval_string("(max 1.0)"), Ok(1.000000.into()));
-	assert_eq!(eval_string("(max 232311.121)"), Ok(232311.121000.into()));
+	assert_eq!(eval_string("(max 232311.121)"), Ok(232_311.13.into()));
 	assert_eq!(eval_string("(max 1 2 3 4 5 6 7 8.0 9)"), Ok(9.into()));
 	assert_eq!(eval_string("(max 1 2 25.0 -26.0 12)"), Ok(25.000000.into()));
 
@@ -214,7 +214,7 @@ fn task1() {
 	assert_eq!(eval_string("(log (exp (log (exp 1))))"), Ok(1.000000.into()));
 	assert_eq!(eval_string("(sub (mult 1 2 3 4) (add 1 2 3 4))"), Ok(14.into()));
 	assert_eq!(eval_string("(sub (mult 1 2 3 -4.0) (add -1 -2 -3 -4))"), Ok((-14.000000).into()));
-	assert_eq!(eval_string("(hypot (sqrt (div 100 7.0)) (mult 6 (sqrt (div 100.0 7))))"), Ok(22.990681.into()));
+	assert_eq!(eval_string("(hypot (sqrt (div 100 7.0)) (mult 6 (sqrt (div 100.0 7))))"), Ok(22.990_68.into()));
 	assert_eq!(eval_string("(hypot (sqrt (div 100 7.0)) (sqrt (mult 6 (div 100.0 7))))"), Ok(10.000000.into()));
 	assert_eq!(eval_string("(add 1 (add 2 (add 3 (add 4 (add 5 (add 6 (add 7)))))))"), Ok(28.into()));
 	assert_eq!(eval_string("(add 1 (add 2 (add 3 (add 4 (add 5 (add 6 (sub 0 -7.0)))))))"), Ok(28.000000.into()));

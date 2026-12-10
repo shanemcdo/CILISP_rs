@@ -418,7 +418,7 @@ mod tests {
 			Err(ParseError::Invalid)
 		);
 		assert_eq!(
-			parse_string("((let) x)".into()),
+			parse_string("((let) x)"),
 			Err(ParseError::Invalid)
 		);
 	}
@@ -521,7 +521,7 @@ mod tests {
 			})
 		);
 		assert_eq!(
-			parse_string("((let (x 5) (y 10)) (add x y))".into()),
+			parse_string("((let (x 5) (y 10)) (add x y))"),
 			Ok(Expression::Let {
 				symbols: vec![
 					(None, "x".into(), Definition::Expression(5.into())),
@@ -565,7 +565,7 @@ mod tests {
 	#[test]
 	fn test_parse_string() {
 		assert_eq!(
-			parse_string("(add 3 6 9.0)".into()),
+			parse_string("(add 3 6 9.0)"),
 			Ok(Expression::Function {
 				name: "add".into(),
 				args: vec![
@@ -576,7 +576,7 @@ mod tests {
 			})
 		);
 		assert_eq!(
-			parse_string("(mult 4 -9.0 -1)".into()),
+			parse_string("(mult 4 -9.0 -1)"),
 			Ok(Expression::Function {
 				name: "mult".into(),
 				args: vec![
