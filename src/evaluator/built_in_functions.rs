@@ -209,7 +209,7 @@ fn eval_rand(args: &[Expression], _env: Rc<RefCell<Environment>>) -> ExpressionR
 	let [] = args[..] else {
 		return Err(EvalError::ArgCount);
 	};
-	Ok((rand::random::<f32>().abs() % 1.0).into())
+	Ok(rand::random::<f32>().into())
 }
 
 fn eval_equal(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
