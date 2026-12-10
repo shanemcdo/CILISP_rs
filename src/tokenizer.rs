@@ -445,4 +445,22 @@ mod tests {
 			]),
 		);
 	}
+
+	fn tokenizing_cond() {
+		assert_eq!(
+			tokenize_string("cond".into()),
+			Ok(vec![ Token::Keyword(Keyword::Cond) ]),
+		);
+		assert_eq!(
+			tokenize_string("( cond 1 10 -3.5)".into()),
+			Ok(vec![
+				Token::LParen,
+				Token::Keyword(Keyword::Cond),
+				Token::Int(1),
+				Token::Int(10),
+				Token::Float(-3.5),
+				Token::RParen,
+			]),
+		);
+	}
 }
