@@ -190,7 +190,10 @@ fn eval_read(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionRe
 }
 
 fn eval_rand(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
-	todo!();
+	let [] = args[..] else {
+		return Err(EvalError::ArgCount);
+	};
+	Ok((rand::random::<f32>().abs() % 1.0).into())
 }
 
 fn eval_equal(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
