@@ -18,6 +18,12 @@ pub fn get_builtin_function(name: &str) -> Option<&dyn Fn(&[Expression], Rc<RefC
 		"hypot" => Some(&eval_hypot),
 		"max" => Some(&eval_max),
 		"min" => Some(&eval_min),
+		"read" => Some(&eval_read),
+		"rand" => Some(&eval_rand),
+		"equal" => Some(&eval_equal),
+		"less" => Some(&eval_less),
+		"greater" => Some(&eval_greater),
+		"print" => Some(&eval_print),
 		_ => None
 	}
 }
@@ -176,5 +182,34 @@ fn eval_min(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionRes
 			res = num;
 		}
 	}
+	Ok(res)
+}
+
+fn eval_read(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+	todo!();
+}
+
+fn eval_rand(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+	todo!();
+}
+
+fn eval_equal(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+	todo!();
+}
+
+fn eval_less(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+	todo!();
+}
+
+fn eval_greater(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+	todo!();
+}
+
+fn eval_print(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+	let res = match args[..] {
+		[ ref expr ] => Ok(expr.eval(env)?),
+		_ => Err(EvalError::ArgCount),
+	}?;
+	println!("{:?}", res);
 	Ok(res)
 }
