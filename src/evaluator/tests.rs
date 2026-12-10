@@ -2226,3 +2226,9 @@ fn test_cond() {
 	assert_eq!(eval_string("(cond 0.0 1 2)".into()), Ok(2.into()));
 	assert_eq!(eval_string("(cond 0.5 1 2)".into()), Ok(1.into()));
 }
+
+#[test]
+fn test_lambda() {
+	assert_eq!(eval_string("((let (f lambda () 0)) (f))".into()), Ok(0.into()));
+	assert_eq!(eval_string("((let (f lambda (x y) (add x y))) (f 10 5))".into()), Ok(15.into()));
+}
