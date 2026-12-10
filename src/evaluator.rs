@@ -55,6 +55,22 @@ impl Expression {
 				if let Some(function) = get_builtin_function(name.as_str()) {
 					return function(args, env);
 				};
+				let mut current_env = Some(env);
+				while let Some(env) = current_env {
+					if let Some(lambda) = env.borrow().lambdas.get(name) {
+						let new_env = Environment::new();
+						new_env.borrow_mut().parent = Some(Rc::clone(&env));
+						if lambda.args.len() != args.len() {
+							return Err(EvalError::ArgCount);
+						}
+						for (symbol, arg) in lambda.args.iter().zip(args) {
+							let num = arg.eval(Rc::clone(&env))?;
+							new_env.borrow_mut().symbols.insert(symbol.to_string(), num);
+						}
+						return lambda.expr.eval(new_env);
+					};
+					current_env = env.borrow().parent.clone();
+				};
 				Err(EvalError::InvalidFunction)
 			},
 			Expression::Let { symbols, expr } => {
