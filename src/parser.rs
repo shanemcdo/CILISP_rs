@@ -155,7 +155,7 @@ impl Parser<'_> {
 			return Err(ParseError::Invalid);
 		}
 		let expr = Box::new(self.parse_expression()?);
-			self.expect_token(Token::RParen)?;
+		self.expect_token(Token::RParen)?;
 		Ok(Expression::Let { symbols, expr })
 	}
 
