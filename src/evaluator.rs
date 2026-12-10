@@ -68,7 +68,11 @@ impl Expression {
 				expr.eval(new_env)
 			},
 			Expression::Cond { condition, true_expr, false_expr } => {
-				todo!()
+				if condition.eval(Rc::clone(&env))?.to_float() == 0.0 {
+					true_expr.eval(env)
+				} else {
+					false_expr.eval(env)
+				}
 			},
 			Expression::Symbol(name) => {
 				let mut current_env = Some(env);
