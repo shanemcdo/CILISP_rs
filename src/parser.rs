@@ -59,6 +59,15 @@ pub enum ParseError {
 	TokenizerError(TokenizerError),
 }
 
+impl ParseError {
+	pub fn empty_incomplete(self) -> Self {
+		match self {
+			ParseError::Empty => ParseError::Incomplete,
+			err => err,
+		}
+	}
+}
+
 pub type ParseResult = Result<Expression, ParseError>;
 
 struct Parser<'a> {
@@ -142,7 +151,7 @@ impl Parser<'_> {
 					None
 				}
 			};
-			let expr = self.parse_expression()?;
+			let expr = self.parse_expression().map_err(ParseError::empty_incomplete)?;
 			let def = if let Some(args) = args {
 				Definition::Lambda { args, expr }
 			} else {
@@ -154,7 +163,7 @@ impl Parser<'_> {
 		if symbols.is_empty() {
 			return Err(ParseError::Invalid);
 		}
-		let expr = Box::new(self.parse_expression()?);
+		let expr = Box::new(self.parse_expression().map_err(ParseError::empty_incomplete)?);
 		self.expect_token(Token::RParen)?;
 		Ok(Expression::Let { symbols, expr })
 	}
@@ -182,9 +191,9 @@ impl Parser<'_> {
 		// v vvvv
 		// ( cond 1 2 3 )
 		//
-		let condition = Box::new(self.parse_expression()?);
-		let true_expr = Box::new(self.parse_expression()?);
-		let false_expr = Box::new(self.parse_expression()?);
+		let condition = Box::new(self.parse_expression().map_err(ParseError::empty_incomplete)?);
+		let true_expr = Box::new(self.parse_expression().map_err(ParseError::empty_incomplete)?);
+		let false_expr = Box::new(self.parse_expression().map_err(ParseError::empty_incomplete)?);
 		self.expect_token(Token::RParen)?;
 		Ok(Expression::Cond {
 			condition,
@@ -210,7 +219,7 @@ impl Parser<'_> {
 				Some(Token::RParen) => break Ok(Expression::Function { name, args }),
 				Some(_) => {
 					self.unget_token();
-					args.push(self.parse_expression()?);
+					args.push(self.parse_expression().map_err(ParseError::empty_incomplete)?);
 				},
 				None => return Err(ParseError::Incomplete),
 			};
