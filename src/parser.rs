@@ -115,17 +115,15 @@ impl Parser {
 				Some(_) => return Err(ParseError::Invalid),
 				None => return Err(ParseError::Incomplete),
 			}
-			let mut typ = None;
+			let typ = match self.get_token() {
+				Some(Token::Type(t)) => Some(*t),
+				_ => {
+					self.unget_token();
+					None
+				},
+			};
 			let symbol = match self.get_token() {
 				Some(Token::Ident(name)) => name.clone(),
-				Some(Token::Type(t)) => {
-					typ = Some(*t);
-					match self.get_token() {
-						Some(Token::Ident(name)) => name.clone(),
-						Some(_) => return Err(ParseError::Invalid),
-						None => return Err(ParseError::Incomplete),
-					}
-				},
 				Some(_) => return Err(ParseError::Invalid),
 				None => return Err(ParseError::Incomplete),
 			};
