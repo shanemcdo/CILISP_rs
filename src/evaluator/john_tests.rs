@@ -100,7 +100,7 @@ fn task1() {
 
 	// exp
 	assert_eq!(eval_string("(exp)"), Err(EvalError::ArgCount));
-	assert_eq!(eval_string("(exp 1)"), Ok(2.718282.into()));
+	assert_eq!(eval_string("(exp 1)"), Ok(std::f32::consts::E.into()));
 	assert_eq!(eval_string("(exp -1)"), Ok(0.367879.into()));
 	assert_eq!(eval_string("(exp 5.0)"), Ok(148.413_16.into()));
 	assert_eq!(eval_string("(exp -2.0)"), Ok(0.135335.into()));
@@ -112,7 +112,7 @@ fn task1() {
 	assert_eq!(eval_string("(exp2 1.0)"), Ok(2.000000.into()));
 	assert_eq!(eval_string("(exp2 0)"), Ok(1.0.into())); // John explicitly states that return type is alwaus double but has return listed as int for this
 	assert_eq!(eval_string("(exp2 0.0)"), Ok(1.000000.into()));
-	assert_eq!(eval_string("(exp2 0.5)"), Ok(1.414214.into()));
+	assert_eq!(eval_string("(exp2 0.5)"), Ok(std::f32::consts::SQRT_2.into()));
 	assert_eq!(eval_string("(exp2 -2)"), Ok(0.250000.into()));
 	assert_eq!(eval_string("(exp2 20.0)"), Ok(1048576.000000.into()));
 	assert_eq!(eval_string("(exp2 1 2)"), Err(EvalError::ArgCount));
@@ -159,7 +159,7 @@ fn task1() {
 	assert_eq!(eval_string("(sqrt -1.0)"), Err(EvalError::Math)); // differs from john testing
 	assert_eq!(eval_string("(sqrt 4)"), Ok(2.000000.into()));
 	assert_eq!(eval_string("(sqrt 170.0)"), Ok(13.038405.into()));
-	assert_eq!(eval_string("(sqrt 2)"), Ok(1.414214.into()));
+	assert_eq!(eval_string("(sqrt 2)"), Ok(std::f32::consts::SQRT_2.into()));
 	assert_eq!(eval_string("(sqrt 1 2)"), Err(EvalError::ArgCount));
 
 	// cbrt
@@ -208,7 +208,7 @@ fn task1() {
 
 	// composition tests
 	assert_eq!(eval_string("(exp (log 1))"), Ok(1.000000.into()));
-	assert_eq!(eval_string("(exp2 (div 1 2.0))"), Ok(1.414214.into()));
+	assert_eq!(eval_string("(exp2 (div 1 2.0))"), Ok(std::f32::consts::SQRT_2.into()));
 	assert_eq!(eval_string("(cbrt (pow 3 3))"), Ok(3.000000.into()));
 	assert_eq!(eval_string("(cbrt (pow 3 6))"), Ok(9.000000.into()));
 	assert_eq!(eval_string("(log (exp (log (exp 1))))"), Ok(1.000000.into()));
