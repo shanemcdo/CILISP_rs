@@ -242,6 +242,13 @@ impl<'a> From<&'a[Token]> for Parser<'a> {
 }
 
 
+pub fn parse_tokens_partial(tokens: &mut &[Token]) -> ParseResult {
+	let mut parser = Parser::from(*tokens);
+	let res = parser.parse_expression();
+	*tokens = &parser.tokens[parser.index..];
+	res
+}
+
 pub fn parse_tokens(tokens: &[Token]) -> ParseResult {
 	let mut parser = Parser::from(tokens);
 	parser.parse_expression()

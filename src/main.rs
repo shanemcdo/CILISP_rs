@@ -5,7 +5,7 @@ mod evaluator;
 use std::io::{self, Write};
 use tokenizer::tokenize_string;
 
-use parser::{parse_tokens, ParseError};
+use parser::{parse_tokens_partial, ParseError};
 use evaluator::eval_expression;
 
 use structopt::StructOpt;
@@ -36,7 +36,7 @@ fn main() -> Result<(), ()> {
 	}
 	let mut line = String::new();
 	let mut tokens = vec![];
-	loop {
+	'outer: loop {
 		print!("CILISP> ");
 		io::stdout().flush().map_err(|_| ())?;
 		match io::stdin().read_line(&mut line) {
@@ -54,24 +54,27 @@ fn main() -> Result<(), ()> {
 			}
 		}
 
-		match parse_tokens(&tokens) {
-			Ok(expr) => {
-				if args.nodes {
-					println!("AST: {:?}", expr);
-				}
-				if args.interpret {
-					match eval_expression(expr) {
-						Ok(num) => println!("Result: {:?}", num),
-						Err(err) => {
-							println!("Eval Error: {:?}", err);
-							return Err(());
+		let mut t = &tokens[..];
+		while !t.is_empty() {
+			match parse_tokens_partial(&mut t) {
+				Ok(expr) => {
+					if args.nodes {
+						println!("AST: {:?}", expr);
+					}
+					if args.interpret {
+						match eval_expression(expr) {
+							Ok(num) => println!("Result: {:?}", num),
+							Err(err) => {
+								println!("Eval Error: {:?}", err);
+								return Err(());
+							}
 						}
 					}
 				}
+				Err(ParseError::Incomplete) => continue 'outer,
+				Err(ParseError::Empty) => {},
+				_ => return Err(()),
 			}
-			Err(ParseError::Incomplete) => continue,
-			Err(ParseError::Empty) => {},
-			_ => return Err(()),
 		}
 		tokens.clear();
 	}
