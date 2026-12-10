@@ -61,12 +61,12 @@ pub enum ParseError {
 
 pub type ParseResult = Result<Expression, ParseError>;
 
-struct Parser {
-	tokens: Vec<Token>,
+struct Parser<'a> {
+	tokens: &'a[Token],
 	index: usize,
 }
 
-impl Parser {
+impl Parser<'_> {
 	fn get_token(&mut self) -> Option<&Token> {
 		if self.index >= self.tokens.len() {
 			return None;
@@ -232,8 +232,8 @@ impl Parser {
 	}
 }
 
-impl From<Vec<Token>> for Parser {
-	fn from(tokens: Vec<Token>) -> Self {
+impl<'a> From<&'a[Token]> for Parser<'a> {
+	fn from(tokens: &'a[Token]) -> Self {
 		Self {
 			tokens,
 			index: 0,
@@ -242,13 +242,13 @@ impl From<Vec<Token>> for Parser {
 }
 
 
-pub fn parse_tokens(tokens: Vec<Token>) -> ParseResult {
+pub fn parse_tokens(tokens: &[Token]) -> ParseResult {
 	let mut parser = Parser::from(tokens);
 	parser.parse_expression()
 }
 
 pub fn parse_string(string: String) -> ParseResult {
-	parse_tokens(tokenize_string(string).map_err(ParseError::TokenizerError)?)
+	parse_tokens(&tokenize_string(string).map_err(ParseError::TokenizerError)?)
 }
 
 #[cfg(test)]
@@ -258,26 +258,26 @@ mod tests {
 	#[test]
 	fn parsing_ints() {
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::Int(10),
 			]),
 			Ok(10.into())
 		);
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::Int(2),
 			]),
 			Ok(2.into())
 		);
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::Sign(Sign::Plus),
 				Token::Int(1),
 			]),
 			Ok(1.into())
 		);
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::Sign(Sign::Minus),
 				Token::Int(4),
 			]),
@@ -288,26 +288,26 @@ mod tests {
 	#[test]
 	fn parsing_floats() {
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::Float(10.5),
 			]),
 			Ok(10.5.into())
 		);
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::Float(2.1),
 			]),
 			Ok(2.1.into())
 		);
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::Sign(Sign::Plus),
 				Token::Float(1.0),
 			]),
 			Ok(1.0.into())
 		);
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::Sign(Sign::Minus),
 				Token::Float(4.03),
 			]),
@@ -318,7 +318,7 @@ mod tests {
 	#[test]
 	fn parsing_functions() {
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::LParen,
 				Token::Ident("add".into()),
 				Token::Int(1),
@@ -336,7 +336,7 @@ mod tests {
 			})
 		);
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::LParen,
 				Token::Ident("mult".into()),
 				Token::Int(2),
@@ -353,7 +353,7 @@ mod tests {
 			})
 		);
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::LParen,
 				Token::Ident("sub".into()),
 				Token::Int(50),
@@ -383,7 +383,7 @@ mod tests {
 	#[test]
 	fn invalid_functions() {
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::Sign(Sign::Plus),
 				Token::Sign(Sign::Plus),
 				Token::Int(5),
@@ -391,7 +391,7 @@ mod tests {
 			Err(ParseError::Invalid)
 		);
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::Sign(Sign::Minus),
 				Token::Sign(Sign::Minus),
 				Token::Float(4.03),
@@ -399,19 +399,19 @@ mod tests {
 			Err(ParseError::Invalid)
 		);
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::Ident("add".into()),
 			]),
 			Ok(Expression::Symbol("add".into()))
 		);
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::RParen,
 			]),
 			Err(ParseError::Invalid)
 		);
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::LParen,
 				Token::RParen,
 			]),
@@ -426,7 +426,7 @@ mod tests {
 	#[test]
 	fn incomplete_functions() {
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::LParen,
 				Token::Ident("sub".into()),
 				Token::Int(50),
@@ -439,7 +439,7 @@ mod tests {
 			Err(ParseError::Incomplete)
 		);
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::LParen,
 				Token::Ident("add".into()),
 				Token::Int(0),
@@ -501,7 +501,7 @@ mod tests {
 	#[test]
 	fn let_expression() {
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::LParen,
 				Token::LParen,
 				Token::Keyword(Keyword::Let),
@@ -541,7 +541,7 @@ mod tests {
 	#[test]
 	fn empty() {
 		assert_eq!(
-			parse_tokens(vec![]),
+			parse_tokens(&[]),
 			Err(ParseError::Empty)
 		);
 	}
@@ -591,7 +591,7 @@ mod tests {
 	#[test]
 	fn casting() {
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::LParen,
 				Token::LParen,
 				Token::Keyword(Keyword::Let),
@@ -616,7 +616,7 @@ mod tests {
 	#[test]
 	fn cond() {
 		assert_eq!(
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::LParen,
 				Token::Keyword(Keyword::Cond),
 				Token::Int(1),
@@ -636,7 +636,7 @@ mod tests {
 	fn lambda() {
 		assert_eq!(
 			// ((let (f lambda (x) 0)) (f 1))
-			parse_tokens(vec![
+			parse_tokens(&[
 				Token::LParen,
 				Token::LParen,
 				Token::Keyword(Keyword::Let),

@@ -51,7 +51,7 @@ fn main() -> Result<(), ()> {
 			}
 		}
 
-		match parse_tokens(tokens) {
+		match parse_tokens(&tokens) {
 			Ok(expr) => {
 				if args.nodes {
 					println!("AST: {:?}", expr);
@@ -66,6 +66,7 @@ fn main() -> Result<(), ()> {
 					}
 				}
 			}
+			Err(ParseError::Incomplete) => {},
 			Err(ParseError::Empty) => {},
 			_ => return Err(()),
 		}
