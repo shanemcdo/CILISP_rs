@@ -2214,3 +2214,15 @@ fn test_greater() {
 	assert_eq!(eval_string("(greater 1.1 1)".into()), Ok(1.into()));
 	assert_eq!(eval_string("(greater 0 1 2)".into()), Err(EvalError::ArgCount));
 }
+
+#[test]
+fn test_cond() {
+	assert_eq!(eval_string("(cond)".into()), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(cond 0)".into()), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(cond 0 1)".into()), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(cond 0 1 2)".into()), Ok(2.into()));
+	assert_eq!(eval_string("(cond 1 1 2)".into()), Ok(1.into()));
+	assert_eq!(eval_string("(cond 0 1 2 3)".into()), Err(EvalError::ArgCount));
+	assert_eq!(eval_string("(cond 0.0 1 2)".into()), Ok(2.into()));
+	assert_eq!(eval_string("(cond 0.5 1 2)".into()), Ok(1.into()));
+}
