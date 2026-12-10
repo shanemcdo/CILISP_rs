@@ -64,7 +64,7 @@ impl Tokenizer {
 					Some(')') => return Ok(Some(Token::RParen)),
 					Some('-') => return Ok(Some(Token::Sign(Sign::Minus))),
 					Some('+') => return Ok(Some(Token::Sign(Sign::Plus))),
-					Some('a'..='z' | 'A'..='Z' | '_') => {
+					Some('a'..='z' | 'A'..='Z' | '_' | '$') => {
 						state = State::Ident;
 						partial.push(ch.unwrap());
 					},
@@ -77,7 +77,7 @@ impl Tokenizer {
 					None => return Ok(None),
 				}
 				State::Ident => match ch {
-					Some('a'..='z' | 'A'..='Z' | '_' | '0'..='9') => partial.push(ch.unwrap()),
+					Some('a'..='z' | 'A'..='Z' | '_' | '$' | '0'..='9') => partial.push(ch.unwrap()),
 					_ => {
 						if ch.is_some() {
 							self.unget_character();
