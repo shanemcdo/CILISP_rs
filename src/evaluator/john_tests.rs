@@ -244,6 +244,7 @@ fn task2() {
 	assert_eq!(eval_string("((let (abc 1)) (sub ((let (abc 2) (de 3)) (add abc de)) abc))".into()), Ok(4.into()));
 }
 
+// https://github.com/dempseyucla/232_CILISP/blob/master/instructions/task_3.md
 #[test]
 fn task3() {
 	// john has the type named double I named it float
@@ -252,6 +253,7 @@ fn task3() {
 	assert_eq!(eval_string("((let (float $_1 (add 1 2))) (mult $_1 3))".into()), Ok(9.0.into()));
 }
 
+// https://github.com/dempseyucla/232_CILISP/blob/master/instructions/task_4.md
 #[test]
 fn task4() {
 	assert_eq!(eval_string("(print)".into()), Err(EvalError::ArgCount));
@@ -324,4 +326,19 @@ fn task4() {
 	// Double : 0.383502
 	// Double : 0.383502
 	// Double : 0.767004
+}
+
+// https://github.com/dempseyucla/232_CILISP/blob/master/instructions/task_5.md
+#[test]
+fn task5() {
+assert_eq!(eval_string("( (let (int integerAdd lambda (x y) (add x y))) (integerAdd 1.495 1.495) )".into()), Ok(2.into()));
+assert_eq!(eval_string("( (let (x 1.495) (int x lambda (a b) (add a b))) (x x x) )".into()), Ok(2.into()));
+assert_eq!(eval_string("( (let (double myFunc lambda (x y) (mult (add x 5) (sub y 2)))) (sub (myFunc 3 5) 2) )".into()), Ok(22.000000.into()));
+assert_eq!(eval_string("( (let (f lambda (x y) (add x y))) (f (sub 5 2) (mult 2 3)) )".into()), Ok(9.into()));
+assert_eq!(eval_string("( (let (int a 1) (f lambda (x y) (add x y))) (f 2 (f a 3)) )".into()), Ok(6.into()));
+
+// can't really test this but it should display 2 random numbers and their sum
+// assert_eq!(eval_string("( (let (x lambda () (rand))) (add (print (x)) (print (x))) )".into()), HERE);
+
+assert_eq!(eval_string("((let (double gcd lambda (x y) (cond (greater y x) (gcd y x) (cond (equal y 0) x (gcd y (remainder x y)))))) (gcd 95.5 55))".into()), Ok(0.500000.into()));
 }
