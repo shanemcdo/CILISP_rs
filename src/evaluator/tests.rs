@@ -2231,4 +2231,6 @@ fn test_cond() {
 fn test_lambda() {
 	assert_eq!(eval_string("((let (f lambda () 0)) (f))".into()), Ok(0.into()));
 	assert_eq!(eval_string("((let (f lambda (x y) (add x y))) (f 10 5))".into()), Ok(15.into()));
+	//factorial
+	assert_eq!(eval_string("((let (f lambda (x) (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) )) (f 5))".into()), Ok(120.into()));
 }
