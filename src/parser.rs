@@ -593,4 +593,39 @@ mod tests {
 			})
 		);
 	}
+
+	#[test]
+	fn lambda() {
+		assert_eq!(
+			// ((let (f lambda (x) 0)) (f 1))
+			parse_tokens(vec![
+				Token::LParen,
+				Token::LParen,
+				Token::Keyword(Keyword::Let),
+				Token::LParen,
+				Token::Ident("f".into()),
+				Token::Keyword(Keyword::Lambda),
+				Token::LParen,
+				Token::Ident("x".into()),
+				Token::RParen,
+				Token::Int(0),
+				Token::RParen,
+				Token::RParen,
+				Token::LParen,
+				Token::Ident("f".into()),
+				Token::Int(1),
+				Token::RParen,
+				Token::RParen,
+			]),
+			Ok(Expression::Let {
+				symbols: vec![
+					(None, "f".into(), todo!()),
+				],
+				expr: Box::new(Expression::Function {
+					name: "f".into(),
+					args: vec! [ 1.into() ],
+				})
+			})
+		);
+	}
 }
