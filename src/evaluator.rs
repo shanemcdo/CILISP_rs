@@ -68,7 +68,7 @@ impl Expression {
 				expr.eval(new_env)
 			},
 			Expression::Cond { condition, true_expr, false_expr } => {
-				if condition.eval(Rc::clone(&env))?.to_float() == 0.0 {
+				if condition.eval(Rc::clone(&env))?.to_float() != 0.0 {
 					true_expr.eval(env)
 				} else {
 					false_expr.eval(env)
