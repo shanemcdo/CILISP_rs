@@ -1,8 +1,5 @@
 use std::ops::{Add, AddAssign, Div, Mul, MulAssign, Neg, Rem, Sub};
-use super::ExpressionResult;
-
-use super::Number;
-
+use super::*;
 
 impl PartialEq for Number {
 	fn eq(&self, other: &Self) -> bool {
@@ -107,10 +104,17 @@ impl Rem for Number {
 }
 
 impl Number {
-	pub fn to_int(self) -> ExpressionResult {
+	pub fn cast(self, typ: Type) -> Self {
+		match typ {
+			Type::Int => self.to_int(),
+			Type::Float => self.to_float().into(),
+		}
+	}
+
+	pub fn to_int(self) -> Self {
 		match self {
-			Self::Int(_) => Ok(self),
-			Self::Float(f) => Ok((f as i64).into()),
+			Self::Int(_) => self,
+			Self::Float(f) => (f as i64).into(),
 		}
 	}
 

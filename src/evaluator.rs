@@ -55,10 +55,7 @@ impl Expression {
 				for (typ, symbol, expr) in symbols {
 					let mut num = expr.eval(Rc::clone(&new_env))?;
 					if let Some(typ) = typ {
-						num = match typ {
-							Type::Int => num.to_int(),
-							Type::Float => Ok(num.to_float().into()),
-						}?;
+						num = num.cast(*typ);
 					}
 					new_env.borrow_mut().symbols.insert(
 						symbol.clone(),
