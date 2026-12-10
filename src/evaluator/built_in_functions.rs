@@ -194,15 +194,36 @@ fn eval_rand(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionRe
 }
 
 fn eval_equal(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
-	todo!();
+	match args[..] {
+		[ ref expr1, ref expr2 ] => Ok(if expr1.eval(Rc::clone(&env))?.to_float() == expr2.eval(env)?.to_float() {
+			1 
+		} else {
+			0
+		}.into()),
+		_ => Err(EvalError::ArgCount),
+	}
 }
 
 fn eval_less(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
-	todo!();
+	match args[..] {
+		[ ref expr1, ref expr2 ] => Ok(if expr1.eval(Rc::clone(&env))?.to_float() < expr2.eval(env)?.to_float() {
+			1 
+		} else {
+			0
+		}.into()),
+		_ => Err(EvalError::ArgCount),
+	}
 }
 
 fn eval_greater(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
-	todo!();
+	match args[..] {
+		[ ref expr1, ref expr2 ] => Ok(if expr1.eval(Rc::clone(&env))?.to_float() > expr2.eval(env)?.to_float() {
+			1 
+		} else {
+			0
+		}.into()),
+		_ => Err(EvalError::ArgCount),
+	}
 }
 
 fn eval_print(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
