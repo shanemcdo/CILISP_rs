@@ -464,4 +464,31 @@ mod tests {
 			]),
 		);
 	}
+
+	fn tokenizing_lambda() {
+		assert_eq!(
+			tokenize_string("lambda".into()),
+			Ok(vec![ Token::Keyword(Keyword::Lambda) ]),
+		);
+		assert_eq!(
+			tokenize_string("((let (f lambda () 10)) (f))".into()),
+			Ok(vec![
+				Token::LParen,
+				Token::LParen,
+				Token::Keyword(Keyword::Let),
+				Token::LParen,
+				Token::Ident("f".into()),
+				Token::Keyword(Keyword::Lambda),
+				Token::LParen,
+				Token::RParen,
+				Token::Int(10),
+				Token::RParen,
+				Token::RParen,
+				Token::LParen,
+				Token::Ident("f".into()),
+				Token::RParen,
+				Token::RParen,
+			]),
+		);
+	}
 }
