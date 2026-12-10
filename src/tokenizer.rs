@@ -242,6 +242,14 @@ mod tests {
 				Token::Ident("exp2".into()),
 			])
 		);
+		assert_eq!(
+			tokenize_string("$123 $$a abc".into()),
+			Ok(vec![
+				Token::Ident("$123".into()),
+				Token::Ident("$$a".into()),
+				Token::Ident("abc".into()),
+			])
+		);
 	}
 
 	#[test]
