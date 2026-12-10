@@ -5,7 +5,7 @@ pub enum Expression {
 	Number(Number),
 	Symbol(String),
 	Let {
-		symbols: Vec<(Option<Type>, String, Expression)>,
+		symbols: Vec<(Option<Type>, String, Definition)>,
 		expr: Box<Expression>
 	},
 	Cond {
@@ -20,6 +20,15 @@ pub enum Expression {
 impl<T: Into<Number>> From<T> for Expression {
 	fn from(val: T) -> Self {
 		Self::Number(val.into())
+	}
+}
+
+#[derive(PartialEq, Debug)]
+pub enum Definition {
+	Expression(Expression),
+	Lambda {
+		args: Vec<String>,
+		expr: Expression,
 	}
 }
 
@@ -126,8 +135,24 @@ impl Parser {
 				Some(_) => return Err(ParseError::Invalid),
 				None => return Err(ParseError::Incomplete),
 			};
+			if let Some(Token::Keyword(Keyword::Lambda)) = self.get_token() {
+			} else {
+				self.unget_token();
+			}
+			let args = match self.get_token() {
+				Some(Token::Keyword(Keyword::Lambda)) => Some(self.parse_args()?),
+				_ => {
+					self.unget_token();
+					None
+				}
+			};
 			let expr = self.parse_expression()?;
-			symbols.push((typ, symbol, expr));
+			let def = if let Some(args) = args {
+				Definition::Lambda { args, expr }
+			} else {
+				Definition::Expression(expr)
+			};
+			symbols.push((typ, symbol, def));
 			self.expect_token(Token::RParen)?;
 		};
 		if symbols.is_empty() {
@@ -136,6 +161,24 @@ impl Parser {
 		let expr = Box::new(self.parse_expression()?);
 			self.expect_token(Token::RParen)?;
 		Ok(Expression::Let { symbols, expr })
+	}
+
+	fn parse_args(&mut self) -> Result<Vec<String>, ParseError> {
+		// note: first paren, name, and Lambda have allready been read in and confirmed
+		// only call from within parse_let_expression. Do not parse anything after arg
+		// list. that will be handled when returning to parse_let_expression
+		// v   v      v           x  x  x x x x
+		// ( myadd lambda ( x y ) ( add x y ) )
+		self.expect_token(Token::LParen)?;
+		let mut args = vec![];
+		loop {
+			match self.get_token() {
+				Some(Token::Ident(name)) => args.push(name.clone()),
+				Some(Token::RParen) => break Ok(args),
+				Some(_) => break Err(ParseError::Invalid),
+				None => break Err(ParseError::Incomplete),
+			}
+		}
 	}
 
 	fn parse_cond(&mut self) -> ParseResult {
@@ -477,7 +520,7 @@ mod tests {
 			]),
 			Ok(Expression::Let {
 				symbols: vec![
-					(None, "x".into(), 0.into()),
+					(None, "x".into(), Definition::Expression(0.into())),
 				],
 				expr: Box::new(Expression::Symbol("x".into())),
 			})
@@ -486,8 +529,8 @@ mod tests {
 			parse_string("((let (x 5) (y 10)) (add x y))".into()),
 			Ok(Expression::Let {
 				symbols: vec![
-					(None, "x".into(), 5.into()),
-					(None, "y".into(), 10.into()),
+					(None, "x".into(), Definition::Expression(5.into())),
+					(None, "y".into(), Definition::Expression(10.into())),
 				],
 				expr: Box::new(Expression::Function {
 					name: "add".into(),
@@ -568,7 +611,7 @@ mod tests {
 			]),
 			Ok(Expression::Let {
 				symbols: vec![
-					(Some(Type::Int), "x".into(), 0.into()),
+					(Some(Type::Int), "x".into(), Definition::Expression(0.into())),
 				],
 				expr: Box::new(Expression::Symbol("x".into())),
 			})
@@ -619,7 +662,10 @@ mod tests {
 			]),
 			Ok(Expression::Let {
 				symbols: vec![
-					(None, "f".into(), todo!()),
+					(None, "f".into(), Definition::Lambda {
+						args: vec![ "x".into() ],
+						expr: 0.into(),
+					}),
 				],
 				expr: Box::new(Expression::Function {
 					name: "f".into(),

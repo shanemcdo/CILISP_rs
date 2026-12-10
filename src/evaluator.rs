@@ -50,7 +50,8 @@ impl Expression {
 				Err(EvalError::InvalidFunction)
 			},
 			Expression::Let { symbols, expr } => {
-				let new_env = Environment::new();
+				todo!();
+				/*let new_env = Environment::new();
 				new_env.borrow_mut().parent = Some(Rc::clone(&env));
 				for (typ, symbol, expr) in symbols {
 					let mut num = expr.eval(Rc::clone(&new_env))?;
@@ -62,7 +63,7 @@ impl Expression {
 						num
 					);
 				};
-				expr.eval(new_env)
+				expr.eval(new_env)*/
 			},
 			Expression::Cond { condition, true_expr, false_expr } => {
 				if condition.eval(Rc::clone(&env))?.to_float() != 0.0 {
