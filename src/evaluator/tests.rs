@@ -2233,4 +2233,8 @@ fn test_lambda() {
 	assert_eq!(eval_string("((let (f lambda (x y) (add x y))) (f 10 5))".into()), Ok(15.into()));
 	//factorial
 	assert_eq!(eval_string("((let (f lambda (x) (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) )) (f 5))".into()), Ok(120.into()));
+	assert_eq!(eval_string("((let (int f lambda (x) (cond (less x 0) quit (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) ) )) (f 5))".into()), Ok(120.into()));
+	assert_eq!(eval_string("((let (int f lambda (x) (cond (less x 0) quit (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) ) )) (f 10))".into()), Ok(3628800.into()));
+	assert_eq!(eval_string("((let (int f lambda (x) (cond (less x 0) quit (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) ) )) (f 10.0))".into()), Ok(3628800.into()));
+	assert_eq!(eval_string("((let (int f lambda (x) (cond (less x 0) quit (cond (equal x 0) 1 (mult x (f (sub x 1)) ) ) ) )) (f -5))".into()), Err(EvalError::UserQuit));
 }
