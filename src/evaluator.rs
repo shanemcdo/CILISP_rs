@@ -12,6 +12,7 @@ use std::collections::HashMap;
 use std::rc::Rc;
 use std::cell::RefCell;
 
+#[derive(Debug)]
 struct Environment {
 	parent: Option<Rc<RefCell<Environment>>>,
 	symbols: HashMap<String, Number>,
@@ -28,6 +29,7 @@ impl Environment {
 	}
 }
 
+#[derive(Debug)]
 struct Lambda {
 	casting_type: Option<Type>,
 	args: Vec<String>,
@@ -55,9 +57,9 @@ impl Expression {
 				if let Some(function) = get_builtin_function(name.as_str()) {
 					return function(args, env);
 				};
-				let mut current_env = Some(env);
-				while let Some(env) = current_env {
-					if let Some(lambda) = env.borrow().lambdas.get(name) {
+				let mut current_env = Some(env.clone());
+				while let Some(curr_env) = current_env {
+					if let Some(lambda) = curr_env.borrow().lambdas.get(name) {
 						let new_env = Environment::new();
 						new_env.borrow_mut().parent = Some(Rc::clone(&env));
 						if lambda.args.len() != args.len() {
@@ -73,7 +75,7 @@ impl Expression {
 						};
 						return Ok(num);
 					};
-					current_env = env.borrow().parent.clone();
+					current_env = curr_env.borrow().parent.clone();
 				};
 				Err(EvalError::InvalidFunction)
 			},
