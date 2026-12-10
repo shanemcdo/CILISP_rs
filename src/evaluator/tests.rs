@@ -2159,7 +2159,7 @@ fn casting() {
 
 #[test]
 fn test_rand() {
-	for _ in 0..=1000 {
+	for _ in 0..=10000 {
 		let Ok(num) = eval_string("(rand)") else {
 			panic!("Rand failed to return");
 		};
