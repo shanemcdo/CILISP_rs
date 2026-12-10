@@ -67,7 +67,11 @@ impl Expression {
 							let num = arg.eval(Rc::clone(&env))?;
 							new_env.borrow_mut().symbols.insert(symbol.to_string(), num);
 						}
-						return lambda.expr.eval(new_env);
+						let mut num = lambda.expr.eval(new_env)?;
+						if let Some(typ) = lambda.casting_type {
+							num = num.cast(typ);
+						};
+						return Ok(num);
 					};
 					current_env = env.borrow().parent.clone();
 				};
