@@ -1,34 +1,34 @@
 use super::tokenizer::{Token, Sign, Keyword, Type, TokenizerError, tokenize_string};
 
 #[derive(PartialEq, Debug, Clone)]
-pub enum Expression {
+pub enum Expression<'a> {
 	Number(Number),
-	Symbol(String),
+	Symbol(&'a str),
 	Let {
-		symbols: Vec<(Option<Type>, String, Definition)>,
-		expr: Box<Expression>
+		symbols: Vec<(Option<Type>, &'a str, Definition<'a>)>,
+		expr: Box<Expression<'a>>
 	},
 	Cond {
-		condition: Box<Expression>,
-		true_expr: Box<Expression>,
-		false_expr: Box<Expression>,
+		condition: Box<Expression<'a>>,
+		true_expr: Box<Expression<'a>>,
+		false_expr: Box<Expression<'a>>,
 	},
-	Function { name: String, args: Vec<Expression> },
+	Function { name: &'a str, args: Vec<Expression<'a>> },
 	Quit,
 }
 
-impl<T: Into<Number>> From<T> for Expression {
+impl<'a, T: Into<Number>> From<T> for Expression<'a> {
 	fn from(val: T) -> Self {
 		Self::Number(val.into())
 	}
 }
 
 #[derive(PartialEq, Debug, Clone)]
-pub enum Definition {
-	Expression(Expression),
+pub enum Definition<'a> {
+	Expression(Expression<'a>),
 	Lambda {
-		args: Vec<String>,
-		expr: Expression,
+		args: Vec<&'a str>,
+		expr: Expression<'a>,
 	}
 }
 
@@ -52,14 +52,14 @@ impl From<f32> for Number {
 }
 
 #[derive(PartialEq, Debug)]
-pub enum ParseError {
+pub enum ParseError<'a> {
 	Incomplete,
 	Invalid,
 	Empty,
-	TokenizerError(TokenizerError),
+	TokenizerError(TokenizerError<'a>),
 }
 
-impl ParseError {
+impl<'a> ParseError<'a> {
 	pub fn empty_incomplete(self) -> Self {
 		match self {
 			ParseError::Empty => ParseError::Incomplete,
@@ -68,15 +68,15 @@ impl ParseError {
 	}
 }
 
-pub type ParseResult = Result<Expression, ParseError>;
+pub type ParseResult<'a> = Result<Expression<'a>, ParseError<'a>>;
 
-struct Parser<'a> {
-	tokens: &'a[Token],
+struct Parser<'tokens, 'src> {
+	tokens: &'tokens [Token<'src>],
 	index: usize,
 }
 
-impl Parser<'_> {
-	fn get_token(&mut self) -> Option<&Token> {
+impl<'tokens, 'src> Parser<'tokens, 'src> {
+	fn get_token(&mut self) -> Option<&'tokens Token<'src>> {
 		if self.index >= self.tokens.len() {
 			return None;
 		}
@@ -91,7 +91,7 @@ impl Parser<'_> {
 		}
 	}
 
-	fn expect_token(&mut self, token: Token) -> Result<(), ParseError> {
+	fn expect_token(&mut self, token: Token<'src>) -> Result<(), ParseError<'src>> {
 		match self.get_token() {
 			Some(other) if *other == token => Ok(()),
 			Some(_) => Err(ParseError::Invalid),
@@ -99,7 +99,7 @@ impl Parser<'_> {
 		}
 	}
 
-	fn parse_expression(&mut self) -> ParseResult {
+	fn parse_expression(&mut self) -> ParseResult<'src> {
 		match self.get_token() {
 			Some(Token::LParen) => self.parse_function(),
 			Some(Token::Sign(_)) |
@@ -108,7 +108,7 @@ impl Parser<'_> {
 				self.unget_token();
 				self.parse_number()
 			},
-			Some(Token::Ident(name)) => Ok(Expression::Symbol(name.clone())),
+			Some(Token::Ident(name)) => Ok(Expression::Symbol(name)),
 			Some(Token::Type(_)) |
 			Some(Token::Keyword(Keyword::Cond)) |
 			Some(Token::Keyword(Keyword::Let)) |
@@ -119,7 +119,7 @@ impl Parser<'_> {
 		}
 	}
 
-	fn parse_let_expression(&mut self) -> ParseResult {
+	fn parse_let_expression(&mut self) -> ParseResult<'src> {
 		// note: first two parens of let expression already read in and confirmed
 		// v v
 		// ( ( let ( x 0 ) ) x )
@@ -140,7 +140,7 @@ impl Parser<'_> {
 				},
 			};
 			let symbol = match self.get_token() {
-				Some(Token::Ident(name)) => name.clone(),
+				Some(Token::Ident(name)) => *name,
 				Some(_) => return Err(ParseError::Invalid),
 				None => return Err(ParseError::Incomplete),
 			};
@@ -168,7 +168,7 @@ impl Parser<'_> {
 		Ok(Expression::Let { symbols, expr })
 	}
 
-	fn parse_args(&mut self) -> Result<Vec<String>, ParseError> {
+	fn parse_args(&mut self) -> Result<Vec<&'src str>, ParseError<'src>> {
 		// note: first paren, name, and Lambda have allready been read in and confirmed
 		// only call from within parse_let_expression. Do not parse anything after arg
 		// list. that will be handled when returning to parse_let_expression
@@ -178,7 +178,7 @@ impl Parser<'_> {
 		let mut args = vec![];
 		loop {
 			match self.get_token() {
-				Some(Token::Ident(name)) => args.push(name.clone()),
+				Some(Token::Ident(name)) => args.push(*name),
 				Some(Token::RParen) => break Ok(args),
 				Some(_) => break Err(ParseError::Invalid),
 				None => break Err(ParseError::Incomplete),
@@ -186,7 +186,7 @@ impl Parser<'_> {
 		}
 	}
 
-	fn parse_cond(&mut self) -> ParseResult {
+	fn parse_cond(&mut self) -> ParseResult<'src> {
 		// note: first paren, and keyword of cond expression already read in and confirmed
 		// v vvvv
 		// ( cond 1 2 3 )
@@ -202,17 +202,17 @@ impl Parser<'_> {
 		})
 	}
 
-	fn parse_function(&mut self) -> ParseResult {
+	fn parse_function(&mut self) -> ParseResult<'src> {
 		// note: first parens of function expression already read in and confirmed
 		// v
 		// ( add 1 2 )
 		let name = match self.get_token() {
-			Some(Token::Ident(name)) => Ok(name),
+			Some(Token::Ident(name)) => Ok(*name),
 			Some(Token::LParen) => return self.parse_let_expression(),
 			Some(Token::Keyword(Keyword::Cond)) => return self.parse_cond(),
 			Some(_) => Err(ParseError::Invalid),
 			None => Err(ParseError::Incomplete)
-		}?.clone();
+		}?;
 		let mut args = vec![];
 		loop {
 			match self.get_token() {
@@ -226,7 +226,7 @@ impl Parser<'_> {
 		}
 	}
 
-	fn parse_number(&mut self) -> ParseResult {
+	fn parse_number(&mut self) -> ParseResult<'src> {
 		let mut negative = false;
 		let mut token = self.get_token();
 		if let Some(Token::Sign(sign)) = token {
@@ -241,8 +241,8 @@ impl Parser<'_> {
 	}
 }
 
-impl<'a> From<&'a[Token]> for Parser<'a> {
-	fn from(tokens: &'a[Token]) -> Self {
+impl<'tokens, 'src> From<&'tokens [Token<'src>]> for Parser<'tokens, 'src> {
+	fn from(tokens: &'tokens [Token<'src>]) -> Self {
 		Self {
 			tokens,
 			index: 0,
@@ -251,7 +251,7 @@ impl<'a> From<&'a[Token]> for Parser<'a> {
 }
 
 
-pub fn parse_tokens_index(tokens: &[Token], index: &mut usize) -> ParseResult {
+pub fn parse_tokens_index<'a>(tokens: &[Token<'a>], index: &mut usize) -> ParseResult<'a> {
 	let mut parser = Parser::from(tokens);
 	let res = parser.parse_expression();
 	*index = parser.index;
@@ -259,13 +259,13 @@ pub fn parse_tokens_index(tokens: &[Token], index: &mut usize) -> ParseResult {
 }
 
 #[allow(dead_code)]
-pub fn parse_tokens(tokens: &[Token]) -> ParseResult {
+pub fn parse_tokens<'a>(tokens: &[Token<'a>]) -> ParseResult<'a> {
 	let mut _i = 0usize;
 	parse_tokens_index(tokens, &mut _i)
 }
 
 #[allow(dead_code)]
-pub fn parse_string(string: &str) -> ParseResult {
+pub fn parse_string<'a>(string: &'a str) -> ParseResult<'a> {
 	parse_tokens(&tokenize_string(string).map_err(ParseError::TokenizerError)?)
 }
 
@@ -338,14 +338,14 @@ mod tests {
 		assert_eq!(
 			parse_tokens(&[
 				Token::LParen,
-				Token::Ident("add".into()),
+				Token::Ident("add"),
 				Token::Int(1),
 				Token::Float(2.5),
 				Token::Int(5),
 				Token::RParen,
 			]),
 			Ok(Expression::Function {
-				name: "add".into(),
+				name: "add",
 				args: vec![
 					1.into(),
 					2.5.into(),
@@ -356,14 +356,14 @@ mod tests {
 		assert_eq!(
 			parse_tokens(&[
 				Token::LParen,
-				Token::Ident("mult".into()),
+				Token::Ident("mult"),
 				Token::Int(2),
 				Token::Sign(Sign::Minus),
 				Token::Int(1),
 				Token::RParen,
 			]),
 			Ok(Expression::Function {
-				name: "mult".into(),
+				name: "mult",
 				args: vec![
 					2.into(),
 					(-1).into(),
@@ -373,21 +373,21 @@ mod tests {
 		assert_eq!(
 			parse_tokens(&[
 				Token::LParen,
-				Token::Ident("sub".into()),
+				Token::Ident("sub"),
 				Token::Int(50),
 				Token::LParen,
-				Token::Ident("div".into()),
+				Token::Ident("div"),
 				Token::Int(50),
 				Token::Int(2),
 				Token::RParen,
 				Token::RParen,
 			]),
 			Ok(Expression::Function {
-				name: "sub".into(),
+				name: "sub",
 				args: vec![
 					50.into(),
 					Expression::Function {
-						name: "div".into(),
+						name: "div",
 						args: vec![
 							50.into(),
 							2.into(),
@@ -418,9 +418,9 @@ mod tests {
 		);
 		assert_eq!(
 			parse_tokens(&[
-				Token::Ident("add".into()),
+				Token::Ident("add"),
 			]),
-			Ok(Expression::Symbol("add".into()))
+			Ok(Expression::Symbol("add"))
 		);
 		assert_eq!(
 			parse_tokens(&[
@@ -446,10 +446,10 @@ mod tests {
 		assert_eq!(
 			parse_tokens(&[
 				Token::LParen,
-				Token::Ident("sub".into()),
+				Token::Ident("sub"),
 				Token::Int(50),
 				Token::LParen,
-				Token::Ident("div".into()),
+				Token::Ident("div"),
 				Token::Int(50),
 				Token::Int(2),
 				Token::RParen,
@@ -459,7 +459,7 @@ mod tests {
 		assert_eq!(
 			parse_tokens(&[
 				Token::LParen,
-				Token::Ident("add".into()),
+				Token::Ident("add"),
 				Token::Int(0),
 				Token::Int(1),
 				Token::Int(2),
@@ -524,32 +524,32 @@ mod tests {
 				Token::LParen,
 				Token::Keyword(Keyword::Let),
 				Token::LParen,
-				Token::Ident("x".into()),
+				Token::Ident("x"),
 				Token::Int(0),
 				Token::RParen,
 				Token::RParen,
-				Token::Ident("x".into()),
+				Token::Ident("x"),
 				Token::RParen,
 			]),
 			Ok(Expression::Let {
 				symbols: vec![
-					(None, "x".into(), Definition::Expression(0.into())),
+					(None, "x", Definition::Expression(0.into())),
 				],
-				expr: Box::new(Expression::Symbol("x".into())),
+				expr: Box::new(Expression::Symbol("x")),
 			})
 		);
 		assert_eq!(
 			parse_string("((let (x 5) (y 10)) (add x y))"),
 			Ok(Expression::Let {
 				symbols: vec![
-					(None, "x".into(), Definition::Expression(5.into())),
-					(None, "y".into(), Definition::Expression(10.into())),
+					(None, "x", Definition::Expression(5.into())),
+					(None, "y", Definition::Expression(10.into())),
 				],
 				expr: Box::new(Expression::Function {
-					name: "add".into(),
+					name: "add",
 					args: vec![
-						Expression::Symbol("x".into()),
-						Expression::Symbol("y".into()),
+						Expression::Symbol("x"),
+						Expression::Symbol("y"),
 					]
 				})
 			})
@@ -585,7 +585,7 @@ mod tests {
 		assert_eq!(
 			parse_string("(add 3 6 9.0)"),
 			Ok(Expression::Function {
-				name: "add".into(),
+				name: "add",
 				args: vec![
 					3.into(),
 					6.into(),
@@ -596,7 +596,7 @@ mod tests {
 		assert_eq!(
 			parse_string("(mult 4 -9.0 -1)"),
 			Ok(Expression::Function {
-				name: "mult".into(),
+				name: "mult",
 				args: vec![
 					4.into(),
 					(-9.0).into(),
@@ -615,18 +615,18 @@ mod tests {
 				Token::Keyword(Keyword::Let),
 				Token::LParen,
 				Token::Type(Type::Int),
-				Token::Ident("x".into()),
+				Token::Ident("x"),
 				Token::Int(0),
 				Token::RParen,
 				Token::RParen,
-				Token::Ident("x".into()),
+				Token::Ident("x"),
 				Token::RParen,
 			]),
 			Ok(Expression::Let {
 				symbols: vec![
-					(Some(Type::Int), "x".into(), Definition::Expression(0.into())),
+					(Some(Type::Int), "x", Definition::Expression(0.into())),
 				],
-				expr: Box::new(Expression::Symbol("x".into())),
+				expr: Box::new(Expression::Symbol("x")),
 			})
 		);
 	}
@@ -659,29 +659,29 @@ mod tests {
 				Token::LParen,
 				Token::Keyword(Keyword::Let),
 				Token::LParen,
-				Token::Ident("f".into()),
+				Token::Ident("f"),
 				Token::Keyword(Keyword::Lambda),
 				Token::LParen,
-				Token::Ident("x".into()),
+				Token::Ident("x"),
 				Token::RParen,
 				Token::Int(0),
 				Token::RParen,
 				Token::RParen,
 				Token::LParen,
-				Token::Ident("f".into()),
+				Token::Ident("f"),
 				Token::Int(1),
 				Token::RParen,
 				Token::RParen,
 			]),
 			Ok(Expression::Let {
 				symbols: vec![
-					(None, "f".into(), Definition::Lambda {
-						args: vec![ "x".into() ],
+					(None, "f", Definition::Lambda {
+						args: vec![ "x" ],
 						expr: 0.into(),
 					}),
 				],
 				expr: Box::new(Expression::Function {
-					name: "f".into(),
+					name: "f",
 					args: vec! [ 1.into() ],
 				})
 			})

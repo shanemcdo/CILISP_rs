@@ -1,8 +1,8 @@
 #[derive(PartialEq, Debug)]
-pub enum Token {
+pub enum Token<'a> {
 	LParen,
 	RParen,
-	Ident(String),
+	Ident(&'a str),
 	Sign(Sign),
 	Int(u32),
 	Float(f32),
@@ -20,9 +20,10 @@ pub enum Type { Int, Float }
 pub enum Sign { Plus, Minus }
 
 #[derive(PartialEq, Debug)]
-pub enum TokenizerError {
+pub enum TokenizerError<'a> {
 	UnexpectedChar(char),
-	NumberParseError(String),
+	NumberParseError(&'a str),
+	CannotGetPartial,
 }
 
 enum State {
@@ -32,17 +33,17 @@ enum State {
 	Float,
 }
 
-struct Tokenizer {
-	characters: Vec<char>,
+struct Tokenizer<'a> {
+	characters: &'a str,
 	index: usize,
 }
 
-impl Tokenizer {
+impl<'a> Tokenizer<'a> {
 	fn get_character(&mut self) -> Option<char> {
 		if self.index >= self.characters.len() {
 			return None;
 		}
-		let res =Some(self.characters[self.index]);
+		let res = self.characters.chars().nth(self.index);
 		self.index += 1;
 		res
 	}
@@ -53,9 +54,13 @@ impl Tokenizer {
 		}
 	}
 
-	fn get_token(&mut self) -> Result<Option<Token>, TokenizerError> {
+	fn get_partial(&self, start_index: usize) -> Result<&'a str, TokenizerError<'a>> {
+		self.characters.get(start_index..self.index).ok_or(TokenizerError::CannotGetPartial)
+	}
+
+	fn get_token(&mut self) -> Result<Option<Token<'a>>, TokenizerError<'a>> {
 		let mut state = State::Start;
-		let mut partial = String::new();
+		let mut start_index = self.index;
 		loop {
 			let ch = self.get_character();
 			match state {
@@ -66,23 +71,24 @@ impl Tokenizer {
 					Some('+') => return Ok(Some(Token::Sign(Sign::Plus))),
 					Some('a'..='z' | 'A'..='Z' | '_' | '$') => {
 						state = State::Ident;
-						partial.push(ch.unwrap());
 					},
 					Some('0'..='9') => {
 						state = State::Int;
-						partial.push(ch.unwrap());
 					},
-					Some(' '|'\t'|'\n') => {},
+					Some(' '|'\t'|'\n') => {
+						start_index = self.index;
+					},
 					Some(ch) => return Err(TokenizerError::UnexpectedChar(ch)),
 					None => return Ok(None),
 				}
 				State::Ident => match ch {
-					Some('a'..='z' | 'A'..='Z' | '_' | '$' | '0'..='9') => partial.push(ch.unwrap()),
+					Some('a'..='z' | 'A'..='Z' | '_' | '$' | '0'..='9') => {},
 					_ => {
 						if ch.is_some() {
 							self.unget_character();
 						}
-						return Ok(Some(match partial.as_str() {
+						let partial = self.get_partial(start_index)?;
+						return Ok(Some(match partial {
 							"int" => Token::Type(Type::Int),
 							"float" => Token::Type(Type::Float),
 							"quit" => Token::Keyword(Keyword::Quit),
@@ -99,12 +105,12 @@ impl Tokenizer {
 						if ch == '.' {
 							state = State::Float;
 						}
-						partial.push(ch);
 					},
 					_ => {
 						if ch.is_some() {
 							self.unget_character();
 						}
+						let partial = self.get_partial(start_index)?;
 						return match partial.parse::<u32>() {
 							Ok(parsed) => Ok(Some(Token::Int(parsed))),
 							Err(_) => Err(TokenizerError::NumberParseError(partial)),
@@ -112,11 +118,12 @@ impl Tokenizer {
 					}
 				},
 				State::Float => match ch {
-					Some('0'..='9') => partial.push(ch.unwrap()),
+					Some('0'..='9') => {},
 					_ => {
 						if ch.is_some() {
 							self.unget_character();
 						}
+						let partial = self.get_partial(start_index)?;
 						return match partial.parse::<f32>() {
 							Ok(parsed) => Ok(Some(Token::Float(parsed))),
 							Err(_) => Err(TokenizerError::NumberParseError(partial)),
@@ -128,10 +135,10 @@ impl Tokenizer {
 	}
 }
 
-impl From<&str> for Tokenizer {
-	fn from(s: &str) -> Self {
+impl<'a> From<&'a str> for Tokenizer<'a> {
+	fn from(s: &'a str) -> Self {
 		Self {
-			characters: s.chars().collect(),
+			characters: s,
 			index: 0,
 		}
 	}
@@ -140,7 +147,7 @@ impl From<&str> for Tokenizer {
 
 // TODO: impl iter for Tokenizer
 
-pub fn tokenize_string(s: &str) -> Result<Vec<Token>, TokenizerError> {
+pub fn tokenize_string<'a>(s: &'a str) -> Result<Vec<Token<'a>>, TokenizerError<'a>> {
 	let mut tokenizer = Tokenizer::from(s);
 	let mut res = vec![];
 	while let Some(token) = tokenizer.get_token()? {
@@ -158,8 +165,8 @@ mod tests {
 		assert_eq!(Token::LParen, Token::LParen);
 		assert_eq!(Token::RParen, Token::RParen);
 		assert_ne!(Token::LParen, Token::RParen);
-		assert_eq!(Token::Ident("add".into()), Token::Ident("add".into()));
-		assert_ne!(Token::Ident("add".into()), Token::Ident("sub".into()));
+		assert_eq!(Token::Ident("add"), Token::Ident("add"));
+		assert_ne!(Token::Ident("add"), Token::Ident("sub"));
 		assert_eq!(Token::Sign(Sign::Plus), Token::Sign(Sign::Plus));
 		assert_eq!(Token::Sign(Sign::Minus), Token::Sign(Sign::Minus));
 		assert_ne!(Token::Sign(Sign::Plus), Token::Sign(Sign::Minus));
@@ -213,40 +220,40 @@ mod tests {
 	fn tokenizing_ident() {
 		assert_eq!(
 			tokenize_string("add"),
-			Ok(vec![ Token::Ident("add".into()) ])
+			Ok(vec![ Token::Ident("add") ])
 		);
 		assert_eq!(
 			tokenize_string("add sub div mult"),
 			Ok(vec![
-				Token::Ident("add".into()),
-				Token::Ident("sub".into()),
-				Token::Ident("div".into()),
-				Token::Ident("mult".into()),
+				Token::Ident("add"),
+				Token::Ident("sub"),
+				Token::Ident("div"),
+				Token::Ident("mult"),
 			])
 		);
 		assert_eq!(
 			tokenize_string("abc def dsdlkasmldkamslkdml ghi"),
 			Ok(vec![
-				Token::Ident("abc".into()),
-				Token::Ident("def".into()),
-				Token::Ident("dsdlkasmldkamslkdml".into()),
-				Token::Ident("ghi".into()),
+				Token::Ident("abc"),
+				Token::Ident("def"),
+				Token::Ident("dsdlkasmldkamslkdml"),
+				Token::Ident("ghi"),
 			])
 		);
 		assert_eq!(
 			tokenize_string("abc_123 abc_def exp2"),
 			Ok(vec![
-				Token::Ident("abc_123".into()),
-				Token::Ident("abc_def".into()),
-				Token::Ident("exp2".into()),
+				Token::Ident("abc_123"),
+				Token::Ident("abc_def"),
+				Token::Ident("exp2"),
 			])
 		);
 		assert_eq!(
 			tokenize_string("$123 $$a abc"),
 			Ok(vec![
-				Token::Ident("$123".into()),
-				Token::Ident("$$a".into()),
-				Token::Ident("abc".into()),
+				Token::Ident("$123"),
+				Token::Ident("$$a"),
+				Token::Ident("abc"),
 			])
 		);
 	}
@@ -308,7 +315,7 @@ mod tests {
 			tokenize_string("(add 1 2 3)"),
 			Ok(vec![
 				Token::LParen,
-				Token::Ident("add".into()),
+				Token::Ident("add"),
 				Token::Int(1),
 				Token::Int(2),
 				Token::Int(3),
@@ -319,7 +326,7 @@ mod tests {
 			tokenize_string("(sub 3.5 2)"),
 			Ok(vec![
 				Token::LParen,
-				Token::Ident("sub".into()),
+				Token::Ident("sub"),
 				Token::Float(3.5),
 				Token::Int(2),
 				Token::RParen,
@@ -329,7 +336,7 @@ mod tests {
 			tokenize_string("(mult -2.5 3)"),
 			Ok(vec![
 				Token::LParen,
-				Token::Ident("mult".into()),
+				Token::Ident("mult"),
 				Token::Sign(Sign::Minus),
 				Token::Float(2.5),
 				Token::Int(3),
@@ -359,11 +366,11 @@ mod tests {
 				Token::LParen,
 				Token::Keyword(Keyword::Let),
 				Token::LParen,
-				Token::Ident("x".into()),
+				Token::Ident("x"),
 				Token::Int(0),
 				Token::RParen,
 				Token::RParen,
-				Token::Ident("x".into()),
+				Token::Ident("x"),
 				Token::RParen,
 			]),
 		);
@@ -374,18 +381,18 @@ mod tests {
 				Token::LParen,
 				Token::Keyword(Keyword::Let),
 				Token::LParen,
-				Token::Ident("x".into()),
+				Token::Ident("x"),
 				Token::Int(0),
 				Token::RParen,
 				Token::LParen,
-				Token::Ident("y".into()),
+				Token::Ident("y"),
 				Token::Int(1),
 				Token::RParen,
 				Token::RParen,
 				Token::LParen,
-				Token::Ident("add".into()),
-				Token::Ident("x".into()),
-				Token::Ident("y".into()),
+				Token::Ident("add"),
+				Token::Ident("x"),
+				Token::Ident("y"),
 				Token::RParen,
 				Token::RParen,
 			]),
@@ -410,11 +417,11 @@ mod tests {
 				Token::Keyword(Keyword::Let),
 				Token::LParen,
 				Token::Type(Type::Int),
-				Token::Ident("x".into()),
+				Token::Ident("x"),
 				Token::Int(0),
 				Token::RParen,
 				Token::RParen,
-				Token::Ident("x".into()),
+				Token::Ident("x"),
 				Token::RParen,
 			]),
 		);
@@ -426,19 +433,19 @@ mod tests {
 				Token::Keyword(Keyword::Let),
 				Token::LParen,
 				Token::Type(Type::Int),
-				Token::Ident("x".into()),
+				Token::Ident("x"),
 				Token::Int(0),
 				Token::RParen,
 				Token::LParen,
 				Token::Type(Type::Float),
-				Token::Ident("y".into()),
+				Token::Ident("y"),
 				Token::Int(1),
 				Token::RParen,
 				Token::RParen,
 				Token::LParen,
-				Token::Ident("add".into()),
-				Token::Ident("x".into()),
-				Token::Ident("y".into()),
+				Token::Ident("add"),
+				Token::Ident("x"),
+				Token::Ident("y"),
 				Token::RParen,
 				Token::RParen,
 			]),
@@ -478,7 +485,7 @@ mod tests {
 				Token::LParen,
 				Token::Keyword(Keyword::Let),
 				Token::LParen,
-				Token::Ident("f".into()),
+				Token::Ident("f"),
 				Token::Keyword(Keyword::Lambda),
 				Token::LParen,
 				Token::RParen,
@@ -486,7 +493,7 @@ mod tests {
 				Token::RParen,
 				Token::RParen,
 				Token::LParen,
-				Token::Ident("f".into()),
+				Token::Ident("f"),
 				Token::RParen,
 				Token::RParen,
 			]),

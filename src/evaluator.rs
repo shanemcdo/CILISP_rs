@@ -13,13 +13,13 @@ use std::rc::Rc;
 use std::cell::RefCell;
 
 #[derive(Debug)]
-struct Environment {
-	parent: Option<Rc<RefCell<Environment>>>,
-	symbols: HashMap<String, Number>,
-	lambdas: HashMap<String, Lambda>,
+struct Environment<'a> {
+	parent: Option<Rc<RefCell<Environment<'a>>>>,
+	symbols: HashMap<&'a str, Number>,
+	lambdas: HashMap<&'a str, Lambda<'a>>,
 }
 
-impl Environment {
+impl<'a> Environment<'a> {
 	fn new() -> Rc<RefCell<Self>> {
 		Rc::new(RefCell::new(Self {
 			parent: None,
@@ -30,14 +30,14 @@ impl Environment {
 }
 
 #[derive(Debug)]
-struct Lambda {
+struct Lambda<'a> {
 	casting_type: Option<Type>,
-	args: Vec<String>,
-	expr: Expression,
+	args: Vec<&'a str>,
+	expr: Expression<'a>,
 }
 
 #[derive(PartialEq, Debug)]
-pub enum EvalError {
+pub enum EvalError<'a> {
 	ArgCount,
 	InvalidFunction,
 	Math,
@@ -45,18 +45,18 @@ pub enum EvalError {
 	UnknownVariable,
 	IO,
 	#[allow(dead_code)]
-	ParseError(ParseError)
+	ParseError(ParseError<'a>)
 }
 
 // TODO: maybe consider including warnings somehow? maybe in EvalError?
-pub type ExpressionResult = Result<Number, EvalError>;
+pub type ExpressionResult<'a> = Result<Number, EvalError<'a>>;
 
-impl Expression {
-	fn eval(&self, env: Rc<RefCell<Environment>>) -> ExpressionResult {
+impl<'a> Expression<'a> {
+	fn eval(&self, env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 		match &self {
 			Expression::Number(num) => Ok(*num),
 			Expression::Function { name, args } => {
-				if let Some(function) = get_builtin_function(name.as_str()) {
+				if let Some(function) = get_builtin_function(name) {
 					return function(args, env);
 				};
 				let mut current_env = Some(env.clone());
@@ -69,7 +69,7 @@ impl Expression {
 						}
 						for (symbol, arg) in lambda.args.iter().zip(args) {
 							let num = arg.eval(Rc::clone(&env))?;
-							new_env.borrow_mut().symbols.insert(symbol.to_string(), num);
+							new_env.borrow_mut().symbols.insert(symbol, num);
 						}
 						let mut num = lambda.expr.eval(new_env)?;
 						if let Some(typ) = lambda.casting_type {
@@ -82,7 +82,6 @@ impl Expression {
 				Err(EvalError::InvalidFunction)
 			},
 			Expression::Let { symbols, expr } => {
-				// TODO: figure out how to do this with less cloning
 				let new_env = Environment::new();
 				new_env.borrow_mut().parent = Some(Rc::clone(&env));
 				for (typ, symbol, def) in symbols {
@@ -93,12 +92,12 @@ impl Expression {
 								num = num.cast(*typ);
 							}
 							new_env.borrow_mut().symbols.insert(
-								symbol.clone(),
+								symbol,
 								num
 							);
 						},
 						Definition::Lambda { args, expr } => {
-							new_env.borrow_mut().lambdas.insert(symbol.clone(), Lambda {
+							new_env.borrow_mut().lambdas.insert(symbol, Lambda {
 								casting_type: *typ,
 								args: args.clone(),
 								expr: expr.clone(),
@@ -130,11 +129,11 @@ impl Expression {
 	}
 }
 
-pub fn eval_expression(expr: &Expression) -> ExpressionResult {
+pub fn eval_expression<'a>(expr: &Expression<'a>) -> ExpressionResult<'a> {
 	expr.eval(Environment::new())
 }
 
 #[allow(dead_code)]
-pub fn eval_string(string: &str) -> ExpressionResult {
+pub fn eval_string<'a>(string: &'a str) -> ExpressionResult<'a> {
 	eval_expression(&parse_string(string).map_err(EvalError::ParseError)?)
 }

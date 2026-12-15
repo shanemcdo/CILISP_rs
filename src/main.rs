@@ -9,6 +9,7 @@ use parser::{parse_tokens_index, ParseError};
 use evaluator::eval_expression;
 
 use clap::Parser;
+use bumpalo::Bump;
 
 #[derive(Debug, Parser)]
 #[command(version, about)]
@@ -32,17 +33,19 @@ fn main() -> Result<(), ()> {
 	if !args.tokens && !args.nodes {
 		args.interpret = true;
 	}
-	let mut line = String::new();
 	let mut tokens = vec![];
+	let mut line_string = String::new();
+	let bump = Bump::new();
 	'outer: loop {
 		print!("CILISP> ");
 		io::stdout().flush().map_err(|_| ())?;
-		if io::stdin().read_line(&mut line).is_err() {
+		if io::stdin().read_line(&mut line_string).is_err() {
 			break;
 		}
-		let mut new_tokens = tokenize_string(&line).map_err(|_| ())?;
+		let line_str = bump.alloc_str(&line_string);
+		line_string.clear();
+		let mut new_tokens = tokenize_string(line_str).map_err(|_| ())?;
 		tokens.append(&mut new_tokens);
-		line.clear();
 
 		if args.tokens {
 			println!("Tokens:");

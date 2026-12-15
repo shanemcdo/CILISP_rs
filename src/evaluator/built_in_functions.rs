@@ -1,9 +1,9 @@
 use super::*;
 use std::io::{self, Write};
 
-pub type BuiltinFunction = dyn Fn(&[Expression], Rc<RefCell<Environment>>) -> ExpressionResult;
+pub type BuiltinFunction<'exprs, 'src> = dyn Fn(&'exprs [Expression<'src>], Rc<RefCell<Environment<'src>>>) -> ExpressionResult<'src>;
 
-pub fn get_builtin_function(name: &str) -> Option<&BuiltinFunction> {
+pub fn get_builtin_function<'a>(name: &str) -> Option<&BuiltinFunction<'_, 'a>> {
 	match name {
 		"neg" => Some(&eval_neg),
 		"abs" => Some(&eval_abs),
@@ -31,21 +31,21 @@ pub fn get_builtin_function(name: &str) -> Option<&BuiltinFunction> {
 	}
 }
 
-fn eval_neg(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_neg<'a>(args: &[Expression<'a>], env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	match args[..] {
 		[ ref expr ] => Ok(-expr.eval(env)?),
 		_ => Err(EvalError::ArgCount),
 	}
 }
 
-fn eval_abs(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_abs<'a>(args: &[Expression<'a>], env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	match args[..] {
 		[ ref expr ] => Ok(expr.eval(env)?.abs()),
 		_ => Err(EvalError::ArgCount),
 	}
 }
 
-fn eval_add(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_add<'a>(args: &[Expression<'a>], env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	let mut res = 0.into();
 	for arg in args {
 		res += arg.eval(Rc::clone(&env))?;
@@ -53,14 +53,14 @@ fn eval_add(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionRes
 	Ok(res)
 }
 
-fn eval_sub(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_sub<'a>(args: &[Expression<'a>], env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	match args[..] {
 		[ ref expr1, ref expr2 ] => Ok(expr1.eval(Rc::clone(&env))? - expr2.eval(env)?),
 		_ => Err(EvalError::ArgCount),
 	}
 }
 
-fn eval_mult(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_mult<'a>(args: &[Expression<'a>], env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	let mut res = 1.into();
 	for arg in args {
 		res *= arg.eval(Rc::clone(&env))?;
@@ -68,7 +68,7 @@ fn eval_mult(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionRe
 	Ok(res)
 }
 
-fn eval_div(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_div<'a>(args: &[Expression<'a>], env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	match args[..] {
 		[ ref expr1, ref expr2 ] => {
 			let num2 = expr2.eval(Rc::clone(&env))?;
@@ -82,7 +82,7 @@ fn eval_div(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionRes
 	}
 }
 
-fn eval_remainder(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_remainder<'a>(args: &[Expression<'a>], env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	match args[..] {
 		[ ref expr1, ref expr2 ] => {
 			let num2 = expr2.eval(Rc::clone(&env))?;
@@ -96,21 +96,21 @@ fn eval_remainder(args: &[Expression], env: Rc<RefCell<Environment>>) -> Express
 	}
 }
 
-fn eval_exp(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_exp<'a>(args: &[Expression<'a>], env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	match args[..] {
 		[ ref expr ] => Ok(expr.eval(env)?.exp()),
 		_ => Err(EvalError::ArgCount),
 	}
 }
 
-fn eval_exp2(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_exp2<'a>(args: &[Expression<'a>], env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	match args[..] {
 		[ ref expr ] => Ok(expr.eval(env)?.exp2()),
 		_ => Err(EvalError::ArgCount),
 	}
 }
 
-fn eval_pow(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_pow<'a>(args: &[Expression<'a>], env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	match args[..] {
 		[ ref expr1, ref expr2 ] => match (expr1.eval(Rc::clone(&env))?, expr2.eval(env)?){
 			(Number::Int(_)                 , Number::Int(..0)) => Err(EvalError::Math),
@@ -123,7 +123,7 @@ fn eval_pow(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionRes
 	}
 }
 
-fn eval_log(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_log<'a>(args: &[Expression<'a>], env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	match args[..] {
 		[ ref expr ] => match expr.eval(env)? {
 			Number::Float(..=0.0) |
@@ -134,7 +134,7 @@ fn eval_log(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionRes
 	}
 }
 
-fn eval_sqrt(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_sqrt<'a>(args: &[Expression<'a>], env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	match args[..] {
 		[ ref expr ] => match expr.eval(env)? {
 			Number::Float(..0.0) |
@@ -145,14 +145,14 @@ fn eval_sqrt(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionRe
 	}
 }
 
-fn eval_cbrt(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_cbrt<'a>(args: &[Expression<'a>], env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	match args[..] {
 		[ ref expr ] => Ok(expr.eval(env)?.cbrt()),
 		_ => Err(EvalError::ArgCount),
 	}
 }
 
-fn eval_hypot(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_hypot<'a>(args: &[Expression<'a>], env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	let mut res = Number::from(0.0);
 	for arg in args {
 		res = res.hypot(arg.eval(Rc::clone(&env))?);
@@ -160,7 +160,7 @@ fn eval_hypot(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionR
 	Ok(res)
 }
 
-fn eval_max(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_max<'a>(args: &[Expression<'a>], env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	let Some(first) = args.first() else {
 		return Err(EvalError::ArgCount);
 	};
@@ -174,7 +174,7 @@ fn eval_max(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionRes
 	Ok(res)
 }
 
-fn eval_min(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_min<'a>(args: &[Expression<'a>], env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	let Some(first) = args.first() else {
 		return Err(EvalError::ArgCount);
 	};
@@ -188,7 +188,7 @@ fn eval_min(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionRes
 	Ok(res)
 }
 
-fn eval_read(args: &[Expression], _env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_read<'a>(args: &[Expression<'a>], _env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	let [] = args[..] else {
 		return Err(EvalError::ArgCount);
 	};
@@ -205,14 +205,14 @@ fn eval_read(args: &[Expression], _env: Rc<RefCell<Environment>>) -> ExpressionR
 	}
 }
 
-fn eval_rand(args: &[Expression], _env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_rand<'a>(args: &[Expression<'a>], _env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	let [] = args[..] else {
 		return Err(EvalError::ArgCount);
 	};
 	Ok(rand::random::<f32>().into())
 }
 
-fn eval_equal(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_equal<'a>(args: &[Expression<'a>], env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	match args[..] {
 		[ ref expr1, ref expr2 ] => Ok(if expr1.eval(Rc::clone(&env))?.to_float() == expr2.eval(env)?.to_float() {
 			1
@@ -223,7 +223,7 @@ fn eval_equal(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionR
 	}
 }
 
-fn eval_less(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_less<'a>(args: &[Expression<'a>], env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	match args[..] {
 		[ ref expr1, ref expr2 ] => Ok(if expr1.eval(Rc::clone(&env))?.to_float() < expr2.eval(env)?.to_float() {
 			1
@@ -234,7 +234,7 @@ fn eval_less(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionRe
 	}
 }
 
-fn eval_greater(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_greater<'a>(args: &[Expression<'a>], env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	match args[..] {
 		[ ref expr1, ref expr2 ] => Ok(if expr1.eval(Rc::clone(&env))?.to_float() > expr2.eval(env)?.to_float() {
 			1 
@@ -245,7 +245,7 @@ fn eval_greater(args: &[Expression], env: Rc<RefCell<Environment>>) -> Expressio
 	}
 }
 
-fn eval_print(args: &[Expression], env: Rc<RefCell<Environment>>) -> ExpressionResult {
+fn eval_print<'a>(args: &[Expression<'a>], env: Rc<RefCell<Environment<'a>>>) -> ExpressionResult<'a> {
 	let res = match args[..] {
 		[ ref expr ] => Ok(expr.eval(env)?),
 		_ => Err(EvalError::ArgCount),
