@@ -55,7 +55,7 @@ impl Tokenizer {
 
 	fn get_token(&mut self) -> Result<Option<Token>, TokenizerError> {
 		let mut state = State::Start;
-		let mut partial = vec![];
+		let mut partial = String::new();
 		loop {
 			let ch = self.get_character();
 			match state {
@@ -82,15 +82,14 @@ impl Tokenizer {
 						if ch.is_some() {
 							self.unget_character();
 						}
-						let string: String = partial.iter().collect();
-						return Ok(Some(match string.as_str() {
+						return Ok(Some(match partial.as_str() {
 							"int" => Token::Type(Type::Int),
 							"float" => Token::Type(Type::Float),
 							"quit" => Token::Keyword(Keyword::Quit),
 							"let" => Token::Keyword(Keyword::Let),
 							"cond" => Token::Keyword(Keyword::Cond),
 							"lambda" => Token::Keyword(Keyword::Lambda),
-							_ => Token::Ident(string),
+							_ => Token::Ident(partial),
 						}))
 					}
 				}
@@ -106,10 +105,9 @@ impl Tokenizer {
 						if ch.is_some() {
 							self.unget_character();
 						}
-						let s = partial.iter().collect::<String>();
-						return match s.parse::<u32>() {
+						return match partial.parse::<u32>() {
 							Ok(parsed) => Ok(Some(Token::Int(parsed))),
-							Err(_) => Err(TokenizerError::NumberParseError(s)),
+							Err(_) => Err(TokenizerError::NumberParseError(partial)),
 						}
 					}
 				},
@@ -119,10 +117,9 @@ impl Tokenizer {
 						if ch.is_some() {
 							self.unget_character();
 						}
-						let s = partial.iter().collect::<String>();
-						return match s.parse::<f32>() {
+						return match partial.parse::<f32>() {
 							Ok(parsed) => Ok(Some(Token::Float(parsed))),
-							Err(_) => Err(TokenizerError::NumberParseError(s)),
+							Err(_) => Err(TokenizerError::NumberParseError(partial)),
 						}
 					}
 				}
