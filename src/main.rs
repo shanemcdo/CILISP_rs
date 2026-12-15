@@ -37,9 +37,8 @@ fn main() -> Result<(), ()> {
 	'outer: loop {
 		print!("CILISP> ");
 		io::stdout().flush().map_err(|_| ())?;
-		match io::stdin().read_line(&mut line) {
-			Ok(_) => {}
-			Err(_) => break
+		if io::stdin().read_line(&mut line).is_err() {
+			break;
 		}
 		let mut new_tokens = tokenize_string(&line).map_err(|_| ())?;
 		tokens.append(&mut new_tokens);
