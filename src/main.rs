@@ -8,29 +8,27 @@ use tokenizer::tokenize_string;
 use parser::{parse_tokens_index, ParseError};
 use evaluator::eval_expression;
 
-use structopt::StructOpt;
+use clap::Parser;
 
-#[derive(Debug, StructOpt)]
-#[structopt(
-	name = "CILISP",
-	about = "A tokenizer, parser, and interpreter for the CILISP language",
-)]
+#[derive(Debug, Parser)]
+#[command(version, about)]
+/// A tokenizer, parser, and interpreter for the CILISP programming language
 struct Args {
 	/// Whether or not to display tokens
-	#[structopt(short, long)]
+	#[arg(short, long)]
 	tokens: bool,
 
 	/// Whether or not to display the nodes of the AST
-	#[structopt(short, long)]
+	#[arg(short, long)]
 	nodes: bool,
 
 	/// Whether or not to display the nodes of the AST
-	#[structopt(short, long)]
+	#[arg(short, long)]
 	interpret: bool,
 }
 
 fn main() -> Result<(), ()> {
-	let mut args = Args::from_args();
+	let mut args = Args::parse();
 	if !args.tokens && !args.nodes {
 		args.interpret = true;
 	}
