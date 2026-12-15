@@ -72,6 +72,7 @@ fn main() -> Result<(), ()> {
 						}
 					}
 				}
+				// TODO: after evaluating program. Clear memory associated with it. It might be worth reverting bumpalo commit;
 				Err(ParseError::Incomplete) => continue 'outer,
 				Err(ParseError::Empty) => {},
 				_ => return Err(()),
